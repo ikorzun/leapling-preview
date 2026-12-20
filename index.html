@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <link rel="preload" href="fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="8c9853418aac">
+<meta name="build" content="1c0cf20c186c">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -115,6 +115,7 @@ body.night #pop,body.night #streak:not(.fever){color:#fff;text-shadow:0 1px 0 rg
 .sheet.hide .card>:not(.pane),.sheet.hide .pane>*{opacity:0;translate:0 8px;transition-duration:.15s;transition-delay:0s}
 .card h1,.card h2{font-size:46px;line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em}
 .card h1.logo{font-size:44px;letter-spacing:.01em}   
+body.is-paused :is(#hint,#toast,#drag,#streak,#pop){visibility:hidden!important}
 body.st-open #score,body.st-open #dchip,body.st-open #perk,body.st-open #fever{display:none}
 body.ov-open #hud>:first-child{visibility:hidden}
 #hud{z-index:3}.fsheet{z-index:4}#toast{z-index:5}#ad{z-index:8}
@@ -126,22 +127,22 @@ button{font:700 17px var(--font);border:0;border-radius:999px;color:#fff;width:1
  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 22px rgba(241,90,48,.3),0 1px 2px rgba(var(--ink-rgb),.12);
  text-shadow:0 1px 1px rgba(150,40,10,.18);transition:transform .16s var(--ease-out),filter .2s var(--ease-out)}
 
-#go,#again,#aplay,#lplay{background:var(--pb);background:linear-gradient(180deg,var(--pa),var(--pb) 62%);color:var(--pi);text-shadow:0 1px 1px rgba(0,0,0,.22);
+#go,#again{background:var(--pb);background:linear-gradient(180deg,var(--pa),var(--pb) 62%);color:var(--pi);text-shadow:0 1px 1px rgba(0,0,0,.22);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(13,28,67,.12);   
  transition:transform .16s var(--ease-out),filter .2s var(--ease-out)}
-.play-lt :is(#go,#again,#aplay,#lplay){text-shadow:none;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(var(--ink-rgb),.08)}   
+.play-lt :is(#go,#again){text-shadow:none;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(var(--ink-rgb),.08)}   
 
-:is(#go,#again,#aplay,#lplay){position:relative;isolation:isolate;overflow:hidden}
-:is(#go,#again,#aplay,#lplay)::before,:is(#go,#again,#aplay,#lplay)::after{content:'';position:absolute;left:-30px;right:-30px;top:0;height:300%;z-index:-1;pointer-events:none;opacity:0;
+:is(#go,#again){position:relative;isolation:isolate;overflow:hidden}
+:is(#go,#again)::before,:is(#go,#again)::after{content:'';position:absolute;left:-30px;right:-30px;top:0;height:300%;z-index:-1;pointer-events:none;opacity:0;
  transition:opacity .45s var(--ease-out);animation:lavaUp 9s linear infinite paused}
-:is(#go,#again,#aplay,#lplay)::before{background:radial-gradient(46px 23px,#f9c1ce,#f37f94 55%,#f37f94 84%,#f37f9400) 0 0/250px 66.667%,
+:is(#go,#again)::before{background:radial-gradient(46px 23px,#f9c1ce,#f37f94 55%,#f37f94 84%,#f37f9400) 0 0/250px 66.667%,
  radial-gradient(27px 18px,#f9c1ce,#f37f94 55%,#f37f94 84%,#f37f9400) 120px 70%/190px 66.667%}
-:is(#go,#again,#aplay,#lplay)::after{background:radial-gradient(34px 18px,#fbe6a0,#fdc57e 55%,#fdc57e 84%,#fdc57e00) 70px 35%/280px 66.667%,
+:is(#go,#again)::after{background:radial-gradient(34px 18px,#fbe6a0,#fdc57e 55%,#fdc57e 84%,#fdc57e00) 70px 35%/280px 66.667%,
  radial-gradient(17px 12px,#fbe6a0,#fdc57e 55%,#fdc57e 84%,#fdc57e00) 10px 100%/165px 66.667%;
  animation:lavaUp 14s linear infinite paused,lavaSway 7s ease-in-out infinite alternate paused}
-.play-lava :is(#go,#again,#aplay,#lplay)::before,.play-lava :is(#go,#again,#aplay,#lplay)::after{opacity:.18;animation-play-state:running}
+.play-lava :is(#go,#again)::before,.play-lava :is(#go,#again)::after{opacity:.18;animation-play-state:running}
 .play-lava #over #again::before,.play-lava #over #again::after{opacity:0;animation-play-state:paused}   
-:is(.sheet,.fsheet).hide :is(#go,#again,#aplay,#lplay)::before,:is(.sheet,.fsheet).hide :is(#go,#again,#aplay,#lplay)::after{animation-play-state:paused}
+:is(.sheet,.fsheet).hide :is(#go,#again)::before,:is(.sheet,.fsheet).hide :is(#go,#again)::after{animation-play-state:paused}
 @keyframes lavaUp{to{transform:translateY(-66.667%)}}
 @keyframes lavaSway{to{translate:22px 0}}
 
@@ -584,7 +585,7 @@ button:disabled:active{transform:none}
  .chest.ready .chart img,.chest.open .chart img,#gift .gb-halo,#gift .gb-fl,#gift .gb-art,#gift .gb-spk,.pz-rays::before,.pz-m,.pz-halo,.pz-spk{animation:none!important}
  #hint.hide,#theme.hide,#toast.hide{translate:-50% 0!important;scale:none!important}
  #hint *{animation:none!important}#hint[data-s=idle] .st b{--tf:1;--tc:var(--ink)}#hint[data-s=idle] .st small{opacity:.62}#drag{scale:none!important}
- :is(#go,#again,#aplay,#lplay)::before,:is(#go,#again,#aplay,#lplay)::after{animation:none!important}
+ :is(#go,#again)::before,:is(#go,#again)::after{animation:none!important}
 }
 @media (prefers-reduced-transparency:reduce){
  .glass,.fs-panel,#toast,.sheet::before{background:#f6f6fa!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -760,6 +761,250 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
  #over,#over *,#over *::before,#over *::after{transition:none!important;animation:none!important}
  #over button:active,#over .acts .row button:hover{transform:none}
 }
+
+:root{
+ --wada-ink:#0d1c43;
+ --wada-slate:#485477;
+ --wada-paper:#f7f8fa;
+ --wada-snow:#ffffff;
+ --wada-mist:#e9e8f3;
+ --wada-lavender:#e4e3f0;
+ --wada-violet:#4f4086;
+ --wada-iris:#66629c;
+ --wada-pine:#004f46;
+ --wada-rose:#a72144;
+ --wada-brown:#7c4226;
+ --wada-coral:#f15a30;
+ --wada-sakura:#f9c1ce;
+ --wada-leaf:#489b6e;
+ --wada-orchid:#713b4c;
+ --wada-pink:#f37f94;
+ --wada-steel:#97acc8;
+ --wada-grape:#59256a;
+ --wada-melon:#fbe9ed;
+ --wada-lilac:#eceaf6;
+ --wada-honey:#fdf0dc;
+ --wada-tea:#e5f4ed;
+ --wada-midnight:#30345e;
+ --text-main:var(--wada-ink);
+ --text-secondary:var(--wada-slate);
+ --text-inverse:var(--wada-snow);
+ --surface-canvas:var(--wada-mist);
+ --surface-sheet:var(--wada-paper);
+ --surface-raised:var(--wada-snow);
+ --surface-control:var(--wada-lavender);
+ --action-primary:var(--wada-violet);
+ --action-pressed:var(--wada-midnight);
+ --action-secondary:var(--wada-violet);
+ --action-disabled:var(--wada-slate);
+ --action-gift:var(--wada-orchid);
+ --action-chest:var(--wada-brown);
+ --state-ready:var(--wada-coral);
+ --state-done:var(--wada-pine);
+ --surface-gift:var(--wada-melon);
+ --surface-prize:var(--wada-lilac);
+ --surface-chest:var(--wada-honey);
+ --surface-streak:var(--wada-tea);
+ --progress-active:var(--wada-iris);
+ --hero-classic:var(--wada-violet);
+ --hero-frog:var(--wada-pine);
+ --hero-jelly:var(--wada-rose);
+ --hero-rabbit:var(--wada-ink);
+ --hero-metal:var(--wada-steel);
+ --hero-lava:var(--wada-grape);
+ --hero-pink:var(--wada-pink);
+ --gap-0:0px;
+ --gap-2:2px;
+ --gap-4:4px;
+ --gap-6:6px;
+ --gap-8:8px;
+ --gap-10:10px;
+ --gap-12:12px;
+ --gap-14:14px;
+ --gap-16:16px;
+ --gap-18:18px;
+ --gap-20:20px;
+ --gap-22:22px;
+ --gap-24:24px;
+ --gap-28:28px;
+ --gap-32:32px;
+ --radius-tile:20px;
+ --radius-panel:28px;
+ --radius-pill:999px;
+ --size-touch:44px;
+ --size-main:56px;
+ --size-dock:64px;
+ --type-caption:13px;
+ --type-footnote:14px;
+ --type-body:17px;
+ --type-action:18px;
+ --type-title:20px;
+ --type-large:28px;
+ --type-logo:48px;
+ --type-score:80px;
+ --motion-press:130ms;
+ --motion-sheet:320ms;
+ --font:ui-rounded,"SF Pro Rounded",Allo,system-ui,sans-serif;
+ --ink:var(--text-main);
+ --glass-drop:0 2px 6px #0d1c4309;
+ --glass-blur:none;
+ --glass-fill:linear-gradient(#ffffffe8,#ffffffc7);
+}
+#hud{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
+#hud .glass{background:#ffffffda;box-shadow:none}
+#hud .glass:before,#hud .glass:after{content:none}
+#hud .pill,body.st-open #hud #best{height:var(--size-touch);font-size:var(--type-body);font-weight:750}
+#hud #lives.zero{display:none}
+#hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
+#hud #snd svg{width:23px;height:23px}
+#pauseRun svg{width:20px;height:20px}
+#pauseRun[hidden]{display:none}
+#hud #best:not(.glass){opacity:.84}
+#hud #score{font-size:40px}
+#start .card h1.logo{font-size:clamp(34px,5.75vh,var(--type-logo));letter-spacing:-.03em}
+#start #daily1{min-height:var(--size-touch);color:var(--text-secondary);font:700 1rem var(--font);opacity:1;padding:0 14px;gap:8px}
+#start #daily1 svg{width:18px;height:18px}
+#start #daily1:after{opacity:.9}
+#start #daily1:disabled:after{display:none}
+#heroStage .pickerArrow{width:var(--size-touch);height:var(--size-touch);background:#ffffffa8;opacity:1;color:var(--text-secondary)}
+#heroStage button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#start #skins{gap:4px}
+#start #heroName{text-align:center;font-size:var(--type-title);font-weight:750;line-height:1.2}
+#start #skinfo{height:auto;min-height:28px;display:flex;flex-wrap:wrap;gap:5px 12px;font-size:var(--type-footnote);white-space:normal;color:var(--text-secondary)}
+#start #skinfo[hidden]{display:none}
+#start #skinfo .rq{opacity:1}
+#start #pawnColors{gap:4px}
+#start #pawnColors .swatch:before{width:28px;height:28px}
+#start .swatch[aria-pressed=true]:after{inset:3px;border-width:2.5px}
+#start #go,#again,#resumeRun,#revive{border-radius:var(--radius-pill);min-height:var(--size-main);font:750 1.125rem var(--font);text-shadow:none;box-shadow:none}
+#start #go:disabled{background:var(--surface-control);color:var(--action-disabled);box-shadow:inset 0 0 0 1px #0d1c431f}
+#revive{background:#ffffffbb;color:var(--text-main);font-size:1.0625rem}
+#start .acts .row,#over .acts .row{padding:4px;background:#ffffffbc;border:1px solid #ffffffd9;border-radius:var(--radius-pill);min-height:var(--size-dock);align-items:center}
+:is(#start,#over) .acts .row button{min-height:54px;font:650 .8125rem var(--font);color:var(--text-secondary);opacity:1;gap:3px}
+:is(#start,#over) .acts .row button:active{background:var(--surface-control);color:var(--ink)}
+:is(#start,#over) .acts .row button svg{width:23px;height:23px}
+#over #home,#over #daily2,#over #rankline{color:var(--text-secondary)}
+#over #resultStats,#over #pgsub,#over #ovtxt{color:var(--text-secondary)}
+#over #rankline{min-height:var(--size-touch)}
+#over #resultSpot{margin-bottom:var(--gap-12)}
+#over .resultScore #final{font-size:min(var(--score-size),clamp(52px,10vh,var(--type-score)))}
+#over #prog .bar{height:6px}
+#over #home span{font-size:1rem}
+#hint .st small,#hint.full .st small{opacity:1;color:var(--text-secondary);font-size:var(--type-caption)}
+#hint .st b{color:var(--ink);background:none;animation:none}
+#hint .s2,#hint .s1,#hint .st small{animation:none;opacity:1}
+#hint .s2 b,#hint .ar{color:var(--text-secondary);opacity:1}
+#hint[data-s=go] .s2 b,#hint[data-s=go] .s2 small{color:var(--state-done)}
+#hint[data-s=go] .s1 b{color:var(--text-secondary)}
+#hint[data-s=late] .s2 b{color:var(--wada-rose)}
+#hint{background:#fffffff5}
+#hint.full{border-radius:var(--radius-panel)}
+
+.fsheet.hide{pointer-events:none}
+#album .fs-panel,#lboard .fs-panel,#rewards .fs-panel{background:var(--surface-sheet);border-radius:var(--radius-panel) var(--radius-panel) 0 0;backdrop-filter:none;-webkit-backdrop-filter:none;
+ left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
+#album .fs-panel{max-width:860px}
+#album .fs-head,#lboard .fs-head,#rewards .fs-head{height:68px;padding-top:6px}
+#album .fs-head h2,#lboard .fs-head h2,#rewards .fs-head h2{font:800 1.25rem var(--font)}
+.fsheet .xbtn,#rewardsClose{height:var(--size-touch);width:var(--size-touch);top:15px;right:var(--gap-16);box-shadow:none;background:var(--surface-control)}
+.fsheet .xbtn svg{width:17px;height:17px}
+.fsheet .seg{flex:none;min-height:52px;margin:0 16px 12px;background:var(--surface-control)}
+.fsheet .seg button{min-height:var(--size-touch);padding:0 4px;opacity:1;color:var(--text-secondary);font:650 .9375rem var(--font)}
+.fsheet .seg button[aria-selected=true]{font-weight:800;color:var(--text-main)}
+.fsheet .seg-thumb{background:var(--surface-raised);box-shadow:0 1px 3px #0d1c4314}
+#album .fs-body,#lboard .fs-body{padding:0 var(--gap-16) max(24px,env(safe-area-inset-bottom));outline-offset:-3px}
+#album [hidden]{display:none}
+#album #asub,#ldemo.note{font-size:.875rem;line-height:1.35;color:var(--text-secondary);opacity:1;margin:0 auto 14px}
+#album .tile{padding:8px 8px 14px;grid-template-rows:auto 1fr;border-radius:var(--radius-tile);background:var(--surface-raised);box-shadow:none}
+#album .tile.sel{background:var(--surface-prize);box-shadow:inset 0 0 0 2px var(--action-primary)}
+#album .tile .tx{display:flex;flex-direction:column;gap:2px}
+#album .tile .tx>*{white-space:normal;overflow:visible;line-height:1.27}
+#album .tile .perk,#album .tile .req{font-size:.8125rem;opacity:1;color:var(--text-secondary)}
+#album .tile:not(.locked) .perk{color:var(--state-done)}
+#album .tile b{font-size:1.0625rem}
+#album .tile .tv{padding-bottom:85%}
+#album .tile .tv img,#album .tile .tv canvas{object-fit:contain}
+#album :is(#finds,#mats){margin-top:4px}
+#album .find,#album .mat{background:var(--surface-raised);border-radius:var(--radius-tile)}
+#album :is(#finds,#mats) .fsub,#album .mat small{font-size:.875rem;line-height:1.3;color:var(--text-secondary);opacity:1}
+#album .mat{grid-template-rows:auto auto}
+#album .mat small{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+#album .find.locked :is(b,span){opacity:1;color:var(--text-secondary)}
+#album #mgrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+#album #fcount,#album #mcount{color:var(--action-primary)}
+#lboard .fs-foot{flex:none;position:static;background:var(--surface-sheet);padding:10px 16px max(16px,env(safe-area-inset-bottom))}
+#lboard #lme{margin:0;border-radius:var(--radius-tile);background:var(--surface-prize)}
+#lboard #lme small,#lboard .lr :is(.cc,.rk){color:var(--text-secondary);opacity:1}
+#lboard .lr{min-height:52px;font-size:1rem}
+#lboard .pod b{font-size:.9375rem}
+#lboard .pod .sc{font-size:1rem;opacity:1}
+#rewards .reward{border-radius:var(--radius-tile)}
+#rewards #gift{background:var(--surface-gift);--button:var(--action-gift)}
+#rewards #prize{background:var(--surface-prize);--button:var(--action-primary)}
+#rewards #chest{background:var(--surface-chest);--button:var(--action-chest)}
+#rewards #strk{background:var(--surface-streak);border-radius:var(--radius-tile)}
+#rewards .reward p,#gsub,#strk .sk-tx span{color:var(--text-secondary);opacity:1}
+#rewards .reward button{min-height:var(--size-touch)}
+#rewards .reward button.alt{background:var(--surface-raised)}
+#rewards .reward button:disabled{color:var(--action-disabled)}
+#rewards .gl.done .gr{opacity:1;color:var(--text-secondary)}
+#rewards .gl .bar i{background:var(--progress-active)}
+#rewards .gl.done .bar i{background:var(--state-done)}
+#rewards .gl.done .gn{color:var(--state-done)}
+#rewards .gl b{font-size:.9375rem}
+#rewards #prize button:not(:disabled):only-of-type{box-shadow:none}
+#rewards .gl .gi svg.cn{stroke:none}
+#rewards .gl .gi{color:var(--action-primary)}
+#rewards .gl.done .gi{color:var(--state-done)}
+#pausePanel{position:fixed;inset:0;display:grid;place-items:center;z-index:7;background:#0d1c4352;padding:20px}
+#pausePanel[hidden]{display:none}
+.pauseContent{width:min(100%,328px);padding:24px;display:grid;gap:16px;text-align:center;border-radius:var(--radius-panel);background:var(--surface-sheet)}
+.pauseContent h2{font-size:var(--type-large);margin:0}
+.pauseContent p{margin:0;color:var(--text-secondary);font-size:1.0625rem}
+#resumeRun{background:var(--action-primary);color:var(--text-inverse)}
+#pauseSound{background:var(--surface-control);color:var(--text-main);box-shadow:none;text-shadow:none;min-height:var(--size-touch)}
+@media(max-height:700px){
+ #start #go,#again,#revive{min-height:48px}
+ #start .acts .row,#over .acts .row{min-height:54px}
+ :is(#start,#over) .acts .row button{min-height:44px}
+}
+@media(max-height:540px){
+ #start .card h1.logo{font-size:26px}
+ #start #daily1{font-size:14px;padding:0 6px}
+ #start #heroName{display:none}
+ #start #go,#again,#revive{min-height:44px}
+ #start .acts .row,#over .acts .row{padding:0;border:none;min-height:44px}
+ :is(#start,#over) .acts .row button{min-height:44px}
+ #over .resultScore #final{font-size:min(9vw,46px)}
+ #album .fs-head,#lboard .fs-head,#rewards .fs-head{height:58px}
+ .fsheet .xbtn,#rewardsClose{top:10px}
+ #heroStage .pickerArrow{width:44px;height:44px}
+}
+@media(max-width:365px){
+ #hud{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+ #hud .pill{gap:3px;font-size:15px;padding-inline:5px 9px}
+ #hud #res{gap:4px}
+ #start .acts .row button span,#over .acts .row button span{font-size:12px}
+ #start #heroName{font-size:17px}
+ #hint.full{gap:5px;padding-inline:10px}
+ #hint.full .st b{font-size:18px}
+ .fsheet .seg button{font-size:14px}
+ #album .tile .req,#album .tile .perk{font-size:12px}
+ #album #mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .sheet,.fsheet,.sheet *,.fsheet *,#hint,#hint *,#hud *{animation:none!important;transition:none!important}
+ .sheet button:active,.fsheet button:active,#hud button:active{transform:none;filter:brightness(.85)}
+}
+@media(prefers-contrast:more){
+ .fsheet button,.sheet button{outline:1px solid currentColor}
+ .sheet button:focus-visible,.fsheet button:focus-visible{outline-width:3px}
+ .fsheet .fs-body *:is(p,small,.req,.perk,.gn),:is(#start,#over) .acts .row button{color:var(--ink)!important}
+}
+#hint[data-s=idle] :is(.s1,.s2,.st b,.st small,.ar){animation:none;opacity:1}
+#hint[data-s=idle] .st b{--tf:1;--tc:var(--text-main)}
+#hint.full[data-s] .st small{opacity:1}
+#start #go:disabled{color:var(--action-disabled)}
 </style>
 </head>
 <body>
@@ -785,7 +1030,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
-<div id="hud"><div><div id="score">0</div><div id="best">Best 0</div><div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run · one try</div><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span class="rb">FEVER ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div></div>
+<div id="hud"><div><div id="score">0</div><div id="best">Best 0</div><div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run · one try</div><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span class="rb">FEVER ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div></div>
 <div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-sakura"/></svg><span>−1 life</span></div>
 <div id="pop">+2</div>
 <div id="streak" class="hide">×2</div>
@@ -794,7 +1039,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 <div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b><small>anywhere</small></span><i class="ar">›</i><span class="st s2"><b>Release</b><small>to jump</small></span></div><span class="st s3"><b>You got it!</b><small>guide off · trust your eye</small></span></div>
 <div id="drag" class="glass" aria-hidden="true"><b>No need to drag</b><small>just hold, then let go</small></div>
 <div id="theme" class="glass hide"><span class="dots"></span><span id="tlabel"></span></div>
-<div id="start" class="sheet hide"><div class="card"><div class="pane pane-a"><h1 class="logo">LEAPLING</h1><button id="daily1" class="link dlink"><svg class="ico"><use href="#i-day"/></svg><span></span></button></div><div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div><div class="pane pane-b"><div id="skins" class="skins" role="group" aria-label="Character style"><div id="pawnColors" role="group" aria-label="Pawn color"></div><div id="skinfo" class="sk-info" aria-live="polite"></div></div></div><div class="pane acts"><button id="go">Play</button>
+<div id="start" class="sheet hide"><div class="card"><div class="pane pane-a"><h1 class="logo">LEAPLING</h1><button id="daily1" class="link dlink"><svg class="ico"><use href="#i-day"/></svg><span></span></button></div><div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div><div class="pane pane-b"><div id="skins" class="skins" role="group" aria-label="Character style"><div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div><div id="skinfo" class="sk-info" aria-live="polite"></div></div></div><div class="pane acts"><button id="go">Play</button>
  <div class="row"><button id="col1" aria-label="Collection"><svg class="ico"><use href="#i-col"/></svg><span>Collection</span></button><button id="rewardsOpen" aria-haspopup="dialog"><svg class="ico"><use href="#i-gift"/></svg><span>Rewards</span></button><button id="lb1" class="lbbtn" aria-label="Leaderboard"><svg class="ico"><use href="#i-rank"/></svg><span>Leaderboard</span></button></div></div>
  </div></div>
 <section id="over" class="sheet hide" aria-labelledby="ovtxt">
@@ -872,24 +1117,30 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 
 <div id="album" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="atitle"><div class="fs-panel">
  <header class="fs-head"><h2 id="atitle">Collection</h2><button id="ax" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></header>
- <div class="fs-body"><p id="asub">Each piece gives a lasting bonus.</p><div id="agrid"></div>
-  <section id="finds"><h3>Finds <span id="fcount">0/6</span></h3><p class="fsub">Stay on a special block for 2 seconds to find its item and get bonus points.</p><div id="fgrid"></div></section>
-  <section id="mats"><h3>Platforms <span id="mcount">0/40</span></h3><p class="fsub">Patterns of your platforms. New ones come from the prize machine.</p><div id="mgrid"></div></section></div>
- <footer class="fs-foot"><button id="aplay">Play</button></footer></div></div>
+ <div id="aseg" class="seg" role="tablist" aria-label="Collection category" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-controls="figures">Figures</button><button role="tab" aria-controls="finds">Finds</button><button role="tab" aria-controls="mats">Platforms</button></div>
+ <div class="fs-body" tabindex="0" aria-label="Collection"><section id="figures" role="tabpanel"><p id="asub">Collect figures to unlock bonuses.</p><div id="agrid"></div></section>
+  <section id="finds" hidden role="tabpanel"><h3>Finds <span id="fcount">0/6</span></h3><p class="fsub">Stay on a special block for 2 seconds to find its item and get bonus points.</p><div id="fgrid"></div></section>
+  <section id="mats" hidden role="tabpanel"><h3>Platforms <span id="mcount">0/40</span></h3><p class="fsub">Patterns of your platforms. New ones come from the prize machine.</p><div id="mgrid"></div></section></div>
+</div></div>
 <div id="lboard" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="ltitle"><div class="fs-panel">
  <header class="fs-head"><h2 id="ltitle">Leaderboard</h2><button id="lx" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></header>
- <div class="fs-body"><div id="lseg" class="seg" role="tablist" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-selected="true">World</button><button role="tab" aria-selected="false">Country</button><button role="tab" aria-selected="false">Today</button></div>
-  <p id="ldemo" class="note">Demo leaderboard: other players are placeholders, your best score is real. The live board turns on with Playgama.</p>
-  <div id="lview"><div id="podium"></div><ol id="lrows"></ol></div></div>
- <footer class="fs-foot"><div id="lme" class="merow"></div><button id="lplay">Play</button></footer></div></div>
+ <div id="lseg" class="seg" role="tablist" aria-label="Leaderboard scope" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-selected="true">World</button><button role="tab" aria-selected="false">Country</button><button role="tab" aria-selected="false">Today</button></div>
+ <div class="fs-body" tabindex="0" aria-label="Rankings"><p id="ldemo" class="note">Demo rankings · Your score is real</p>
+  <div id="lview" role="tabpanel" aria-live="polite"><div id="podium"></div><ol id="lrows"></ol></div></div>
+ <footer class="fs-foot"><div id="lme" class="merow"></div></footer></div></div>
 
 <div id="toast" class="hide"><div id="tview"></div><div><small id="tkind">New figure in your collection</small><b id="tname"></b><span id="tsub"></span></div></div>
+<div id="pausePanel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+ <div class="pauseContent"><h2 id="pauseTitle">Paused</h2><p id="pauseStats"></p>
+  <button id="resumeRun">Resume</button><button id="pauseSound"></button>
+ </div>
+</div>
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="8c9853418aac",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=8c9853418aac"></script>
-<script src="platform.js?v=8c9853418aac"></script>
-<script src="leapling.js?v=8c9853418aac"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="1c0cf20c186c",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=1c0cf20c186c"></script>
+<script src="platform.js?v=1c0cf20c186c"></script>
+<script src="leapling.js?v=1c0cf20c186c"></script>
 </body>
 </html>
