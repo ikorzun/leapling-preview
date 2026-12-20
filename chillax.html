@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=88ce5ecc23ad">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=88ce5ecc23ad">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=0ab622f9b2a6">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=0ab622f9b2a6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=88ce5ecc23ad">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=0ab622f9b2a6">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=88ce5ecc23ad">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=0ab622f9b2a6">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="88ce5ecc23ad">
+<meta name="build" content="0ab622f9b2a6">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -1005,19 +1005,20 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #dchip,#lboard #lme .rk{color:var(--hero-jelly)}
 #toast small,#toast span,#theme small,#drag small{color:var(--text-secondary);opacity:1}
 
-#toast,#theme,#hud #drag{
+#toast,#theme,#hud #drag,#hud #hint[data-s=grad]{
  background-color:rgba(255,255,255,.62);
  background-image:linear-gradient(155deg,#ffffff7a,transparent 42%,#ffffff24 75%,#ffffff65);
  -webkit-backdrop-filter:blur(2.5px) saturate(125%);backdrop-filter:blur(2.5px) saturate(125%);
  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #ffffffb3,0 6px 22px rgba(var(--ink-rgb),.095)}
-#toast.hide,#theme.hide,#hud #drag:not(.on){-webkit-backdrop-filter:none;backdrop-filter:none}
+#hud:has(#hint[data-s=grad]:not(.hide)) ~ #theme{bottom:max(132px,calc(env(safe-area-inset-bottom) + 88px))}
+#toast.hide,#theme.hide,#hud #hint[data-s=grad].hide,#hud #drag:not(.on){-webkit-backdrop-filter:none;backdrop-filter:none}
 #over #toast{padding:7px 14px;border-radius:22px}
 #toast #tkind:empty{display:none}
 #toast.new-find #tkind{color:#00683e;font-weight:600}
 
 #toast.new-find #tsub{position:relative;top:-.24em}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
- #toast,#theme,#hud #drag{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #toast,#theme,#hud #drag,#hud #hint[data-s=grad]{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 #rewards .reward button{min-width:var(--size-touch)}
 #lboard .medal{color:var(--text-main)}
@@ -1175,9 +1176,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="88ce5ecc23ad",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=88ce5ecc23ad"></script>
-<script src="platform.js?v=88ce5ecc23ad"></script>
-<script src="leapling.js?v=88ce5ecc23ad"></script>
+<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="0ab622f9b2a6",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=0ab622f9b2a6"></script>
+<script src="platform.js?v=0ab622f9b2a6"></script>
+<script src="leapling.js?v=0ab622f9b2a6"></script>
 </body>
 </html>
