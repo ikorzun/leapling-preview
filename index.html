@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="8cf4f9a05ebd">
+<meta name="build" content="21d4079bc30d">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -233,6 +233,7 @@ body.ov-open #drag,body.st-open #drag{visibility:hidden}
 #tview>img,#tview>canvas{scale:1.2}
 #tview canvas,.tv canvas{width:100%!important;height:100%!important;display:block}
 #tview img{width:100%;height:100%;display:block;object-fit:contain}
+#toast #tkind:empty{display:none}
 #toast small{display:block;font-size:13px;opacity:.6}#toast b{display:block;font-size:20px;margin:2px 0}#toast span{font-size:13px;opacity:.72}
 
 .fsheet{position:fixed;inset:0;background:rgba(var(--ink-rgb),0);transition:opacity .2s var(--ease-out)}
@@ -1161,9 +1162,9 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="8cf4f9a05ebd",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=8cf4f9a05ebd"></script>
-<script src="platform.js?v=8cf4f9a05ebd"></script>
-<script src="leapling.js?v=8cf4f9a05ebd"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="21d4079bc30d",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=21d4079bc30d"></script>
+<script src="platform.js?v=21d4079bc30d"></script>
+<script src="leapling.js?v=21d4079bc30d"></script>
 </body>
 </html>
