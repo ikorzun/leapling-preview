@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=41909126adf5">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=41909126adf5">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=1e4f37ba8c92">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=1e4f37ba8c92">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=41909126adf5">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=1e4f37ba8c92">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=41909126adf5">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=1e4f37ba8c92">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="41909126adf5">
+<meta name="build" content="1e4f37ba8c92">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -73,13 +73,11 @@ canvas{display:block}
 #fever{--glint:radial-gradient(circle,#ff243e,#ff4940 28%,#ff9968bd 51%,transparent 71%);--period:3.2s}
 
 #boosts .glass::before,#boosts .glass::after{content:"";position:absolute;pointer-events:none}
-#boosts .glass::before{inset:2px;z-index:-1;border-radius:inherit;border:1px solid #ffffffed;padding:2px;
- background:linear-gradient(115deg,#eefaf7,#fff 36%,#fcf8ff 67%,#eefaff) content-box,
-  linear-gradient(#fff3,#fff3) padding-box;
- box-shadow:0 0 0 2px #fff3}
-@supports (offset-path:inset(2px round 99px)){
+#boosts .glass::before{inset:2px;z-index:-1;border-radius:inherit;
+ background:linear-gradient(115deg,#eefaf7,#fff 36%,#fcf8ff 67%,#eefaff)}
+@supports (offset-path:inset(1px round 99px)){
  #boosts .glass::after{left:0;top:0;width:36px;height:36px;z-index:-2;
-  offset-path:inset(2px round 99px);offset-anchor:50% 50%;offset-rotate:0deg;background:var(--glint)}
+  offset-path:inset(1px round 99px);offset-anchor:50% 50%;offset-rotate:0deg;background:var(--glint)}
  @media(prefers-reduced-motion:no-preference){
   body:not(.ov-open,.st-open) #hud:not([inert]) #boosts .glass:not(.hide)::after{animation:perkGlow var(--period) linear infinite}
  }
@@ -1165,9 +1163,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="41909126adf5",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=41909126adf5"></script>
-<script src="platform.js?v=41909126adf5"></script>
-<script src="leapling.js?v=41909126adf5"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="1e4f37ba8c92",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=1e4f37ba8c92"></script>
+<script src="platform.js?v=1e4f37ba8c92"></script>
+<script src="leapling.js?v=1e4f37ba8c92"></script>
 </body>
 </html>
