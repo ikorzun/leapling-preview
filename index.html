@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="6efaffa4fe2b">
+<meta name="build" content="9a2adf5bc9b8">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -49,7 +49,6 @@ canvas{display:block}
 #snd svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #snd .sp{fill:currentColor}#snd .off{display:none}#snd.muted .on{display:none}#snd.muted .off{display:inline}#snd.muted{color:rgba(var(--ink-rgb),.55)}
 .pill{display:flex;align-items:center;gap:7px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;padding:7px 14px 7px 7px;border-radius:99px;transform-origin:80% 50%;transition:opacity .3s var(--ease-out)}
-#lives.zero{opacity:.45}
 .life-icon{width:24px;height:24px;display:block}
 .coin-ico{width:24px;height:24px;display:block}
 
@@ -575,7 +574,7 @@ button:disabled:active{transform:none}
  #best,.note,.credit,.tile .req,.lr .rk{opacity:.85}
 }
 
-body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!important}
+body.st-open #best.empty{display:none!important}
 #start .card{--stage-edge:22px;display:flex;align-items:stretch;max-width:680px;gap:clamp(8px,1.3vh,16px)}
 #start .card>.pane{display:contents}
 
@@ -827,7 +826,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #hud .glass{box-shadow:none}
 #hud button.glass,:is(#heroStage,#resultStage) .pickerArrow,#over #revive{filter:none}
 #hud .pill{height:var(--size-touch);font-size:var(--type-body);font-weight:750}
-#hud #lives.zero{display:none}
+body.st-open #lives,#hud #lives.zero{display:none}
 #hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
 #hud #snd svg{width:23px;height:23px}
 #pauseRun svg{width:20px;height:20px}
@@ -851,11 +850,11 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #daily1:disabled{opacity:1;cursor:default}
 #start .card{padding-top:calc(max(16px,env(safe-area-inset-top)) + 2 * var(--size-touch) + clamp(6px,3vh - 5px,20px))}
 @media(max-width:440px),(max-width:660px) and (min-aspect-ratio:1/1){
- #hud:has(#lives:not(.zero)) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
- #hud:has(#lives:not(.zero)) #res{gap:4px}
+ body:not(.st-open) #hud:has(#lives:not(.zero)) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
+ body:not(.st-open) #hud:has(#lives:not(.zero)) #res{gap:4px}
 }
 @media(max-width:365px){
- #hud:has(#lives:not(.zero)) .pill{gap:2px;padding-inline:4px 6px;font-size:14px}
+ body:not(.st-open) #hud:has(#lives:not(.zero)) .pill{gap:2px;padding-inline:4px 6px;font-size:14px}
  #hud .pill svg{width:18px;height:18px}
 }
 :is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -1025,11 +1024,11 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="cg" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".42" stop-color="#ffc24a"/><stop offset=".8" stop-color="#f39419"/><stop offset="1" stop-color="#c9600a"/></radialGradient>
  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#cg)"/><circle cx="12" cy="12" r="8.3" fill="none" stroke="#c9600a" stroke-opacity=".35" stroke-width="1.2"/><path d="M12 6.7l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff3c4" fill-opacity=".92"/></symbol>
- <symbol id="i-sakura" viewBox="0 0 24 24">
-  <path id="petal" d="M12 12Q4.7 6.4 9.9 1.15L12 3.2l2.1-2.05Q19.3 6.4 12 12" fill="#f37f94"/>
-  <use href="#petal" transform="rotate(72 12 12)"/><use href="#petal" transform="rotate(144 12 12)"/>
-  <use href="#petal" transform="rotate(216 12 12)"/><use href="#petal" transform="rotate(288 12 12)"/>
-  <circle cx="12" cy="12" r="3.3" fill="#c53c69"/><circle cx="12" cy="12" r="2" fill="#ffefae"/>
+ <radialGradient id="heartTint" cx="30%" cy="20%" r="85%">
+  <stop stop-color="#ff94a3"/><stop offset=".48" stop-color="#f45170"/><stop offset="1" stop-color="#c53c69"/>
+ </radialGradient>
+ <symbol id="i-heart" viewBox="0 0 24 24">
+  <path fill="url(#heartTint)" d="M12 5.7C8.3.6 1.2 2.8 1.2 8.9c0 4.3 4.3 8.2 9.6 12.1a2 2 0 0 0 2.4 0c5.3-3.9 9.6-7.8 9.6-12.1C22.8 2.8 15.7.6 12 5.7Z"/>
  </symbol>
  <symbol id="i-col" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="8" height="8" rx="2"/><rect x="12.5" y="12.5" width="8" height="8" rx="2"/><rect x="8" y="3.5" width="8" height="8" rx="2"/></symbol>
  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M3.5 20.5h17M5 20.5v-6h4.5v6M9.5 20.5V9h5v11.5M14.5 20.5v-8H19v8"/></symbol>
@@ -1044,13 +1043,13 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
-<div id="hud"><div><div id="scoreRow"><div id="score">0</div><div id="perk" class="glass hide"></div></div><h1 class="logo">LEAPLING</h1></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
+<div id="hud"><div><div id="scoreRow"><div id="score">0</div><div id="perk" class="glass hide"></div></div><h1 class="logo">LEAPLING</h1></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-heart"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
 <div id="menuStats"><div id="best" class="glass"></div><button id="daily1"><span class="glass"><svg class="ico" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></span></button></div>
 <div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>guide off · trust your eye</small></span></div>
 <div id="drag" class="glass" aria-hidden="true"><b>No need to drag</b><small>just hold, then let go</small></div>
 <div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run</div><div id="fever" class="glass hide"><span class="rb">FEVER ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
 </div>
-<div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-sakura"/></svg><span>−1 life</span></div>
+<div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>−1 life</span></div>
 <div id="pop">+2</div>
 <div id="streak" class="hide">×2</div>
 <div id="feverfx" class="rb">FEVER</div>
@@ -1157,9 +1156,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="6efaffa4fe2b",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=6efaffa4fe2b"></script>
-<script src="platform.js?v=6efaffa4fe2b"></script>
-<script src="leapling.js?v=6efaffa4fe2b"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="9a2adf5bc9b8",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=9a2adf5bc9b8"></script>
+<script src="platform.js?v=9a2adf5bc9b8"></script>
+<script src="leapling.js?v=9a2adf5bc9b8"></script>
 </body>
 </html>
