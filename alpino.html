@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=55cd8363eb6d">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=55cd8363eb6d">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=4ffbc1264df4">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4ffbc1264df4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=55cd8363eb6d">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=4ffbc1264df4">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=55cd8363eb6d">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=4ffbc1264df4">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="55cd8363eb6d">
+<meta name="build" content="4ffbc1264df4">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -232,7 +232,6 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 #theme .dots{display:flex}
 #theme .dots i{width:15px;height:15px;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 #theme .dots i:first-child{margin-left:0}
-#theme small{font-weight:500;opacity:.55}
 #ad{position:fixed;inset:0;display:grid;place-items:center;background:#0d1c43;color:#fff;text-align:center;transition:opacity .3s var(--ease-out),scale .4s var(--ease-out)}
 #ad.hide{opacity:0;scale:1.03;visibility:hidden;transition:opacity .22s var(--ease-out),scale .22s var(--ease-out),visibility 0s .25s}
 #ad small{display:block;font-size:13px;opacity:.6;margin-bottom:14px}
@@ -240,10 +239,10 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 #adring{width:84px;height:84px;margin:0 auto}
 #adring circle{fill:none;stroke-width:6}
 #adtag{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;font-size:13px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.12)}
-#toast{position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + max(94px,var(--hud-height,0px) + 8px));left:50%;translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:26px;width:min(92vw,360px);
+#toast{position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + max(62px,var(--hud-height,0px) + 8px));left:50%;translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:26px;width:min(92vw,360px);
  pointer-events:none;
  transition:translate .45s var(--ease-out),opacity .3s var(--ease-out),scale .45s var(--ease-out)}
-#toast.hide{translate:-50% -24px;opacity:0;scale:.96;transition-duration:.3s,.22s,.3s}
+#toast.hide{translate:-50% -6px;opacity:0;scale:.96;transition-duration:.3s,.22s,.3s}
 #tview{width:84px;height:84px;flex:none;position:relative}   
 #tview>img,#tview>canvas{scale:1.2}
 #tview canvas,.tv canvas{width:100%!important;height:100%!important;display:block}
@@ -1003,14 +1002,14 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #over #home,#over #daily2,#over #rankline{color:var(--text-main)}
 #rankline::after,#daily2:enabled::after{opacity:1}
 #dchip,#lboard #lme .rk{color:var(--hero-jelly)}
-#toast small,#toast span,#theme small,#drag small{color:var(--text-secondary);opacity:1}
+#toast small,#toast span,#drag small{color:var(--text-secondary);opacity:1}
 
 #toast,#theme,#hud #drag,#hud #hint[data-s=grad]{
  background-color:rgba(255,255,255,.62);
  background-image:linear-gradient(155deg,#ffffff7a,transparent 42%,#ffffff24 75%,#ffffff65);
  -webkit-backdrop-filter:blur(2.5px) saturate(125%);backdrop-filter:blur(2.5px) saturate(125%);
  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #ffffffb3,0 6px 22px rgba(var(--ink-rgb),.095)}
-#hud:has(#hint[data-s=grad]:not(.hide)) ~ #theme{bottom:max(132px,calc(env(safe-area-inset-bottom) + 88px))}
+#hud:has(#hint:not(.hide)) ~ #theme{bottom:max(132px,calc(env(safe-area-inset-bottom) + 88px))}
 #toast.hide,#theme.hide,#hud #hint[data-s=grad].hide,#hud #drag:not(.on){-webkit-backdrop-filter:none;backdrop-filter:none}
 #over #toast{padding:7px 14px;border-radius:22px}
 #toast #tkind:empty{display:none}
@@ -1066,8 +1065,8 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo">LEAPLING</h1></div><div id="res"><div id="lives" class="pill zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-heart"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
 <div id="menuStats"><div id="best" class="glass"></div><button id="daily1"><span class="glass"><svg class="ico" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></span></button></div>
 <div id="boosts"><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span>Fever ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div>
-<div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>guide off · trust your eye</small></span></div>
-<div id="drag" class="glass" aria-hidden="true"><b>No need to drag</b><small>just hold, then let go</small></div>
+<div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>Guide off</small></span></div>
+<div id="drag" class="glass" aria-hidden="true"><b>Hold, don’t drag</b><small>Release to jump</small></div>
 <div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run</div>
 </div>
 <div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>−1 life</span></div>
@@ -1156,18 +1155,18 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="album" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="atitle"><div class="fs-panel">
  <header class="fs-head"><h2 id="atitle">Collection</h2><button id="ax" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></header>
  <div id="aseg" class="seg" role="tablist" aria-label="Collection category" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-controls="figures">Figures</button><button role="tab" aria-controls="finds">Finds</button><button role="tab" aria-controls="mats">Platforms</button></div>
- <div class="fs-body" tabindex="0" aria-label="Collection"><section id="figures" role="tabpanel"><p id="asub">Collect figures to unlock bonuses.</p><div id="agrid"></div></section>
-  <section id="finds" hidden role="tabpanel"><h3>Finds <span id="fcount">0/6</span></h3><p class="fsub">Stay on a special block for 2 seconds to find its item and get bonus points.</p><div id="fgrid"></div></section>
-  <section id="mats" hidden role="tabpanel"><h3>Platforms <span id="mcount">0/40</span></h3><p class="fsub">Patterns of your platforms. New ones come from the prize machine.</p><div id="mgrid"></div></section></div>
+ <div class="fs-body" tabindex="0" aria-label="Collection"><section id="figures" role="tabpanel"><p id="asub">Figures unlock bonuses.</p><div id="agrid"></div></section>
+  <section id="finds" hidden role="tabpanel"><h3>Finds <span id="fcount">0/6</span></h3><p class="fsub">Wait 2s on a special block to collect.</p><div id="fgrid"></div></section>
+  <section id="mats" hidden role="tabpanel"><h3>Platforms <span id="mcount">0/40</span></h3><p class="fsub">Win patterns in the prize machine.</p><div id="mgrid"></div></section></div>
 </div></div>
 <div id="lboard" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="ltitle"><div class="fs-panel">
  <header class="fs-head"><h2 id="ltitle">Leaderboard</h2><button id="lx" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></header>
  <div id="lseg" class="seg" role="tablist" aria-label="Leaderboard scope" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-selected="true">World</button><button role="tab" aria-selected="false">Country</button><button role="tab" aria-selected="false">Today</button></div>
- <div class="fs-body" tabindex="0" aria-label="Rankings"><p id="ldemo" class="note">Demo rankings · Your score is real</p>
+ <div class="fs-body" tabindex="0" aria-label="Rankings"><p id="ldemo" class="note">Demo ranks · Real score</p>
   <div id="lview" role="tabpanel" aria-live="polite"><div id="podium"></div><ol id="lrows"></ol></div></div>
  <footer class="fs-foot"><div id="lme" class="merow"></div></footer></div></div>
 
-<div id="toast" class="hide"><div id="tview"></div><div><small id="tkind">New figure in your collection</small><b id="tname"></b><span id="tsub"></span></div></div>
+<div id="toast" class="hide"><div id="tview"></div><div><small id="tkind">New figure</small><b id="tname"></b><span id="tsub"></span></div></div>
 <div id="pausePanel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
  <div class="pauseContent"><h2 id="pauseTitle">Paused</h2><p id="pauseStats"></p>
   <button id="resumeRun">Resume</button><button id="pauseSound"></button>
@@ -1176,9 +1175,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="55cd8363eb6d",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=55cd8363eb6d"></script>
-<script src="platform.js?v=55cd8363eb6d"></script>
-<script src="leapling.js?v=55cd8363eb6d"></script>
+<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="4ffbc1264df4",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=4ffbc1264df4"></script>
+<script src="platform.js?v=4ffbc1264df4"></script>
+<script src="leapling.js?v=4ffbc1264df4"></script>
 </body>
 </html>
