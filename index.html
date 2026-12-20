@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="5d1f9ef289c6">
+<meta name="build" content="373f1bc1a9b1">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -578,25 +578,25 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #start .card h1.logo{font-size:clamp(34px,6.1vh,60px)}
 #start #daily1{margin:0;background:transparent;color:var(--ink);opacity:.74}
 #start .card>#heroStage{position:relative;display:block;flex:1 1 0;min-height:96px;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
-#heroStage:active{cursor:grabbing}
+:is(#heroStage,#resultStage):active{cursor:grabbing}
 @media (max-width:355px){#start #skinfo{font-size:12px;gap:7px}}
-#heroStage button.hero{position:absolute;left:50%;top:54%;padding:0;min-width:0;min-height:0;aspect-ratio:1;background:none;box-shadow:none;transition:none;touch-action:pan-y}
-#heroStage button.hero[hidden]{display:none}
-#heroStage img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
-#heroStage .pickerArrow{position:absolute;z-index:12;translate:-50% -50%;width:46px;height:46px;min-height:0;padding:0;background:none;color:var(--ink);box-shadow:none;opacity:.62}
-#heroStage .pickerArrow svg.ico{width:24px;height:24px;stroke-width:2.2}
-#heroStage .pickerArrow[hidden]{display:none}
-@media (hover:hover){#heroStage .pickerArrow:hover{opacity:1;transform:scale(1.1)}}
-#heroStage .pickerArrow:active{transform:scale(.88)}
-#heroStage button.hero:focus-visible,#start button:focus-visible,#home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:is(#heroStage,#resultStage) button.hero{position:absolute;left:50%;top:54%;padding:0;min-width:0;min-height:0;aspect-ratio:1;background:none;box-shadow:none;transition:none;touch-action:pan-y}
+:is(#heroStage,#resultStage) button.hero[hidden]{display:none}
+:is(#heroStage,#resultStage) img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+:is(#heroStage,#resultStage) .pickerArrow{position:absolute;z-index:12;translate:-50% -50%;width:46px;height:46px;min-height:0;padding:0;background:none;color:var(--ink);box-shadow:none;opacity:.62}
+:is(#heroStage,#resultStage) .pickerArrow svg.ico{width:24px;height:24px;stroke-width:2.2}
+:is(#heroStage,#resultStage) .pickerArrow[hidden]{display:none}
+@media (hover:hover){:is(#heroStage,#resultStage) .pickerArrow:hover{opacity:1;transform:scale(1.1)}}
+:is(#heroStage,#resultStage) .pickerArrow:active{transform:scale(.88)}
+:is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #start #skins{margin:0;gap:0;min-height:44px;align-content:center}
 #start #pawnColors{display:flex;justify-content:center}
 #start #skinfo{height:42px;overflow:visible}
-#start #go[data-action=unlock]:enabled{background:linear-gradient(180deg,var(--unlock-a),var(--unlock-b) 62%);color:var(--unlock-ink);text-shadow:none}
-#start #go[data-action=unlock]::before,#start #go[data-action=unlock]::after{content:none}
-#start #go .cost{display:inline-flex;align-items:center;gap:5px}
-#start #go .cost::before{content:'·';margin-right:3px}
-#start #go .cost svg{width:21px;height:21px}
+:is(#go,#again)[data-action=unlock]:enabled{background:linear-gradient(180deg,var(--unlock-a),var(--unlock-b) 62%);color:var(--unlock-ink);text-shadow:none}
+:is(#go,#again)[data-action=unlock]::before,:is(#go,#again)[data-action=unlock]::after{content:none}
+:is(#go,#again) .cost{display:inline-flex;align-items:center;gap:5px}
+:is(#go,#again) .cost::before{content:'·';margin-right:3px}
+:is(#go,#again) .cost svg{width:21px;height:21px}
 #start #go:disabled{background:rgba(var(--ink-rgb),.095);color:rgba(var(--ink-rgb),.6);text-shadow:none;filter:none;opacity:1;box-shadow:none}
 #start .previewLock{display:flex;align-items:center;gap:4px}
 #start #pawnColors[hidden]{display:none}
@@ -655,15 +655,17 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #ovtxt{margin:0;font:700 clamp(17px,2.4vh,23px)/1.2 var(--font);color:rgba(var(--ink-rgb),.77)}
 #final{font-size:min(var(--score-size,22vw),clamp(54px,10.5vh,98px));font-weight:900;letter-spacing:-.04em;line-height:1.04;font-variant-numeric:tabular-nums}
 #resultStats{font-size:16px;line-height:1.4;margin-top:4px;font-weight:600;color:rgba(var(--ink-rgb),.77)}
-#over :is(#home,#rankline,#daily2){background:none;color:rgba(var(--ink-rgb),.78);box-shadow:none;text-shadow:none;font-size:15px;min-height:44px;padding:0 6px}
+#over :is(#rankline,#daily2){background:none;color:rgba(var(--ink-rgb),.78);box-shadow:none;text-shadow:none;font-size:15px;min-height:44px;padding:0 6px}
 #rankline{margin:auto;width:max-content;max-width:100%;z-index:1}
 #rankline[aria-busy=true]{visibility:hidden}
 #rankline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rankline svg,#daily2 svg{width:17px;height:17px}
-#over #home{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:0;align-self:center;height:min(100%,328px);width:min(100%,316px);border-radius:24px;padding:0}
-#home img{width:87%;height:100%;object-fit:contain;pointer-events:none;transform:scale(1.14)}
-#home span{display:flex;align-items:center;gap:9px;min-height:36px}
-#home span::after,#rankline::after,#daily2:enabled::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
+#resultStage{position:relative;align-self:center;width:min(100%,420px);height:min(100%,350px);min-height:0;
+ overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
+#resultStage #home{transform:translate(-50%,-50%);z-index:10;min-height:0;touch-action:pan-y}
+#resultStage .hero{border-radius:24px}
+#resultStage #home img{transform:scale(1.4)}
+#rankline::after,#daily2:enabled::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
 .resultFoot{width:min(100%,360px);align-self:center;min-width:0}
 #resultSpot{display:grid;align-items:center;min-height:clamp(68px,11vh,104px);margin:0 0 clamp(8px,2vh,22px);text-align:left}
 #resultSpot:has(#prog[hidden]):not(:has(#toast:not(.hide))){display:none}
@@ -704,7 +706,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
  .resultScore{align-self:end}
  #resultStats{font-size:14px}
  #over #rankline{font-size:14px}
- #over #home{align-self:start}
+ #resultStage{align-self:start}
  #final{font-size:min(calc(var(--score-size) * .5),clamp(46px,10.5vh,98px))}
 }
 @media (max-height:440px) and (orientation:landscape){
@@ -715,7 +717,6 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
  #again,#revive{min-height:44px;font-size:16px}
  #over .acts .row button span{display:none}
  #over #toast small{display:none}
- #over #home span{min-height:30px}
 }
 @media (max-height:680px) and (max-aspect-ratio:1/1){
  .resultScore{position:static}
@@ -724,7 +725,6 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 }
 @media (max-height:620px){
  #over .acts .row button span{display:none}
- #over #home span{min-height:28px}
  #resultSpot{min-height:58px}
  #over #toast small{display:none}
 }
@@ -824,7 +824,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 }
 #hud{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
 #hud .glass{box-shadow:none}
-#hud button.glass,#heroStage .pickerArrow,#over #revive{filter:none}
+#hud button.glass,:is(#heroStage,#resultStage) .pickerArrow,#over #revive{filter:none}
 #hud .pill,body.st-open #hud #best{height:var(--size-touch);font-size:var(--type-body);font-weight:750}
 #hud #lives.zero{display:none}
 #hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
@@ -853,8 +853,8 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #start #daily1 svg{width:18px;height:18px}
 #start #daily1:after{opacity:1}
 #start #daily1:disabled:after{display:none}
-#heroStage .pickerArrow{width:var(--size-touch);height:var(--size-touch);background:var(--glass-fill);opacity:1;color:var(--text-main)}
-#heroStage button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+:is(#heroStage,#resultStage) .pickerArrow{width:var(--size-touch);height:var(--size-touch);background:var(--glass-fill);opacity:1;color:var(--text-main)}
+:is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 #start #skins{gap:var(--gap-4);--hero-title:var(--type-title)}
 @media(min-height:541px){#start #skins{min-height:calc(var(--size-touch) + var(--gap-4) + 1.2 * var(--hero-title))}}
@@ -866,7 +866,9 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #start #pawnColors .swatch:before{width:28px;height:28px}
 #start .swatch[aria-pressed=true]:after{inset:2px;border-width:3px;box-shadow:0 0 0 2px var(--surface-raised) inset}
 #start #go,#again,#resumeRun,#revive{border-radius:var(--radius-pill);min-height:var(--size-main);font:750 1.125rem var(--font);text-shadow:none;box-shadow:none}
-#start #go:disabled{background:var(--surface-control);color:var(--action-disabled);box-shadow:inset 0 0 0 1px #0d1c431f}
+#over #again[data-action=unlock]:disabled{opacity:1;filter:none;gap:6px;flex-wrap:wrap;font-size:16px}
+#again .need{font-size:13px;font-weight:650}
+#start #go:disabled,#over #again:disabled{background:var(--surface-control);color:var(--action-disabled);box-shadow:inset 0 0 0 1px #0d1c431f}
 #revive{background:var(--glass-fill);color:var(--text-main);font-size:1.0625rem}
 #start .acts .row,#over .acts .row{padding:4px;background:var(--glass-fill);border:1px solid #ffffffd9;border-radius:var(--radius-pill);min-height:var(--size-dock);align-items:center}
 :is(#start,#over) .acts .row button{min-height:54px;font:700 .875rem/1.2 var(--font);color:var(--text-main);opacity:1;gap:3px}
@@ -878,7 +880,6 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #over #resultSpot{margin-bottom:var(--gap-12)}
 #over .resultScore #final{font-size:min(var(--score-size),clamp(52px,10vh,var(--type-score)))}
 #over #prog .bar{height:6px}
-#over #home span{font-size:1rem}
 #hint .st small,#hint.full .st small{opacity:1;color:var(--text-secondary);font-size:var(--type-caption)}
 #hint .st b{color:var(--ink);background:none;animation:none}
 #hint .s2,#hint .s1,#hint .st small{animation:none;opacity:1}
@@ -966,7 +967,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
  #over .resultScore #final{font-size:min(9vw,46px)}
  #album .fs-head,#lboard .fs-head,#rewards .fs-head{height:58px}
  .fsheet .xbtn,#rewardsClose{top:10px}
- #heroStage .pickerArrow{width:44px;height:44px}
+ :is(#heroStage,#resultStage) .pickerArrow{width:44px;height:44px}
 }
 @media(max-width:365px){
  #hud{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
@@ -998,8 +999,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #start .acts .row button svg,#over .acts .row button svg{stroke-width:2.1}
 #start #go,#again{font-weight:800;letter-spacing:.005em}
 #over #home,#over #daily2,#over #rankline{color:var(--text-main)}
-#over #home{overflow:clip}
-#home span::after,#rankline::after,#daily2:enabled::after{opacity:1}
+#rankline::after,#daily2:enabled::after{opacity:1}
 #dchip,#lboard #lme .rk{color:var(--hero-jelly)}
 #toast small,#toast span,#theme small,#drag small{color:var(--text-secondary);opacity:1}
 #rewards .reward button{min-width:var(--size-touch)}
@@ -1073,7 +1073,9 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
    <div id="resultStats"></div>
    <button id="rankline" hidden><svg class="ico"><use href="#i-rank"/></svg><span></span></button>
   </div>
-  <button id="home"><img id="resultHero" alt="" draggable="false"><span>Change character</span></button>
+  <div id="resultStage" role="group" tabindex="0" aria-label="Choose character">
+   <button id="home" class="hero" aria-label="Main menu"><img id="resultHero" alt="" draggable="false"></button>
+  </div>
   <div class="resultFoot">
    <div id="resultSpot" role="status">
     <div id="prog" hidden>
@@ -1161,9 +1163,9 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="5d1f9ef289c6",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=5d1f9ef289c6"></script>
-<script src="platform.js?v=5d1f9ef289c6"></script>
-<script src="leapling.js?v=5d1f9ef289c6"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="373f1bc1a9b1",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=373f1bc1a9b1"></script>
+<script src="platform.js?v=373f1bc1a9b1"></script>
+<script src="leapling.js?v=373f1bc1a9b1"></script>
 </body>
 </html>
