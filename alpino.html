@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=4ffbc1264df4">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4ffbc1264df4">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=8c64eb294f67">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=8c64eb294f67">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=4ffbc1264df4">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=8c64eb294f67">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=4ffbc1264df4">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=8c64eb294f67">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="4ffbc1264df4">
+<meta name="build" content="8c64eb294f67">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -183,45 +183,57 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 
 #hint{position:fixed;inset-inline:0;margin-inline:auto;width:max-content;min-height:48px;
  bottom:max(clamp(20px,7vh,60px),calc(env(safe-area-inset-bottom) + 12px));
- display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 18px 6px 12px;border-radius:99px;
- pointer-events:auto;touch-action:none;cursor:pointer;white-space:nowrap;color:var(--ink);box-shadow:none}
+ display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;
+ pointer-events:auto;touch-action:none;cursor:pointer;white-space:nowrap;color:var(--ink)}
 #hint>*{pointer-events:none}
-#hint:active{scale:.98}
 #hint,#drag{transition-property:opacity,translate,display,scale;transition-duration:.2s;transition-behavior:allow-discrete}
 #hint.hide,#drag:not(.on){display:none;pointer-events:none;opacity:0;translate:0 4px}
 @starting-style{#hint:not(.hide),#drag.on{opacity:0;translate:0 4px}}
-#hint.full{padding-right:20px}
-#hint .hf{display:block;flex:none;height:34px;width:auto;aspect-ratio:101/150;transform-origin:50% 6%;transition:transform .25s var(--ease-out)}
-#hint.full .hf{height:36px}
+#hint .hf{display:block;flex:none;width:40px;height:40px;overflow:visible}
+#hint.full .hf{width:48px;height:48px}
 #hint .hs{display:flex;align-items:center;gap:8px}
-#hint .st{display:flex;flex-direction:column;align-items:flex-start;transform-origin:0 50%;transition:scale .3s var(--ease-out)}
-#hint .st b{font-size:16px;font-weight:615;line-height:1.1;padding:.14em 0 .2em;margin:-.14em 0 -.2em;color:transparent;-webkit-background-clip:text;background-clip:text;
- background:linear-gradient(var(--tc,var(--hint-color,var(--pb))),var(--tc,var(--hint-color,var(--pb)))) 0 0/calc(var(--tf,0)*100%) 100% no-repeat,color-mix(in srgb,var(--ink) 34%,transparent);
- -webkit-background-clip:text;background-clip:text}   
+#hint .st{display:flex;flex-direction:column;align-items:flex-start}
+#hint .st b{font-size:16px;font-weight:500;line-height:1.15}
 #hint.full .st b{font-size:20px}
-#hint .s3 small{font-size:var(--type-caption);font-weight:500;line-height:1.25;color:var(--text-secondary)}
-#hint .ar{font-style:normal;font-size:20px;font-weight:550;line-height:1;opacity:.3;margin-top:-3px}
-#hint.full .ar{margin-top:-1px;font-size:24px}
+#hint .ar{font:500 20px/1 var(--font);margin-top:-2px}
+#hint.full .ar{font-size:24px}
+#hint .s2 b,#hint .ar,#hint[data-s=go] .s1 b{color:var(--text-secondary)}
+#hint[data-s=go] .s2 b{color:var(--state-done)}
+#hint[data-s=late] .s2 b{color:var(--wada-rose)}
 #hint .s3{display:none}
-#hint:is([data-s=hold],[data-s=go],[data-s=late]) .s1 b{--tf:var(--hf,0)}   
-#hint:is([data-s=go],[data-s=late]) .s2 b{--tf:1;transition:background-size .14s var(--ease-out)}
-#hint[data-s=late] .s2 b,#hint[data-s=grad] .s3 b{--tc:var(--ink)}#hint[data-s=grad] .s3 b{--tf:1}
-#hint[data-s=go] .s2{scale:1.06}   
-#hint.full[data-s=go] .s2{animation:hgo 1s var(--ease-out) infinite}   
-#hint[data-s=hold] .hf,#hint[data-s=late] .hf{transform:translateY(2px) scale(.92)}
-#hint[data-s=go] .hf{transform:translateY(-3px)}
 #hint[data-s=grad] .hs,#hint[data-s=grad] .hf{display:none}
-#hint[data-s=grad]{padding:10px 24px}
-#hint[data-s=grad] .s3{display:flex;opacity:1;align-items:center}
-#hint[data-s=idle] .hf{animation:hpress 2.6s var(--ease-out) infinite}
-#hint[data-s=idle] .s1 b{animation:hs1 2.6s linear infinite}
-#hint[data-s=idle] .s2{animation:hs2 2.6s var(--ease-out) infinite}#hint[data-s=idle] .s2 b{animation:hs2b 2.6s var(--ease-out) infinite}
-#hint.hide *,body.ov-open #hint *,body.st-open #hint *{animation-play-state:paused}   
-@keyframes hpress{0%,6%{transform:translateY(-3px)}14%,58%{transform:translateY(2px) scale(.92)}66%,100%{transform:translateY(-3px)}}
-@keyframes hs1{0%,13%{background-size:0% 100%}56%,90%{background-size:100% 100%}97%,100%{background-size:0% 100%}}
-@keyframes hs2{0%,57%{scale:1}62%,86%{scale:1.06}94%,100%{scale:1}}
-@keyframes hs2b{0%,57%{background-size:0% 100%}61%,88%{background-size:100% 100%}96%,100%{background-size:0% 100%}}
-@keyframes hgo{0%,100%{scale:1.06}45%{scale:1.13}}
+#hint[data-s=grad]{padding:10px 24px;border-radius:var(--radius-panel)}
+#hint[data-s=grad] .s3{display:flex;align-items:center}
+#hint .s3 b{font-weight:615}
+#hint .s3 small{font-size:var(--type-caption);font-weight:500;line-height:1.25;color:var(--text-secondary)}
+
+#hint .hf ellipse{transform-origin:22px 39px}
+#hint .echo{opacity:.42}
+#hint .contact{opacity:.78}
+@media (prefers-reduced-motion:no-preference){
+ #hint .tip{transition:transform .18s var(--ease-out)}
+ #hint[data-s=idle] .tip{animation:tapPress 2.6s ease-in-out infinite}
+ #hint[data-s=idle] .contact{animation:tapContact 2.6s ease-in-out infinite}
+ #hint[data-s=idle] .echo{animation:tapEcho 2.6s var(--ease-out) infinite}
+ #hint[data-s=go] .tip{transform:translate(2px,-6px)}
+ #hint[data-s=go] .contact{stroke:var(--state-done)}
+}
+@keyframes tapPress{
+ 0%,7%,76%,100%{transform:translate(2px,-6px)}
+ 20%,57%{transform:translate(0,0)}
+}
+@keyframes tapContact{
+ 0%,13%,80%,100%{opacity:.58;transform:scale(.88)}
+ 22%,58%{opacity:.94;transform:scale(1)}
+}
+@keyframes tapEcho{
+ 0%,14%,100%{opacity:.26;transform:scale(.87)}
+ 19%{opacity:0;transform:scale(.54)}
+ 26%{opacity:.62;transform:scale(.76)}
+ 57%{opacity:0;transform:scale(1.05)}
+ 64%{opacity:0;transform:scale(.87)}
+ 86%{opacity:.26;transform:scale(.87)}
+}
 #drag{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 18px 9px;border-radius:20px;pointer-events:none;white-space:nowrap;color:var(--ink)}
 #drag b{font-size:16px;font-weight:615;line-height:1.15}
 #drag small{font-size:12.5px;font-weight:500;opacity:.62}
@@ -566,8 +578,6 @@ button:disabled:active{transform:none}
  .sheet.hide .card>*,.sheet.hide .pane>*,.fsheet.hide .fs-body>*,#lview.swap{transform:none!important;translate:none!important}
  .chest.ready .chart img,.chest.open .chart img,#gift .gb-halo,#gift .gb-fl,#gift .gb-art,#gift .gb-spk,.pz-rays::before,.pz-m,.pz-halo,.pz-spk{animation:none!important}
  #theme.hide,#toast.hide{translate:-50% 0!important;scale:none!important}
- #hint:active{scale:none}
- #hint *{animation:none!important}#hint[data-s=idle] .st b{--tf:1;--tc:var(--ink)}
  :is(#go,#again)::before,:is(#go,#again)::after{animation:none!important}
 }
 @media (prefers-reduced-transparency:reduce){
@@ -886,13 +896,6 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #over #resultSpot{margin-bottom:var(--gap-12)}
 #over .resultScore #final{font-size:min(var(--score-size),clamp(52px,10vh,var(--type-score)))}
 #over #prog .bar{height:6px}
-#hint .st b{color:var(--ink);background:none;animation:none}
-#hint .s2,#hint .s1{animation:none;opacity:1}
-#hint .s2 b,#hint .ar{color:var(--text-secondary);opacity:1}
-#hint[data-s=go] .s2 b{color:var(--state-done)}
-#hint[data-s=go] .s1 b{color:var(--text-secondary)}
-#hint[data-s=late] .s2 b{color:var(--wada-rose)}
-#hint.full{border-radius:var(--radius-panel)}
 
 .fsheet.hide{pointer-events:none}
 #album .fs-panel,#lboard .fs-panel,#rewards .fs-panel{background:var(--surface-sheet);border-radius:var(--radius-panel) var(--radius-panel) 0 0;backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -977,7 +980,7 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  #hud #res{gap:4px}
  #start .acts .row button span,#over .acts .row button span{font-size:12px}
  #start #skins{--hero-title:17px}
- #hint.full{gap:8px;padding-inline:10px 18px}
+ #hint.full{gap:6px;padding-inline:8px}
  #hint.full .st b{font-size:18px}
  .fsheet .seg button{font-size:14px}
  #album .tile .req,#album .tile .perk{font-size:12px}
@@ -992,8 +995,6 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  .sheet button:focus-visible,.fsheet button:focus-visible{outline-width:3px}
  .fsheet .fs-body *:is(p,small,.req,.perk,.gn),:is(#start,#over) .acts .row button{color:var(--ink)!important}
 }
-#hint[data-s=idle] :is(.s1,.s2,.st b,.ar){animation:none;opacity:1}
-#hint[data-s=idle] .st b{--tf:1;--tc:var(--text-main)}
 
 #start #go:enabled,#over #again{filter:none}
 #start #go:disabled{filter:none}
@@ -1032,8 +1033,8 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  #lboard #ldemo{margin-bottom:6px}
 }
 @media (max-height:380px),(min-width:520px) and (max-width:660px) and (min-aspect-ratio:1/1){
- #hint.full{padding:5px 16px 5px 10px;gap:8px}
- #hint.full .hf{height:32px}
+ #hint.full{padding:0 8px;gap:6px}
+ #hint.full .hf{width:40px;height:40px}
  #hint.full .st b{font-size:17px}
 }
 
@@ -1065,7 +1066,27 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo">LEAPLING</h1></div><div id="res"><div id="lives" class="pill zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-heart"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
 <div id="menuStats"><div id="best" class="glass"></div><button id="daily1"><span class="glass"><svg class="ico" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></span></button></div>
 <div id="boosts"><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span>Fever ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div>
-<div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>Guide off</small></span></div>
+<div id="hint" class="hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><svg class="hf" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="tapSkin" gradientUnits="userSpaceOnUse" x1="37" y1="6" x2="20" y2="39">
+   <stop offset=".09" stop-color="#ffce96" stop-opacity="0"/><stop offset=".39" stop-color="#ffc38c"/><stop offset=".72" stop-color="#ff866c"/><stop offset="1" stop-color="#e34a72"/>
+  </linearGradient>
+  <linearGradient id="tapNail" x1="0" y1="0" x2=".28" y2="1">
+   <stop stop-color="#fff0d3"/><stop offset="1" stop-color="#ffad9a"/>
+  </linearGradient>
+  <linearGradient id="tapWaves">
+   <stop stop-color="#6156bc"/><stop offset="1" stop-color="#8f72cd"/>
+  </linearGradient>
+ </defs>
+ <g fill="none" stroke="url(#tapWaves)" stroke-width="1.7">
+  <ellipse class="echo" cx="22" cy="39" rx="19.5" ry="9"/>
+  <ellipse class="contact" cx="22" cy="39" rx="11.5" ry="5.2"/>
+ </g>
+ <g class="tip">
+  <path fill="url(#tapSkin)" d="M32 1C28 6 24.6 11 22.8 16.4C22 19 17.4 26.1 15.8 30.5C12.8 38.8 23.8 43.1 28.3 36.2C30.3 33.2 32.2 29.4 34 26.2C35.6 23.3 37.2 22.1 39.2 19.8L48 9Z"/>
+  <path fill="url(#tapNail)" d="M18.6 30.3C19.1 28.6 20.8 25.6 22 24.9C24.2 23.5 29 26 28.1 28.9C27.6 31.1 25.6 34.5 24 35C21.2 35.9 17.7 33.2 18.6 30.3Z"/>
+ </g>
+</svg><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>Guide off</small></span></div>
 <div id="drag" class="glass" aria-hidden="true"><b>Hold, don’t drag</b><small>Release to jump</small></div>
 <div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run</div>
 </div>
@@ -1175,9 +1196,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="4ffbc1264df4",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=4ffbc1264df4"></script>
-<script src="platform.js?v=4ffbc1264df4"></script>
-<script src="leapling.js?v=4ffbc1264df4"></script>
+<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="8c64eb294f67",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=8c64eb294f67"></script>
+<script src="platform.js?v=8c64eb294f67"></script>
+<script src="leapling.js?v=8c64eb294f67"></script>
 </body>
 </html>
