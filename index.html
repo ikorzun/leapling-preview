@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="465eef9dec23">
+<meta name="build" content="2edd0722488d">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -42,7 +42,7 @@ canvas{display:block}
 
 #hud{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;pointer-events:none}
 #score{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;transform-origin:0 70%;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-#best{display:none}
+#hud .logo,#best{display:none}
 #res{display:flex;gap:8px;align-items:center}
 
 #snd{position:relative;isolation:isolate;pointer-events:auto;flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;color:var(--ink);text-shadow:none}
@@ -88,7 +88,6 @@ canvas{display:block}
 #hud #score{color:#000;opacity:1}
 #drag,#dchip,#fever{grid-column:1/-1;justify-self:start;margin-top:8px}
 #drag{justify-self:center}
-body.st-open #best{display:flex;align-items:center;width:max-content;height:38px;margin-top:0;padding:0 14px;border-radius:99px;font-size:18px;font-weight:700;opacity:1;color:var(--ink)}
 .skins{display:grid;gap:12px;margin:0 0 4px;container-type:inline-size}
 .sk-info{height:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden}
 .sk-info[hidden]{display:none}
@@ -129,7 +128,6 @@ body.st-open #best{display:flex;align-items:center;width:max-content;height:38px
 .pane-a>:nth-child(2){--d:.04s}.pane-a>:nth-child(3){--d:.08s}.pane-a>:nth-child(4){--d:.11s}.pane-b>*{--d:.14s}.acts>*,.card>.credit{--d:.16s}
 .sheet.hide .card>:not(.pane),.sheet.hide .pane>*{opacity:0;translate:0 8px;transition-duration:.15s;transition-delay:0s}
 .card h1,.card h2{font-size:46px;line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em}
-.card h1.logo{font-size:44px;letter-spacing:.01em}   
 body.is-paused :is(#toast,#streak,#pop){visibility:hidden!important}
 body.st-open #scoreRow,body.st-open #dchip,body.st-open #fever{display:none}
 body.ov-open #hud>:not(#res){visibility:hidden}
@@ -590,7 +588,6 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #start .acts>#go,#start .card>.acts>.row{align-self:stretch}
 #start .acts>.row{flex:none}
 #heroStage{margin-inline:calc(-1 * var(--stage-edge));overflow:clip}
-#start .card h1.logo{font-size:clamp(34px,6.1vh,60px)}
 #start #daily1{margin:0;background:transparent;color:var(--ink);opacity:.74}
 #start .card>#heroStage{position:relative;display:block;flex:1 1 0;min-height:96px;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
 :is(#heroStage,#resultStage):active{cursor:grabbing}
@@ -642,7 +639,6 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
  #start .card>.acts{order:1}
  #start .card{gap:4px}
  #start .card>.pane-a{white-space:nowrap}
- #start .card h1.logo{font-size:26px}
  #start #daily1{padding:5px;font-size:12px}
  #start #go{flex:1;min-width:0;min-height:44px;max-width:260px;font-size:16px}
  #start .acts>.row{flex:none;width:144px}
@@ -840,7 +836,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #hud{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
 #hud .glass{box-shadow:none}
 #hud button.glass,:is(#heroStage,#resultStage) .pickerArrow,#over #revive{filter:none}
-#hud .pill,body.st-open #hud #best{height:var(--size-touch);font-size:var(--type-body);font-weight:750}
+#hud .pill{height:var(--size-touch);font-size:var(--type-body);font-weight:750}
 #hud #lives.zero{display:none}
 #hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
 #hud #snd svg{width:23px;height:23px}
@@ -853,18 +849,21 @@ body:not(.st-open,.ov-open) #hud #snd,
 @container(max-width:175px){
  #perk{font-size:clamp(11px,8cqw,12px);padding-inline:5px}
 }
-#hud #best{width:max-content;white-space:nowrap}
+
+body.st-open #hud .logo{display:block;width:max-content;margin:0;font-size:min(18cqw,10vw,var(--type-logo));font-weight:900;letter-spacing:0;line-height:var(--size-touch)}
+body.st-open #best{display:flex;align-items:center;width:max-content;height:32px;margin-top:4px;border-radius:var(--radius-pill);padding-inline:11px;
+ font-size:15px;font-weight:750;line-height:1;white-space:nowrap;color:var(--ink)}
+@media (min-height:501px),(max-width:519px){
+ #hud:has(#best:not(.empty)) ~ #start .card{padding-top:calc(max(16px,env(safe-area-inset-top)) + 86px)}
+}
 @media(max-width:440px),(max-width:660px) and (min-aspect-ratio:1/1){
  #hud:has(#lives:not(.zero)) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
  #hud:has(#lives:not(.zero)) #res{gap:4px}
- body.st-open #hud #best{font-size:15px;padding-inline:9px}
 }
 @media(max-width:365px){
  #hud:has(#lives:not(.zero)) .pill{gap:2px;padding-inline:4px 6px;font-size:14px}
  #hud .pill svg{width:18px;height:18px}
- body.st-open #hud #best{font-size:13px;padding-inline:7px}
 }
-#start .card h1.logo{font-size:clamp(34px,5.75vh,var(--type-logo));letter-spacing:-.03em;line-height:1.16}
 #start #daily1{min-height:var(--size-touch);color:var(--text-main);font:700 1rem var(--font);opacity:1;padding:0 14px;gap:8px}
 #start #daily1 svg{width:18px;height:18px}
 #start #daily1:after{opacity:1}
@@ -972,7 +971,6 @@ body:not(.st-open,.ov-open) #hud #snd,
  :is(#start,#over) .acts .row button{min-height:44px}
 }
 @media(max-height:540px){
- #start .card h1.logo{font-size:26px}
  #start #daily1{font-size:14px;padding:0 6px}
  #start #heroName{display:none}
  #start #go,#again,#revive{min-height:44px}
@@ -1057,7 +1055,7 @@ body:not(.st-open,.ov-open) #hud #snd,
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
-<div id="hud"><div><div id="scoreRow"><div id="score">0</div><div id="perk" class="glass hide"></div></div><div id="best" class="glass"></div></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
+<div id="hud"><div><div id="scoreRow"><div id="score">0</div><div id="perk" class="glass hide"></div></div><h1 class="logo">LEAPLING</h1><div id="best" class="glass"></div></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
 <div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>guide off · trust your eye</small></span></div>
 <div id="drag" class="glass" aria-hidden="true"><b>No need to drag</b><small>just hold, then let go</small></div>
 <div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run · one try</div><div id="fever" class="glass hide"><span class="rb">FEVER ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -1068,7 +1066,7 @@ body:not(.st-open,.ov-open) #hud #snd,
 <div id="feverfx" class="rb">FEVER</div>
 <div id="touch"></div>
 <div id="theme" class="glass hide"><span class="dots"></span><span id="tlabel"></span></div>
-<div id="start" class="sheet hide"><div class="card"><div class="pane pane-a"><h1 class="logo">LEAPLING</h1><button id="daily1" class="link dlink"><svg class="ico"><use href="#i-day"/></svg><span></span></button></div><div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div><div class="pane pane-b"><div id="skins" class="skins" role="group" aria-label="Character style"><div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div><div id="skinfo" class="sk-info" aria-live="polite"></div></div></div><div class="pane acts"><button id="go">Play</button>
+<div id="start" class="sheet hide"><div class="card"><div class="pane pane-a"><button id="daily1" class="link dlink"><svg class="ico"><use href="#i-day"/></svg><span></span></button></div><div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div><div class="pane pane-b"><div id="skins" class="skins" role="group" aria-label="Character style"><div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div><div id="skinfo" class="sk-info" aria-live="polite"></div></div></div><div class="pane acts"><button id="go">Play</button>
  <div class="row"><button id="col1" aria-label="Collection"><svg class="ico"><use href="#i-col"/></svg><span>Collection</span></button><button id="rewardsOpen" aria-haspopup="dialog"><svg class="ico"><use href="#i-gift"/></svg><span>Rewards</span></button><button id="lb1" class="lbbtn" aria-label="Leaderboard"><svg class="ico"><use href="#i-rank"/></svg><span>Leaderboard</span></button></div></div>
  </div></div>
 <section id="over" class="sheet hide" aria-labelledby="ovtxt">
@@ -1169,9 +1167,9 @@ body:not(.st-open,.ov-open) #hud #snd,
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="465eef9dec23",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=465eef9dec23"></script>
-<script src="platform.js?v=465eef9dec23"></script>
-<script src="leapling.js?v=465eef9dec23"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="2edd0722488d",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=2edd0722488d"></script>
+<script src="platform.js?v=2edd0722488d"></script>
+<script src="leapling.js?v=2edd0722488d"></script>
 </body>
 </html>
