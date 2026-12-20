@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="3e8ee5c12adf">
+<meta name="build" content="465eef9dec23">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -598,10 +598,10 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 :is(#heroStage,#resultStage) button.hero{position:absolute;left:50%;top:54%;padding:0;min-width:0;min-height:0;aspect-ratio:1;background:none;box-shadow:none;transition:none;touch-action:pan-y}
 :is(#heroStage,#resultStage) button.hero[hidden]{display:none}
 :is(#heroStage,#resultStage) img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
-:is(#heroStage,#resultStage) .pickerArrow{position:absolute;z-index:12;translate:-50% -50%;width:46px;height:46px;min-height:0;padding:0;background:none;color:var(--ink);box-shadow:none;opacity:.62}
+:is(#heroStage,#resultStage) .pickerArrow{position:absolute;z-index:12;translate:-50% -50%;width:var(--size-touch);height:var(--size-touch);min-height:0;padding:0;background:none;color:var(--ink);box-shadow:none;opacity:.55}
 :is(#heroStage,#resultStage) .pickerArrow svg.ico{width:24px;height:24px;stroke-width:2.2}
 :is(#heroStage,#resultStage) .pickerArrow[hidden]{display:none}
-@media (hover:hover){:is(#heroStage,#resultStage) .pickerArrow:hover{opacity:1;transform:scale(1.1)}}
+@media (hover:hover){:is(#heroStage,#resultStage) .pickerArrow:hover{opacity:.8;transform:scale(1.1)}}
 :is(#heroStage,#resultStage) .pickerArrow:active{transform:scale(.88)}
 :is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #start #skins{margin:0;gap:0;min-height:44px;align-content:center}
@@ -869,7 +869,6 @@ body:not(.st-open,.ov-open) #hud #snd,
 #start #daily1 svg{width:18px;height:18px}
 #start #daily1:after{opacity:1}
 #start #daily1:disabled:after{display:none}
-:is(#heroStage,#resultStage) .pickerArrow{width:var(--size-touch);height:var(--size-touch);background:var(--glass-fill);opacity:1;color:var(--text-main)}
 :is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 #start #skins{gap:var(--gap-4);--hero-title:var(--type-title)}
@@ -982,7 +981,6 @@ body:not(.st-open,.ov-open) #hud #snd,
  #over .resultScore #final{font-size:min(9vw,46px)}
  #album .fs-head,#lboard .fs-head,#rewards .fs-head{height:58px}
  .fsheet .xbtn,#rewardsClose{top:10px}
- :is(#heroStage,#resultStage) .pickerArrow{width:44px;height:44px}
 }
 @media(max-width:365px){
  #hud{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
@@ -1171,9 +1169,9 @@ body:not(.st-open,.ov-open) #hud #snd,
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="3e8ee5c12adf",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=3e8ee5c12adf"></script>
-<script src="platform.js?v=3e8ee5c12adf"></script>
-<script src="leapling.js?v=3e8ee5c12adf"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="465eef9dec23",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=465eef9dec23"></script>
+<script src="platform.js?v=465eef9dec23"></script>
+<script src="leapling.js?v=465eef9dec23"></script>
 </body>
 </html>
