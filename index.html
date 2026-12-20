@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="d6eff72c8e80">
+<meta name="build" content="fbe95f33f237">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -53,9 +53,8 @@ canvas{display:block}
 .life-icon{width:24px;height:24px;display:block}
 .coin-ico{width:24px;height:24px;display:block}
 
-#scoreRow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding-right:6px}
-#scoreRow>*{flex:none}
-#scoreRow:has(#perk:not(.hide)) #score{transform-origin:45% 65%}
+#scoreRow{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#hud:has(#hint:not(.hide)) #scoreRow{min-height:70px}
 #perk{padding:4px 9px;border-radius:99px;overflow:hidden;
  color:#16663c;font-size:13px;font-weight:750;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #perk.hide,#dchip.hide,#fever.hide{display:none}
@@ -89,6 +88,7 @@ canvas{display:block}
 
 #hud #score{color:#000;opacity:1}
 #hint,#drag,#dchip,#fever{grid-column:1/-1;justify-self:start;margin-top:8px}
+#hint,#drag{justify-self:center}
 body.st-open #best{display:flex;align-items:center;width:max-content;height:38px;margin-top:0;padding:0 14px;border-radius:99px;font-size:18px;font-weight:700;opacity:1;color:var(--ink)}
 .skins{display:grid;gap:12px;margin:0 0 4px;container-type:inline-size}
 .sk-info{height:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden}
@@ -846,12 +846,10 @@ body:not(.st-open,.ov-open) #hud #snd,
 #hud>:first-child{container-type:inline-size}
 #hud #score{font-size:clamp(18px,calc(138cqw / var(--digits,5)),40px);width:max-content}
 @container(max-width:175px){
- #scoreRow{column-gap:6px;padding-right:4px}
  #perk{font-size:clamp(11px,8cqw,12px);padding-inline:5px}
 }
-@container(max-width:115px){#scoreRow{column-gap:5px;padding-right:3px}}
 #hud #best{width:max-content;white-space:nowrap}
-@media(max-width:440px){
+@media(max-width:440px),(max-width:660px) and (min-aspect-ratio:1/1){
  #hud:has(#lives:not(.zero)) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
  #hud:has(#lives:not(.zero)) #res{gap:4px}
  body.st-open #hud #best{font-size:15px;padding-inline:9px}
@@ -1025,7 +1023,16 @@ body:not(.st-open,.ov-open) #hud #snd,
  #lboard .pod .medal{margin:0;grid-row:span 2}
  #lboard #ldemo{margin-bottom:6px}
 }
-@media (max-height:380px){
+
+@media (min-width:520px) and (min-aspect-ratio:1/1){
+ #hud{grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);column-gap:8px}
+ #hud>:first-child{grid-area:1/1}
+ #hud #res{grid-area:1/3;justify-self:end}
+ #hint{grid-area:1/2;margin-top:0}
+ #drag{justify-self:start}
+ #hud:has(#hint:not(.hide)) #scoreRow{min-height:0}
+}
+@media (max-height:380px),(min-width:520px) and (max-width:660px) and (min-aspect-ratio:1/1){
  #hint.full{padding:5px 16px 5px 10px;gap:8px}
  #hint.full .hf{height:32px}
  #hint.full .st b{font-size:17px}
@@ -1168,9 +1175,9 @@ body:not(.st-open,.ov-open) #hud #snd,
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="d6eff72c8e80",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=d6eff72c8e80"></script>
-<script src="platform.js?v=d6eff72c8e80"></script>
-<script src="leapling.js?v=d6eff72c8e80"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="fbe95f33f237",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=fbe95f33f237"></script>
+<script src="platform.js?v=fbe95f33f237"></script>
+<script src="leapling.js?v=fbe95f33f237"></script>
 </body>
 </html>
