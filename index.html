@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="373f1bc1a9b1">
+<meta name="build" content="8cf4f9a05ebd">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -68,10 +68,9 @@ canvas{display:block}
 #feverfx{position:fixed;left:50%;top:24%;translate:-50% -50%;pointer-events:none;opacity:0;font-weight:900;font-size:46px;letter-spacing:.05em;filter:drop-shadow(0 6px 16px rgba(13,28,67,.16))}
 #feverfx.show{animation:lifefx 1.15s var(--ease-out) forwards}
 
-#score{transition:color .3s var(--ease-out)}#score.near{color:var(--red)}
-body.night #score:not(.near){color:#fff;text-shadow:0 1px 0 rgba(13,28,67,.35)}body.night #best:not(.near):not(.new){color:#fff}
-#best{transition:color .3s var(--ease-out),opacity .3s var(--ease-out)}
-body.st-open #best,body.st-open.night #best:not(.near):not(.new){display:flex;align-items:center;width:max-content;height:38px;margin-top:0;padding:0 14px;border-radius:99px;font-size:18px;font-weight:700;opacity:1;color:var(--ink)}   #best.near{opacity:1;color:var(--accent);font-weight:800}#best.new{opacity:1;color:#ff8d28;font-weight:800}   
+#hud #score,#hud #best:not(.glass){color:#000;opacity:1}
+#best.near,#best.new{font-weight:800}
+body.st-open #best{display:flex;align-items:center;width:max-content;height:38px;margin-top:0;padding:0 14px;border-radius:99px;font-size:18px;font-weight:700;opacity:1;color:var(--ink)}
 .skins{display:grid;gap:12px;margin:0 0 4px;container-type:inline-size}
 .sk-info{height:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden}
 .sk-info[hidden]{display:none}
@@ -831,7 +830,6 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #hud #snd svg{width:23px;height:23px}
 #pauseRun svg{width:20px;height:20px}
 #pauseRun[hidden]{display:none}
-#hud #best:not(.glass){opacity:.84}
 
 #hud>:first-child{flex:1;container-type:inline-size}
 #hud #res{flex-shrink:0}
@@ -1163,9 +1161,9 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="373f1bc1a9b1",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=373f1bc1a9b1"></script>
-<script src="platform.js?v=373f1bc1a9b1"></script>
-<script src="leapling.js?v=373f1bc1a9b1"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="8cf4f9a05ebd",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=8cf4f9a05ebd"></script>
+<script src="platform.js?v=8cf4f9a05ebd"></script>
+<script src="leapling.js?v=8cf4f9a05ebd"></script>
 </body>
 </html>
