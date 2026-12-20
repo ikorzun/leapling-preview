@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="1b9181ce7928">
+<meta name="build" content="27584ef2d0ea">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -40,9 +40,9 @@ canvas{display:block}
  background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 32%,rgba(255,255,255,0) 52%,rgba(255,255,255,.6));
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 
-#hud{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#hud{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;pointer-events:none}
 #score{font-size:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;transform-origin:0 70%;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-#best{font-size:14px;font-weight:600;opacity:.6;margin-top:6px}
+#best{display:none}
 #res{display:flex;gap:8px;align-items:center}
 
 #snd{position:relative;isolation:isolate;pointer-events:auto;flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;color:var(--ink);text-shadow:none}
@@ -76,7 +76,7 @@ canvas{display:block}
 }
 @keyframes perkGlow{to{offset-distance:100%}}
 
-#fever{display:flex;width:max-content;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:900;letter-spacing:.06em;padding:6px 12px;border-radius:99px;transition:opacity .25s var(--ease-out),translate .3s var(--ease-out)}
+#fever{display:flex;width:max-content;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.06em;padding:6px 12px;border-radius:99px;transition:opacity .25s var(--ease-out),translate .3s var(--ease-out)}
 .rb{background:linear-gradient(90deg,#e31f26,#f15a30 22%,#fcb315 42%,#3fa66b 62%,#3d7fd9 80%,#7d4fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
 #fever .dots{display:flex;gap:4px}#fever .dots i{width:7px;height:7px;border-radius:50%;background:rgba(var(--ink-rgb),.14);transition:background .2s var(--ease-out)}
 #fever .dots i.on{background:var(--accent)}
@@ -88,8 +88,8 @@ canvas{display:block}
 #feverfx{position:fixed;left:50%;top:24%;translate:-50% -50%;pointer-events:none;opacity:0;font-weight:900;font-size:46px;letter-spacing:.05em;filter:drop-shadow(0 6px 16px rgba(13,28,67,.16))}
 #feverfx.show{animation:lifefx 1.15s var(--ease-out) forwards}
 
-#hud #score,#hud #best:not(.glass){color:#000;opacity:1}
-#best.near,#best.new{font-weight:800}
+#hud #score{color:#000;opacity:1}
+#hint,#drag,#dchip,#fever{grid-column:1/-1;justify-self:start;margin-top:8px}
 body.st-open #best{display:flex;align-items:center;width:max-content;height:38px;margin-top:0;padding:0 14px;border-radius:99px;font-size:18px;font-weight:700;opacity:1;color:var(--ink)}
 .skins{display:grid;gap:12px;margin:0 0 4px;container-type:inline-size}
 .sk-info{height:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden}
@@ -132,9 +132,9 @@ body.st-open #best{display:flex;align-items:center;width:max-content;height:38px
 .sheet.hide .card>:not(.pane),.sheet.hide .pane>*{opacity:0;translate:0 8px;transition-duration:.15s;transition-delay:0s}
 .card h1,.card h2{font-size:46px;line-height:1.05;margin:0;font-weight:900;letter-spacing:-.02em}
 .card h1.logo{font-size:44px;letter-spacing:.01em}   
-body.is-paused :is(#hint,#toast,#drag,#streak,#pop){visibility:hidden!important}
+body.is-paused :is(#toast,#streak,#pop){visibility:hidden!important}
 body.st-open #scoreRow,body.st-open #dchip,body.st-open #fever{display:none}
-body.ov-open #hud>:first-child{visibility:hidden}
+body.ov-open #hud>:not(#res){visibility:hidden}
 #hud{z-index:3}.fsheet{z-index:4}#toast{z-index:5}#ad{z-index:8}
 .card p{font-size:16px;line-height:1.45;margin:0 0 12px;opacity:.72}
 .credit{display:block;font-size:11.5px;line-height:1.35;opacity:.45;margin-top:4px}
@@ -176,13 +176,15 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .link[hidden]{display:none}
 .dlink{display:flex;align-items:center;gap:6px;margin:0 0 12px}.dlink svg.ico{width:17px;height:17px}.dlink span{overflow:hidden;text-overflow:ellipsis}
 .dlink.go{color:var(--accent);background:rgba(241,90,48,.1)}
-body.ov-open #hint,body.st-open #hint{visibility:hidden}   
+body.st-open :is(#hint,#drag){visibility:hidden}   
 
-#dchip{display:flex;width:max-content;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:700;padding:6px 12px 6px 10px;border-radius:99px;color:var(--accent);transition:opacity .25s var(--ease-out),translate .3s var(--ease-out)}
+#dchip{display:flex;width:max-content;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 12px 6px 10px;border-radius:99px;color:var(--accent);transition:opacity .25s var(--ease-out),translate .3s var(--ease-out)}
 #dchip svg.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-#hint{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 18px 6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap;color:var(--ink);box-shadow:none;transition:opacity .3s var(--ease-out),translate .35s var(--ease-out)}
-#hint.hide{opacity:0;translate:-50% -12px}
+#hint{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 18px 6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap;color:var(--ink);box-shadow:none}
+#hint,#drag{transition-property:opacity,translate,display;transition-duration:.2s;transition-behavior:allow-discrete}
+#hint.hide,#drag:not(.on){display:none;opacity:0;translate:0 -4px}
+@starting-style{#hint:not(.hide),#drag.on{opacity:0;translate:0 -4px}}
 #hint.full{padding-right:20px}
 #hint .hf{display:block;flex:none;height:34px;width:auto;aspect-ratio:101/150;transform-origin:50% 6%;transition:transform .25s var(--ease-out)}
 #hint.full .hf{height:36px}
@@ -215,14 +217,9 @@ body.ov-open #hint,body.st-open #hint{visibility:hidden}
 @keyframes hs2{0%,57%{scale:1}62%,86%{scale:1.06}94%,100%{scale:1}}
 @keyframes hs2b{0%,57%{background-size:0% 100%}61%,88%{background-size:100% 100%}96%,100%{background-size:0% 100%}}
 @keyframes hgo{0%,100%{scale:1.06}45%{scale:1.13}}
-
-#drag{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));translate:-50% -10px;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 18px 9px;border-radius:20px;pointer-events:none;white-space:nowrap;color:var(--ink);opacity:0;scale:.9;transition:opacity .2s var(--ease-out),translate .35s var(--ease-out),scale .35s var(--ease-out)}
-#drag.on{opacity:1;translate:-50% 0;scale:1}
-#drag.up{top:calc(max(16px,env(safe-area-inset-top)) + 76px)}   
-@media (max-width:560px){#hint,#drag{top:calc(max(18px,env(safe-area-inset-top)) + 98px)}#drag.up{top:calc(max(18px,env(safe-area-inset-top)) + 174px)}}   
+#drag{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 18px 9px;border-radius:20px;pointer-events:none;white-space:nowrap;color:var(--ink)}
 #drag b{font-size:16px;font-weight:800;line-height:1.15}
 #drag small{font-size:12.5px;font-weight:600;opacity:.62}
-body.ov-open #drag,body.st-open #drag{visibility:hidden}
 
 #theme{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 15px 8px 10px;border-radius:99px;font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap;
  transition:opacity .35s var(--ease-out),translate .45s var(--ease-out),scale .45s var(--ease-out)}
@@ -566,8 +563,8 @@ button:disabled:active{transform:none}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
  .sheet.hide .card>*,.sheet.hide .pane>*,.fsheet.hide .fs-body>*,#lview.swap{transform:none!important;translate:none!important}
  .chest.ready .chart img,.chest.open .chart img,#gift .gb-halo,#gift .gb-fl,#gift .gb-art,#gift .gb-spk,.pz-rays::before,.pz-m,.pz-halo,.pz-spk{animation:none!important}
- #hint.hide,#theme.hide,#toast.hide{translate:-50% 0!important;scale:none!important}
- #hint *{animation:none!important}#hint[data-s=idle] .st b{--tf:1;--tc:var(--ink)}#drag{scale:none!important}
+ #theme.hide,#toast.hide{translate:-50% 0!important;scale:none!important}
+ #hint *{animation:none!important}#hint[data-s=idle] .st b{--tf:1;--tc:var(--ink)}
  :is(#go,#again)::before,:is(#go,#again)::after{animation:none!important}
 }
 @media (prefers-reduced-transparency:reduce){
@@ -847,8 +844,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 body:not(.st-open,.ov-open) #hud #snd,
 #pauseRun[hidden]{display:none}
 
-#hud>:first-child{flex:1;container-type:inline-size}
-#hud #res{flex-shrink:0}
+#hud>:first-child{container-type:inline-size}
 #hud #score{font-size:clamp(18px,calc(138cqw / var(--digits,5)),40px);width:max-content}
 @container(max-width:175px){
  #scoreRow{column-gap:6px;padding-right:4px}
@@ -856,7 +852,6 @@ body:not(.st-open,.ov-open) #hud #snd,
 }
 @container(max-width:115px){#scoreRow{column-gap:5px;padding-right:3px}}
 #hud #best{width:max-content;white-space:nowrap}
-#hud #best:not(.glass){font-size:clamp(11px,16cqw,14px)}
 @media(max-width:440px){
  #hud:has(#lives:not(.zero)) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
  #hud:has(#lives:not(.zero)) #res{gap:4px}
@@ -1000,7 +995,7 @@ body:not(.st-open,.ov-open) #hud #snd,
  #album #mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
- .sheet,.fsheet,.sheet *,.fsheet *,#hint,#hint *,#hud *{animation:none!important;transition:none!important}
+ .sheet,.fsheet,.sheet *,.fsheet *,#hud *{animation:none!important;transition:none!important}
  .sheet button:active,.fsheet button:active,#hud button:active{transform:none;filter:brightness(.85)}
 }
 @media(prefers-contrast:more){
@@ -1031,16 +1026,10 @@ body:not(.st-open,.ov-open) #hud #snd,
  #lboard .pod .medal{margin:0;grid-row:span 2}
  #lboard #ldemo{margin-bottom:6px}
 }
-
-@media(max-height:700px),(min-width:561px) and (max-width:960px){
- #hint,#drag{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
- #drag.up{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 74px)}
-}
 @media (max-height:380px){
  #hint.full{padding:5px 16px 5px 10px;gap:8px}
  #hint.full .hf{height:32px}
  #hint.full .st b{font-size:17px}
- #drag.up{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 54px)}
 }
 
 </style>
@@ -1068,14 +1057,16 @@ body:not(.st-open,.ov-open) #hud #snd,
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
-<div id="hud"><div><div id="scoreRow"><div id="score">0</div><div id="perk" class="glass hide"></div></div><div id="best">Best 0</div><div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run · one try</div><div id="fever" class="glass hide"><span class="rb">FEVER ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div></div>
+<div id="hud"><div><div id="scoreRow"><div id="score">0</div><div id="perk" class="glass hide"></div></div><div id="best" class="glass"></div></div><div id="res"><div id="lives" class="pill glass zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-sakura"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill glass"><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
+<div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>guide off · trust your eye</small></span></div>
+<div id="drag" class="glass" aria-hidden="true"><b>No need to drag</b><small>just hold, then let go</small></div>
+<div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run · one try</div><div id="fever" class="glass hide"><span class="rb">FEVER ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+</div>
 <div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-sakura"/></svg><span>−1 life</span></div>
 <div id="pop">+2</div>
 <div id="streak" class="hide">×2</div>
 <div id="feverfx" class="rb">FEVER</div>
 <div id="touch"></div>
-<div id="hint" class="glass hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><img class="hf" src="art/finger.webp" alt=""><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>guide off · trust your eye</small></span></div>
-<div id="drag" class="glass" aria-hidden="true"><b>No need to drag</b><small>just hold, then let go</small></div>
 <div id="theme" class="glass hide"><span class="dots"></span><span id="tlabel"></span></div>
 <div id="start" class="sheet hide"><div class="card"><div class="pane pane-a"><h1 class="logo">LEAPLING</h1><button id="daily1" class="link dlink"><svg class="ico"><use href="#i-day"/></svg><span></span></button></div><div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div><div class="pane pane-b"><div id="skins" class="skins" role="group" aria-label="Character style"><div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div><div id="skinfo" class="sk-info" aria-live="polite"></div></div></div><div class="pane acts"><button id="go">Play</button>
  <div class="row"><button id="col1" aria-label="Collection"><svg class="ico"><use href="#i-col"/></svg><span>Collection</span></button><button id="rewardsOpen" aria-haspopup="dialog"><svg class="ico"><use href="#i-gift"/></svg><span>Rewards</span></button><button id="lb1" class="lbbtn" aria-label="Leaderboard"><svg class="ico"><use href="#i-rank"/></svg><span>Leaderboard</span></button></div></div>
@@ -1178,9 +1169,9 @@ body:not(.st-open,.ov-open) #hud #snd,
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="1b9181ce7928",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=1b9181ce7928"></script>
-<script src="platform.js?v=1b9181ce7928"></script>
-<script src="leapling.js?v=1b9181ce7928"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="27584ef2d0ea",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=27584ef2d0ea"></script>
+<script src="platform.js?v=27584ef2d0ea"></script>
+<script src="leapling.js?v=27584ef2d0ea"></script>
 </body>
 </html>
