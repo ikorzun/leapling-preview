@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title><link rel="icon" href="icon.svg">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="d45029fc9e8c">
+<meta name="build" content="f13db191a189">
 <style>
 
 @font-face{font-family:Allo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/AlloVariableFriendly.woff2) format("woff2")}   
@@ -129,7 +129,7 @@ button{-webkit-appearance:none;appearance:none;font:700 17px var(--font);border:
 #go,#again{background:var(--pb);background:linear-gradient(180deg,var(--pa),var(--pb) 62%);color:var(--pi);text-shadow:0 1px 1px rgba(0,0,0,.22);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(13,28,67,.12);   
  transition:transform .16s var(--ease-out),filter .2s var(--ease-out)}
-.play-lt :is(#go,#again){text-shadow:none;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(var(--ink-rgb),.08)}   
+
 
 :is(#go,#again){position:relative;isolation:isolate;overflow:hidden}
 :is(#go,#again)::before,:is(#go,#again)::after{content:'';position:absolute;left:-30px;right:-30px;top:0;height:300%;z-index:-1;pointer-events:none;opacity:0;
@@ -291,7 +291,7 @@ body.ov-open #drag,body.st-open #drag{visibility:hidden}
 .find span{font-size:13px;font-weight:700;line-height:18px;color:var(--perk)}
 .find.locked b,.find.locked span{opacity:.5}.find.locked span{color:var(--ink)}
 
-.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),1fr);padding:4px;border-radius:99px;background:rgba(var(--ink-rgb),.07);box-shadow:inset 0 1px 2px rgba(var(--ink-rgb),.08);margin:4px auto 10px;max-width:340px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),1fr);padding:4px;border-radius:99px;background:rgba(var(--ink-rgb),.07);box-shadow:inset 0 1px 2px rgba(var(--ink-rgb),.08);margin:4px auto 10px;max-width:440px}
 .seg button{position:relative;z-index:1;min-height:38px;border-radius:99px;background:none;box-shadow:none;text-shadow:none;color:var(--ink);font-size:15px;font-weight:700;opacity:.55;
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px;display:block;transition:opacity .2s var(--ease-out),transform .16s var(--ease-out)}
 .seg button[aria-selected=true]{opacity:1}
@@ -548,34 +548,6 @@ button:disabled:active{transform:none}
 @media (max-height:700px) and (max-aspect-ratio:9/10){
  .card{padding-top:calc(max(14px,env(safe-area-inset-top)) + 50px)}
 }
-
-@media (orientation:landscape) and (max-height:500px),(min-aspect-ratio:1/1) and (max-height:700px) and (max-width:1000px){
- .sheet{--sh-t:calc(max(18px,env(safe-area-inset-top)) + 50px);--sh-b:max(14px,env(safe-area-inset-bottom));--veil:none}
- .card{display:grid;max-width:860px;align-content:center;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"a b" "x x" "c c";column-gap:26px;row-gap:14px;
-  padding:var(--sh-t) max(20px,env(safe-area-inset-right)) var(--sh-b) max(20px,env(safe-area-inset-left));align-items:center}
- .card>.stage{display:none}
- .card>.pane{display:grid;gap:8px;align-content:center;min-width:0}
- .pane-a{grid-area:a}.pane-b{grid-area:b}.card>.credit{grid-area:c;margin:-6px 0 0}
- .card>.acts{grid-area:x;display:flex;gap:8px;container-type:inline-size}
- .acts button{flex:1 1 0;width:auto;min-width:max-content;padding:0 14px;white-space:nowrap}
- .acts>#go{flex-grow:1.4}                        
- .acts>.row{flex:2 1 0;min-width:max-content;display:flex;gap:8px}
- .card h1,.card h2{font-size:38px}.card h1.logo{font-size:34px}
- .card p{font-size:14.5px;line-height:1.4;margin:0 0 2px}
- .card button:not(.link){min-height:44px;font-size:16px;border-radius:999px}
- .link,.dlink,#start .dlink{margin:0 0 2px}
- .skins{gap:10px;margin:0}.sk-info{height:26px}
- @container (max-width:690px){.acts>.row{flex:0 0 auto;min-width:0}.acts .row button{flex:0 0 50px;min-width:0;padding:0;gap:0}.acts .row button span{display:none}}   
- #hud>:first-child{transition:opacity .25s var(--ease-out)}
-}
-@media (orientation:landscape) and (max-height:380px){.card{row-gap:10px}.card>.pane{gap:6px}}   
-@media (orientation:landscape) and (max-height:340px){   
- .card{row-gap:10px}.card>.pane{gap:6px}
- .card button:not(.link){min-height:40px}
- .card h1.logo{font-size:30px}.card p{font-size:13.5px}
- .skins{gap:8px}.sk-info{height:24px}
-}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
  .sheet.hide .card>*,.sheet.hide .pane>*,.fsheet.hide .fs-body>*,#lview.swap,#perk.hide{transform:none!important;translate:none!important}
@@ -596,8 +568,10 @@ button:disabled:active{transform:none}
 }
 
 body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!important}
-#start .card{display:flex;align-items:stretch;max-width:680px;gap:clamp(6px,1.3vh,16px)}
+#start .card{--stage-edge:22px;display:flex;align-items:stretch;max-width:680px;gap:clamp(8px,1.3vh,16px)}
 #start .card>.pane{display:contents}
+#start .acts>.row{flex:none}
+#heroStage{margin-inline:calc(-1 * var(--stage-edge));overflow:clip}
 #start .card h1.logo{font-size:clamp(34px,6.1vh,60px)}
 #start #daily1{margin:0;background:transparent;color:var(--ink);opacity:.74}
 #start .card>#heroStage{position:relative;display:block;flex:1 1 0;min-height:96px;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
@@ -630,7 +604,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 .swatch[data-id=metal]{--paint:linear-gradient(145deg,#9198b1,#fff 38%,#838ba6 63%,#d1d6e2)}
 .swatch[data-id=lava]{--paint:radial-gradient(circle at 75% 75%,#fbd073,#f66884 32%,transparent 55%),linear-gradient(140deg,#fb89ab,#663198 60%)}
 .swatch[aria-pressed=true]::after{content:'';position:absolute;inset:5px;border:2px solid var(--ink);border-radius:50%}
-.swatch svg{position:absolute;width:16px;height:16px;color:var(--ink);background:#fafaff;border-radius:50%;padding:2px;right:5px;bottom:5px}
+.swatch svg{position:absolute;z-index:1;width:16px;height:16px;color:var(--ink);background:#fafaff;border-radius:50%;padding:2px;right:5px;bottom:5px}
 #start #go{align-self:center;flex:none;width:min(100%,360px);min-height:56px;font-size:19px}
 :is(#start,#over) .acts>.row{align-self:center;display:flex;width:min(100%,360px);min-width:0;gap:0;justify-content:center}
 :is(#start,#over) .acts .row button{display:flex;flex:1 1 0;width:auto;min-width:0;padding:4px 0;min-height:52px;flex-direction:column;gap:4px;background:none;box-shadow:none;color:var(--ink);text-shadow:none;font-size:12px;opacity:.78}
@@ -642,12 +616,13 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 @media (hover:hover){:is(#start,#over) .acts .row button:hover,#start #daily1:hover{opacity:1;transform:translateY(-2px)}}
 
 @media(max-height:600px){
- #start .card{gap:4px;padding-top:calc(max(14px,env(safe-area-inset-top)) + 48px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #start .card{gap:6px;padding-top:calc(max(14px,env(safe-area-inset-top)) + 48px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
  #start #go{min-height:48px}
 }
 @media(max-height:500px){
  #start .card>.pane-a,#start .card>.acts{display:flex;justify-content:center;align-items:center;gap:14px}
  #start .card>.acts{order:1}
+ #start .card{gap:4px}
  #start .card>.pane-a{white-space:nowrap}
  #start .card h1.logo{font-size:26px}
  #start #daily1{padding:5px;font-size:12px}
@@ -683,7 +658,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #rankline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rankline svg,#daily2 svg{width:17px;height:17px}
 #over #home{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:0;align-self:center;height:min(100%,328px);width:min(100%,316px);border-radius:24px;padding:0}
-#home img{width:100%;height:100%;object-fit:contain;pointer-events:none;transform:translateY(4%) scale(1.14)}
+#home img{width:87%;height:100%;object-fit:contain;pointer-events:none;transform:scale(1.14)}
 #home span{display:flex;align-items:center;gap:9px;min-height:36px}
 #home span::after,#rankline::after,#daily2:enabled::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
 .resultFoot{width:min(100%,360px);align-self:center;min-width:0}
@@ -854,13 +829,28 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #pauseRun svg{width:20px;height:20px}
 #pauseRun[hidden]{display:none}
 #hud #best:not(.glass){opacity:.84}
-#hud #score{font-size:40px}
-#start .card h1.logo{font-size:clamp(34px,5.75vh,var(--type-logo));letter-spacing:-.03em}
-#start #daily1{min-height:var(--size-touch);color:var(--text-secondary);font:700 1rem var(--font);opacity:1;padding:0 14px;gap:8px}
+
+#hud>:first-child{flex:1;container-type:inline-size}
+#hud #res{flex-shrink:0}
+#hud #score{font-size:clamp(18px,calc(138cqw / var(--digits,5)),40px);width:max-content}
+#hud #best{width:max-content;white-space:nowrap}
+#hud #best:not(.glass){font-size:clamp(11px,16cqw,14px)}
+@media(max-width:440px){
+ #hud:has(#lives:not(.zero)) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
+ #hud:has(#lives:not(.zero)) #res{gap:4px}
+ body.st-open #hud #best{font-size:15px;padding-inline:9px}
+}
+@media(max-width:365px){
+ #hud:has(#lives:not(.zero)) .pill{gap:2px;padding-inline:4px 6px;font-size:14px}
+ #hud .pill svg{width:18px;height:18px}
+ body.st-open #hud #best{font-size:13px;padding-inline:7px}
+}
+#start .card h1.logo{font-size:clamp(34px,5.75vh,var(--type-logo));letter-spacing:-.03em;line-height:1.16}
+#start #daily1{min-height:var(--size-touch);color:var(--text-main);font:700 1rem var(--font);opacity:1;padding:0 14px;gap:8px}
 #start #daily1 svg{width:18px;height:18px}
-#start #daily1:after{opacity:.9}
+#start #daily1:after{opacity:1}
 #start #daily1:disabled:after{display:none}
-#heroStage .pickerArrow{width:var(--size-touch);height:var(--size-touch);background:var(--glass-fill);opacity:1;color:var(--text-secondary)}
+#heroStage .pickerArrow{width:var(--size-touch);height:var(--size-touch);background:var(--glass-fill);opacity:1;color:var(--text-main)}
 #heroStage button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #start #skins{gap:4px}
 #start #heroName{text-align:center;font-size:var(--type-title);font-weight:750;line-height:1.2}
@@ -869,12 +859,12 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #start #skinfo .rq{opacity:1}
 #start #pawnColors{gap:4px}
 #start #pawnColors .swatch:before{width:28px;height:28px}
-#start .swatch[aria-pressed=true]:after{inset:3px;border-width:2.5px}
+#start .swatch[aria-pressed=true]:after{inset:2px;border-width:3px;box-shadow:0 0 0 2px var(--surface-raised) inset}
 #start #go,#again,#resumeRun,#revive{border-radius:var(--radius-pill);min-height:var(--size-main);font:750 1.125rem var(--font);text-shadow:none;box-shadow:none}
 #start #go:disabled{background:var(--surface-control);color:var(--action-disabled);box-shadow:inset 0 0 0 1px #0d1c431f}
 #revive{background:var(--glass-fill);color:var(--text-main);font-size:1.0625rem}
 #start .acts .row,#over .acts .row{padding:4px;background:var(--glass-fill);border:1px solid #ffffffd9;border-radius:var(--radius-pill);min-height:var(--size-dock);align-items:center}
-:is(#start,#over) .acts .row button{min-height:54px;font:650 .8125rem var(--font);color:var(--text-secondary);opacity:1;gap:3px}
+:is(#start,#over) .acts .row button{min-height:54px;font:700 .875rem/1.2 var(--font);color:var(--text-main);opacity:1;gap:3px}
 :is(#start,#over) .acts .row button:active{background:var(--surface-control);color:var(--ink)}
 :is(#start,#over) .acts .row button svg{width:23px;height:23px}
 #over #home,#over #daily2,#over #rankline{color:var(--text-secondary)}
@@ -901,7 +891,7 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #album .fs-head h2,#lboard .fs-head h2,#rewards .fs-head h2{font:800 1.25rem var(--font)}
 .fsheet .xbtn,#rewardsClose{height:var(--size-touch);width:var(--size-touch);top:15px;right:var(--gap-16);box-shadow:none;background:var(--surface-control)}
 .fsheet .xbtn svg{width:17px;height:17px}
-.fsheet .seg{flex:none;min-height:52px;margin:0 16px 12px;background:var(--surface-control)}
+.fsheet .seg{flex:none;min-height:52px;margin:0 auto 12px;width:calc(100% - 32px);background:var(--surface-control)}
 .fsheet .seg button{min-height:var(--size-touch);padding:0 4px;opacity:1;color:var(--text-secondary);font:650 .9375rem var(--font)}
 .fsheet .seg button[aria-selected=true]{font-weight:800;color:var(--text-main)}
 .fsheet .seg-thumb{background:var(--surface-raised);box-shadow:0 1px 3px #0d1c4314}
@@ -997,7 +987,42 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 #hint[data-s=idle] :is(.s1,.s2,.st b,.st small,.ar){animation:none;opacity:1}
 #hint[data-s=idle] .st b{--tf:1;--tc:var(--text-main)}
 #hint.full[data-s] .st small{opacity:1}
-#start #go:disabled{color:var(--action-disabled)}
+
+#start #go:enabled,#over #again{filter:none}
+#start #go:disabled{filter:none}
+#start .acts .row button svg,#over .acts .row button svg{stroke-width:2.1}
+#start #go,#again{font-weight:800;letter-spacing:.005em}
+#over #home,#over #daily2,#over #rankline{color:var(--text-main)}
+#over #home{overflow:clip}
+#home span::after,#rankline::after,#daily2:enabled::after{opacity:1}
+#dchip,#lboard #lme .rk{color:var(--hero-jelly)}
+#toast small,#toast span,#theme small,#drag small{color:var(--text-secondary);opacity:1}
+#rewards .reward button{min-width:var(--size-touch)}
+#lboard .medal{color:var(--text-main)}
+#lboard .av{text-shadow:none}
+@media (max-height:440px) and (orientation:landscape){
+ #lboard .fs-foot{padding-block:4px max(6px,env(safe-area-inset-bottom))}
+ #lboard #lme{padding-block:5px}
+ #lboard #podium{margin:0 0 6px}
+ #lboard .pod{padding:10px 6px;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;column-gap:4px}
+ #lboard .pod .av{display:none}
+ #lboard .pod .medal{margin:0;grid-row:span 2}
+ #lboard #ldemo{margin-bottom:6px}
+}
+
+@media(max-height:700px),(min-width:561px) and (max-width:960px){
+ #hint,#drag{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+ #drag.up{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 74px)}
+ #hint.full{padding-block:6px}
+ #hint.full .hf{height:40px}
+}
+@media (max-height:380px){
+ #hint.full{min-width:0;padding:5px 16px;gap:8px}
+ #hint.full .hf{height:32px}
+ #hint.full .st b{font-size:17px}
+ #drag.up{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 54px)}
+}
+
 </style>
 </head>
 <body>
@@ -1131,9 +1156,9 @@ body:is(.st-open,.ov-open) #lives.zero,body.st-open #best.empty{display:none!imp
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="d45029fc9e8c",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
-<script src="telemetry.js?v=d45029fc9e8c"></script>
-<script src="platform.js?v=d45029fc9e8c"></script>
-<script src="leapling.js?v=d45029fc9e8c"></script>
+<script>window.leaplingPreview=new URLSearchParams(location.search).get("mode")!=="play",window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="f13db191a189",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{});</script>
+<script src="telemetry.js?v=f13db191a189"></script>
+<script src="platform.js?v=f13db191a189"></script>
+<script src="leapling.js?v=f13db191a189"></script>
 </body>
 </html>
