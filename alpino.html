@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=669cc1559705">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=669cc1559705">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=a12fc7654be7">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=a12fc7654be7">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=669cc1559705">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=a12fc7654be7">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=669cc1559705">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=a12fc7654be7">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="669cc1559705">
+<meta name="build" content="a12fc7654be7">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -48,7 +48,7 @@ canvas{display:block}
 .glass{background:var(--glass-fill);box-shadow:var(--glass-drop)}
 .card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;   
  background:radial-gradient(120% 80% at 22% -18%,rgba(255,255,255,.75),rgba(255,255,255,0) 58%),radial-gradient(80% 60% at 105% 125%,rgba(255,255,255,.38),rgba(255,255,255,0) 62%)}
-.card::after,.fs-panel::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;   
+.card::after,.fs-panel::after,#streak::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;   
  background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 32%,rgba(255,255,255,0) 52%,rgba(255,255,255,.6));
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 
@@ -87,10 +87,12 @@ canvas{display:block}
 #fever .dots{display:flex;gap:3px}#fever .dots i{width:6px;height:6px;border-radius:50%;background:rgba(var(--ink-rgb),.14);transition:background .2s var(--ease-out)}
 #fever .dots i.on{background:#f3483e}
 #streak{position:fixed;left:0;top:0;pointer-events:none;font-weight:675;font-size:19px;line-height:1;color:var(--ink);padding:5px 9px 6px;border-radius:99px;
- background:var(--glass-fill);box-shadow:0 4px 14px rgba(var(--ink-rgb),.12),inset 0 1px 0 #fff;font-variant-numeric:tabular-nums;white-space:nowrap;
- translate:0 -50%;transition:opacity .2s var(--ease-out),font-size .2s var(--ease-out)}
-#streak.hide{opacity:0}
-#streak.fever{color:#fff;background:linear-gradient(90deg,#f15a30,#fcb315 30%,#3fa66b 55%,#3d7fd9 78%,#7d4fd0);text-shadow:0 1px 1px rgba(13,28,67,.25)}
+ background-color:rgba(255,255,255,.28);background-image:linear-gradient(155deg,#ffffff70,transparent 46%,#ffffff26);
+ -webkit-backdrop-filter:blur(1.5px) saturate(115%);backdrop-filter:blur(1.5px) saturate(115%);
+ font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:0 0;transform:translateY(-50%);
+ transition:opacity .2s var(--ease-out),font-size .2s var(--ease-out)}
+#streak.hide{opacity:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#streak.fever{background-image:linear-gradient(110deg,#ff87644d,#ffd26947 30%,#63e4ba42 55%,#68bdff47 78%,#b49aff52)}
 #feverfx{position:fixed;left:50%;top:24%;translate:-50% -50%;pointer-events:none;opacity:0;font-weight:675;font-size:46px;letter-spacing:.05em;filter:drop-shadow(0 6px 16px rgba(13,28,67,.16))}
 #feverfx.show{animation:lifefx 1.15s var(--ease-out) forwards}
 
@@ -1037,7 +1039,7 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 
 #toast.new-find #tsub{position:relative;top:-.24em}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
- #toast,#theme,#hud #drag,#hud #hint[data-s=grad]{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #toast,#theme,#hud #drag,#hud #hint[data-s=grad],#streak,#streak.fever{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 #rewards .reward button{min-width:var(--size-touch)}
 #lboard .medal{color:var(--text-main)}
@@ -1220,9 +1222,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="669cc1559705",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=669cc1559705"></script>
-<script src="platform.js?v=669cc1559705"></script>
-<script src="leapling.js?v=669cc1559705"></script>
+<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const a=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const o=new Map;window.leaplingStorage=window.leaplingFind?{getItem:e=>o.get(e)??null,setItem:(e,n)=>o.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="a12fc7654be7",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=a12fc7654be7"></script>
+<script src="platform.js?v=a12fc7654be7"></script>
+<script src="leapling.js?v=a12fc7654be7"></script>
 </body>
 </html>
