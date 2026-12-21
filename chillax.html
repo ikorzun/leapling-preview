@@ -8,20 +8,20 @@
 <link rel="preload" href="fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=9ce7a09bde6d">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=9ce7a09bde6d">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=101058239507">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=101058239507">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=9ce7a09bde6d">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=101058239507">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=9ce7a09bde6d">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=101058239507">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="9ce7a09bde6d">
+<meta name="build" content="101058239507">
 <style>
 
 @font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Outfit-Medium.woff2) format("woff2")}
@@ -631,12 +631,12 @@ button:disabled:active{transform:none}
 :is(#go,#again)[data-action=trial]{font-variant-numeric:tabular-nums}
 #rewardsOpen svg.ico{width:24px;height:24px;stroke-width:1.9}
 #rewardsOpen:not(.ready) .giftIcon,#rewardsOpen.ready .albumIcon{display:none}
-#start #rewardsOpen.ready{color:#b34318}
-#rewardsOpen.ready::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;
- background:radial-gradient(closest-side,#ffcc68 0%,#ffda817a 61%,#ffdc9300 100%);opacity:.64}
-@keyframes giftLight{0%,100%{opacity:.38}50%{opacity:.92}}
-@media(prefers-reduced-motion:no-preference){
- body.st-open #start:not([inert]) #rewardsOpen.ready::before{animation:giftLight 2.8s ease-in-out infinite}
+#start #rewardsOpen.ready{width:50px;border:1px solid #ffffff99;border-radius:var(--radius-pill);
+ background-image:radial-gradient(circle closest-side,#409cff,#65b2ff 25%,#8bc8ff 50%,#b1deff 75%,#d7f4ff);
+ background-origin:border-box}
+#rewardsOpen .giftIcon{pointer-events:none}
+@media(prefers-contrast:more){
+ #start #rewardsOpen.ready{background:var(--action-pressed);color:var(--text-inverse)}
 }
 @media (hover:hover){#rewardsOpen:hover,#menuStats button:enabled:hover{transform:translateY(-2px)}}
 @media(max-width:335px){
@@ -1158,7 +1158,6 @@ body.is-paused #dashBtn{visibility:hidden}
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
  <symbol id="i-ad" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.4 9.3v5.4l4.5-2.7z"/></symbol>
  <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
- <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.6" y="8.4" width="16.8" height="4.6" rx="1.4"/><path d="M5.2 13v5.9a1.6 1.6 0 0 0 1.6 1.6h10.4a1.6 1.6 0 0 0 1.6-1.6V13M12 8.4v12.1"/><path d="M12 8.4C10.5 5 6.8 4.3 6.8 6.6c0 1.5 2.2 1.8 5.2 1.8zM12 8.4C13.5 5 17.2 4.3 17.2 6.6c0 1.5-2.2 1.8-5.2 1.8z"/></symbol>
  <symbol id="i-prize" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.3"/><path d="M7.6 14.4h8.8l-.8 6.1H8.4z"/><circle cx="10.1" cy="10.4" r="1.35" fill="currentColor" stroke="none"/><circle cx="13.9" cy="7.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="17.6" r="1.05" fill="currentColor" stroke="none"/></symbol>
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
@@ -1208,7 +1207,7 @@ body.is-paused #dashBtn{visibility:hidden}
  <div class="pane pane-b">
   <button id="rewardsOpen" class="glass" aria-label="Rewards and collection" aria-haspopup="dialog">
    <svg class="ico albumIcon" aria-hidden="true"><use href="#i-col"/></svg>
-   <svg class="ico giftIcon" aria-hidden="true"><use href="#i-gift"/></svg>
+   <img class="giftIcon" src="art/ui/gift-ready.svg" alt="" draggable="false">
   </button>
   <button type="button" class="glass" hidden id="springOffer"><span><img alt="" draggable="false"></span><b>15m</b></button>
   <div id="skins" class="skins" role="group" aria-label="Character style">
@@ -1321,9 +1320,9 @@ body.is-paused #dashBtn{visibility:hidden}
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="9ce7a09bde6d",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=9ce7a09bde6d"></script>
-<script src="platform.js?v=9ce7a09bde6d"></script>
-<script src="leapling.js?v=9ce7a09bde6d"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="101058239507",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=101058239507"></script>
+<script src="platform.js?v=101058239507"></script>
+<script src="leapling.js?v=101058239507"></script>
 </body>
 </html>
