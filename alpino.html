@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=32cf5fcb865a">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=32cf5fcb865a">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=f0405c6cb8d8">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=f0405c6cb8d8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=32cf5fcb865a">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=f0405c6cb8d8">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=32cf5fcb865a">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=f0405c6cb8d8">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="32cf5fcb865a">
+<meta name="build" content="f0405c6cb8d8">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -281,8 +281,6 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 .fs-body>:nth-child(2){transition-delay:.04s}.fs-body>:nth-child(3){transition-delay:.08s}.fs-body>:nth-child(n+4){transition-delay:.11s}
 .fsheet.hide .fs-body>*{opacity:0;translate:0 24px;transition-delay:0s}
 .fs-foot{position:absolute;left:0;right:0;bottom:0;padding:22px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(rgba(246,246,251,0),rgba(246,246,251,.96) 36%)}
-#asub{margin:2px auto 14px;max-width:340px;font-size:14px;line-height:1.4;opacity:.6}
-#album .fs-panel{max-width:none}#album .fs-foot>*{max-width:520px;margin-inline:auto}   
 #agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,calc(50% - 6px)),1fr));gap:12px}
 
 .tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60px;justify-content:stretch;align-content:start;align-items:stretch;gap:6px;
@@ -305,12 +303,8 @@ body.st-open :is(#hint,#drag){visibility:hidden}
  .tile .req{font-size:11px}
 }
 
-#finds{margin:22px 0 0;text-align:left}
-#finds h3{margin:0 4px 2px;font-size:17px;font-weight:615;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
-#fcount{font-size:15px;font-weight:615;color:var(--accent);font-variant-numeric:tabular-nums}
-#finds .fsub{margin:0 4px 10px;font-size:13px;line-height:1.35;opacity:.6}
 #fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (min-width:900px){#fgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}   
+@media (min-width:900px) and (orientation:landscape){#fgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}   
 .find{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 38px;gap:4px;padding:8px 8px 10px;border-radius:22px;background:rgba(var(--ink-rgb),.045);text-align:center}
 .find .fv{position:relative;width:100%;height:0;padding-bottom:100%}
 .find .fv img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
@@ -469,10 +463,6 @@ button:disabled:active{transform:none}
 .pz-cf{position:absolute;left:50%;top:50%;width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:2px;pointer-events:none}
 
 
-#mats{margin:22px 0 0;text-align:left}
-#mats h3{margin:0 4px 2px;font-size:17px;font-weight:615;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
-#mcount{font-size:15px;font-weight:615;color:var(--accent);font-variant-numeric:tabular-nums}
-#mats .fsub{margin:0 4px 10px;font-size:13px;line-height:1.35;opacity:.6}
 #mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(96px,calc(20% - 6.4px)),1fr));gap:8px}
 .mat{position:relative;display:grid;grid-template-rows:auto 26px;gap:2px;padding:6px 3px 5px;border-radius:16px;background:rgba(var(--ink-rgb),.045);text-align:center}
 .mat .mv{position:relative;width:100%;height:0;padding-bottom:100%}
@@ -487,11 +477,7 @@ button:disabled:active{transform:none}
 
 #hud[inert]{visibility:hidden}
 #rewards .fs-panel{background:#f7f8fa;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:540px}
-#rewards .fs-head{height:68px;padding-top:6px}
-#rewards .fs-head h2{font-size:21px}
-#rewardsClose{width:44px;height:44px;top:15px;right:16px;background:rgba(var(--ink-rgb),.055);box-shadow:none}
-#rewardBalance{position:absolute;left:20px;display:flex;align-items:center;gap:6px;font-size:17px;font-weight:615;font-variant-numeric:tabular-nums}
-#rewards .fs-body{padding:4px 18px max(24px,env(safe-area-inset-bottom));overflow-x:hidden;min-height:0;outline-offset:-4px;text-align:left}
+#rewardContent{padding:4px 18px max(24px,env(safe-area-inset-bottom));overflow-x:hidden;min-height:0;outline-offset:-4px;text-align:left}
 .rewardStack,.rewardProgress{display:grid;align-content:start;min-width:0;gap:12px}
 .reward{--art:110px;--button:#713b4c;display:grid;align-items:center;grid-template-columns:var(--art) minmax(0,1fr);gap:10px;
  position:relative;isolation:isolate;overflow:hidden;padding:15px 14px 15px 4px;min-height:140px;border-radius:26px}
@@ -506,7 +492,7 @@ button:disabled:active{transform:none}
 #rewards .chest.ready .rewardArt{pointer-events:auto;cursor:pointer}
 #rewards .pz-stage.rv .pz-m{opacity:0;filter:none}
 #rewards .pz-rv img{width:184px;height:184px;filter:none}
-#rewards h3{margin:0;font:615 19px/1.17 var(--font);letter-spacing:-.012em}
+#rewardContent h3{margin:0;font:615 19px/1.17 var(--font);letter-spacing:-.012em}
 #rewards .reward p{margin:4px 0 0;font:470 14px/1.32 var(--font);color:rgba(var(--ink-rgb),.78);font-variant-numeric:tabular-nums}
 .rewardActions{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
 #rewards .reward button{min-height:44px;width:auto;gap:5px;font:580 15px var(--font);padding:0 15px;margin-top:11px;
@@ -540,16 +526,13 @@ button:disabled:active{transform:none}
  #rewards .pz-stage{scale:.575}
 }
 @media(max-width:379px),(orientation:landscape) and (max-height:500px){
- #rewards .fs-body{padding:3px 12px max(18px,env(safe-area-inset-bottom))}
- #rewards .fs-head{height:60px}
- #rewardsClose{top:11px;right:12px}
- #rewardBalance{left:15px;font-size:15px;gap:4px}
+ #rewardContent{padding:3px 12px max(18px,env(safe-area-inset-bottom))}
  #rewards .reward{--art:82px;min-height:126px;gap:6px;padding:12px 9px 12px 2px;border-radius:22px}
  #rewards #chest{min-height:100px}
  #rewards .gbox{scale:.49}
  #rewards .pz-stage{scale:.43}
  #rewards .chart,#rewards .chart img{width:76px;height:76px}
- #rewards h3{font-size:17px}
+ #rewardContent h3{font-size:17px}
  #rewards .reward p{font-size:13px}
  #rewards .reward button,#rewards .reward button.alt{font-size:13px;padding:0 9px;gap:4px;margin-top:8px}
  .gl{gap:7px}
@@ -560,7 +543,7 @@ button:disabled:active{transform:none}
 }
 @media(min-width:820px) and (orientation:landscape) and (min-height:501px){
  #rewards .fs-panel{max-width:930px}
- #rewards .fs-body{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:stretch;align-content:safe center;padding:14px 28px max(28px,env(safe-area-inset-bottom))}
+ #rewardContent{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:stretch;align-content:safe center;padding:14px 28px max(28px,env(safe-area-inset-bottom))}
  .rewardProgress{align-content:space-between}
  #goals{margin-top:8px}
  .glist{gap:16px}
@@ -570,7 +553,7 @@ button:disabled:active{transform:none}
 }
 @media(orientation:landscape) and (min-width:540px) and (max-height:500px){
  #rewards .fs-panel{max-width:920px;left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
- #rewards .fs-body{padding-top:2px}
+ #rewardContent{padding-top:2px}
  .rewardStack{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
  #rewards .reward{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px 6px 12px;gap:6px}
  .rewardArt{height:clamp(72px,23vh,100px);min-height:0;width:100%}
@@ -616,6 +599,10 @@ button:disabled:active{transform:none}
 #start .card>.acts{display:flex;justify-content:center}
 #start #skins{grid-area:1/2}
 #heroStage{margin-inline:calc(-1 * var(--stage-edge));overflow:clip}
+
+.pickerStrip{position:absolute;inset:0;
+ --edge-fade:linear-gradient(to right,transparent,#0003 2.5%,#000c 7%,#000 11%,#000 89%,#000c 93%,#0003 97.5%,transparent);
+ -webkit-mask-image:var(--edge-fade);mask-image:var(--edge-fade)}
 #start .card>#heroStage{position:relative;display:block;flex:1 1 0;min-height:96px;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
 :is(#heroStage,#resultStage):active{cursor:grabbing}
 :is(#heroStage,#resultStage) button.hero{position:absolute;left:50%;top:54%;padding:0;min-width:0;min-height:0;aspect-ratio:1;background:none;box-shadow:none;transition:none;touch-action:pan-y}
@@ -917,42 +904,38 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #over #prog .bar{height:6px}
 
 .fsheet.hide{pointer-events:none}
-#album .fs-panel,#lboard .fs-panel,#rewards .fs-panel{background:var(--surface-sheet);border-radius:var(--radius-panel) var(--radius-panel) 0 0;backdrop-filter:none;-webkit-backdrop-filter:none;
+#lboard .fs-panel,#rewards .fs-panel{background:var(--surface-sheet);border-radius:var(--radius-panel) var(--radius-panel) 0 0;backdrop-filter:none;-webkit-backdrop-filter:none;
  left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
-#album .fs-panel{max-width:860px}
-#album .fs-head,#lboard .fs-head,#rewards .fs-head{height:68px;padding-top:6px}
-#album .fs-head h2,#lboard .fs-head h2,#rewards .fs-head h2{font:615 1.25rem var(--font)}
+#lboard .fs-head,#rewards .fs-head{height:68px;padding-top:6px}
+#lboard .fs-head h2{font:615 1.25rem var(--font)}
 .fsheet .xbtn,#rewardsClose{height:var(--size-touch);width:var(--size-touch);top:15px;right:var(--gap-16);box-shadow:none;background:var(--surface-control)}
 .fsheet .xbtn svg{width:17px;height:17px}
 
-:is(#album,#rewards) .fs-head:has(#libraryTabs:not([hidden])){padding-inline:16px 68px;justify-content:flex-start;gap:10px}
-
-:is(#album,#rewards) .fs-panel:has(#libraryTabs:not([hidden])){max-width:540px}
-@media(orientation:landscape) and (min-width:820px),(orientation:landscape) and (max-height:500px){
- :is(#album,#rewards) .fs-panel:has(#libraryTabs:not([hidden])){max-width:860px}
-}
-#libraryTabs:not([hidden])~h2{display:none}
-#libraryTabs:not([hidden]){display:flex;align-items:center;gap:16px;flex:none}
-#libraryTabs button{position:relative;width:auto;min-height:44px;padding:0;background:none;color:var(--text-secondary);
- font:580 18px/1.2 var(--font);box-shadow:none;text-shadow:none}
-#libraryTabs button[aria-pressed=true]{color:var(--ink)}
-#libraryTabs button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 2px;height:3px;border-radius:4px;background:currentColor}
-#libraryTabs:not([hidden])~#rewardBalance{position:static;margin-left:auto;gap:3px;font-size:15px}
-#libraryTabs~#rewardBalance span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rewardBalance svg{flex:none}
+#rewards .fs-head{height:80px;padding:12px 16px 0;display:grid;grid-template-columns:1fr min(332px,100% - 132px) 1fr;gap:8px}
+#rewards #libraryTabs{width:100%;margin:0;min-width:0}
+#rewards #rewardsClose{position:static;justify-self:end}
+#rewardBalance{display:flex;align-items:center;gap:4px;font:615 15px/1.1 var(--font);font-variant-numeric:tabular-nums;min-width:0}
+#rewardBalance svg{flex:none;width:22px;height:22px}
+#rewardBalance span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rewards .fs-body[hidden]{display:none}
 @media(max-width:365px){
- #libraryTabs:not([hidden]){gap:12px}
- #libraryTabs button{font-size:15px}
- #libraryTabs:not([hidden])~#rewardBalance{font-size:13px}
- #libraryTabs~#rewardBalance svg{width:18px;height:18px}
+ #rewards .fs-head{padding-inline:12px;gap:6px;grid-template-columns:1fr calc(100% - 108px) 1fr}
+ #rewardBalance{font-size:13px;gap:3px}
+ #rewardBalance svg{width:18px;height:18px}
+}
+@media(max-width:540px){
+ #rewardBalance.long{flex-direction:column;justify-self:start;gap:2px;font-size:12px;max-width:100%}
 }
 .fsheet .seg{flex:none;min-height:52px;margin:0 auto 12px;width:calc(100% - 32px);background:var(--surface-control)}
 .fsheet .seg button{min-height:var(--size-touch);padding:0 4px;opacity:1;color:var(--text-secondary);font:540 .9375rem var(--font)}
 .fsheet .seg button[aria-selected=true]{font-weight:615;color:var(--text-main)}
 .fsheet .seg-thumb{background:var(--surface-raised);box-shadow:0 1px 3px #0d1c4314}
-#album .fs-body,#lboard .fs-body{padding:0 var(--gap-16) max(24px,env(safe-area-inset-bottom));outline-offset:-3px}
-#album [hidden]{display:none}
-#album #asub,#ldemo.note{font-size:.875rem;line-height:1.35;color:var(--text-secondary);opacity:1;margin:0 auto 14px}
+#album.fs-body,#lboard .fs-body{padding:0 var(--gap-16) max(24px,env(safe-area-inset-bottom));outline-offset:-3px}
+#album section+section{margin-top:28px}
+#album h3{margin:4px 4px 2px;display:flex;justify-content:space-between;align-items:baseline;font:615 1.25rem/1.2 var(--font);letter-spacing:-.012em}
+#album h3 span{color:var(--action-primary);font:580 .9375rem var(--font);font-variant-numeric:tabular-nums}
+#album .fsub{text-align:left;margin:0 4px 12px}
+#ldemo.note{font-size:.875rem;line-height:1.35;color:var(--text-secondary);opacity:1;margin:0 auto 14px}
 #album .tile{padding:8px 8px 14px;grid-template-rows:auto 1fr;border-radius:var(--radius-tile);background:var(--surface-raised);box-shadow:none}
 #album .tile.sel{background:var(--surface-prize);box-shadow:inset 0 0 0 2px var(--action-primary)}
 #album .tile .tx{display:flex;flex-direction:column;gap:2px}
@@ -962,14 +945,12 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #album .tile b{font-size:1.0625rem}
 #album .tile .tv{padding-bottom:85%}
 #album .tile .tv img,#album .tile .tv canvas{object-fit:contain}
-#album :is(#finds,#mats){margin-top:4px}
 #album .find,#album .mat{background:var(--surface-raised);border-radius:var(--radius-tile)}
-#album :is(#finds,#mats) .fsub,#album .mat small{font-size:.875rem;line-height:1.3;color:var(--text-secondary);opacity:1}
+#album .fsub,#album .mat small{font-size:.875rem;line-height:1.3;color:var(--text-secondary);opacity:1}
 #album .mat{grid-template-rows:auto auto}
 #album .mat small{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
 #album .find.locked :is(b,span){opacity:1;color:var(--text-secondary)}
 #album #mgrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
-#album #fcount,#album #mcount{color:var(--action-primary)}
 #lboard .fs-foot{flex:none;position:static;background:var(--surface-sheet);padding:10px 16px max(16px,env(safe-area-inset-bottom))}
 #lboard #lme{margin:0;border-radius:var(--radius-tile);background:var(--surface-prize)}
 #lboard #lme small,#lboard .lr :is(.cc,.rk){color:var(--text-secondary);opacity:1}
@@ -1010,7 +991,8 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  #start #heroName{line-height:1.1}
  #start #go,#over #again{min-height:44px}
  #over .resultScore #final{font-size:min(9vw,46px)}
- #album .fs-head,#lboard .fs-head,#rewards .fs-head{height:58px}
+ #lboard .fs-head{height:58px}
+ #rewards .fs-head{height:68px}
  .fsheet .xbtn,#rewardsClose{top:10px}
 }
 @media(max-height:380px) and (orientation:landscape){
@@ -1144,7 +1126,7 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="start" class="sheet hide"><div class="card">
  <div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div>
  <div class="pane pane-b">
-  <button id="rewardsOpen" class="glass" aria-label="Collection and rewards" aria-haspopup="dialog">
+  <button id="rewardsOpen" class="glass" aria-label="Rewards and collection" aria-haspopup="dialog">
    <svg class="ico albumIcon" aria-hidden="true"><use href="#i-col"/></svg>
    <svg class="ico giftIcon" aria-hidden="true"><use href="#i-gift"/></svg>
   </button>
@@ -1185,17 +1167,17 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  </div>
 </section>
 
-<div id="rewards" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="rewardsTitle"><div class="fs-panel">
+<div id="rewards" class="fsheet hide" role="dialog" aria-modal="true" aria-label="Rewards and collection"><div class="fs-panel">
  <header class="fs-head">
-  <div id="libraryTabs" role="group" aria-label="Collection and rewards" hidden>
-   <button id="col1" aria-controls="album">Collection</button>
-   <button id="rewardsTab" aria-controls="rewards">Rewards</button>
-  </div>
   <div id="rewardBalance"><svg class="coin-ico" aria-hidden="true"><use href="#i-coin"/></svg><span></span></div>
-  <h2 id="rewardsTitle">Rewards</h2>
+  <div id="libraryTabs" class="seg" role="tablist" aria-label="Rewards and collection">
+   <span class="seg-thumb" aria-hidden="true"></span>
+   <button id="rewardsTab" role="tab" aria-controls="rewardContent" aria-selected="true">Rewards</button>
+   <button id="col1" role="tab" aria-controls="album" aria-selected="false" tabindex="-1">Collection</button>
+  </div>
   <button class="xbtn" id="rewardsClose" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
  </header>
- <div class="fs-body" tabindex="0" aria-label="Rewards and progress">
+ <div id="rewardContent" class="fs-body" role="tabpanel" tabindex="0" aria-labelledby="rewardsTab">
   <div class="rewardStack">
    <section id="gift" class="reward" aria-labelledby="gftitle">
     <div class="rewardArt"><div id="gbox" class="gbox"></div></div>
@@ -1234,14 +1216,11 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
     <div id="skDots" class="sk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
   </div>
  </div>
-</div></div>
-
-<div id="album" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="atitle"><div class="fs-panel">
- <header class="fs-head"><h2 id="atitle">Collection</h2><button id="ax" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></header>
- <div id="aseg" class="seg" role="tablist" aria-label="Collection category" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-controls="figures">Figures</button><button role="tab" aria-controls="finds">Finds</button><button role="tab" aria-controls="mats">Platforms</button></div>
- <div class="fs-body" tabindex="0" aria-label="Collection"><section id="figures" role="tabpanel"><p id="asub">Figures unlock bonuses.</p><div id="agrid"></div></section>
-  <section id="finds" hidden role="tabpanel"><h3>Finds <span id="fcount">0/6</span></h3><p class="fsub">Wait 2s on a special block to collect.</p><div id="fgrid"></div></section>
-  <section id="mats" hidden role="tabpanel"><h3>Platforms <span id="mcount">0/40</span></h3><p class="fsub">Win patterns in the prize machine.</p><div id="mgrid"></div></section></div>
+ <div id="album" class="fs-body" role="tabpanel" tabindex="0" aria-labelledby="col1" hidden>
+  <section id="figures"><h3>Figures <span id="acount"></span></h3><p class="fsub">Figures unlock bonuses.</p><div id="agrid"></div></section>
+  <section id="finds"><h3>Finds <span id="fcount"></span></h3><p class="fsub">Wait 2s on a special block to collect.</p><div id="fgrid"></div></section>
+  <section id="mats"><h3>Platforms <span id="mcount"></span></h3><p class="fsub">Win patterns in the prize machine.</p><div id="mgrid"></div></section>
+ </div>
 </div></div>
 <div id="lboard" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="ltitle"><div class="fs-panel">
  <header class="fs-head"><h2 id="ltitle">Leaderboard</h2><button id="lx" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></header>
@@ -1261,9 +1240,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const i=t.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(i)?i:null;const l=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(l)?l:null;const a=new Map;window.leaplingStorage=window.leaplingFind||window.leaplingGuest?{getItem:e=>a.get(e)??null,setItem:(e,n)=>a.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="32cf5fcb865a",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=32cf5fcb865a"></script>
-<script src="platform.js?v=32cf5fcb865a"></script>
-<script src="leapling.js?v=32cf5fcb865a"></script>
+<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const i=t.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(i)?i:null;const l=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(l)?l:null;const a=new Map;window.leaplingStorage=window.leaplingFind||window.leaplingGuest?{getItem:e=>a.get(e)??null,setItem:(e,n)=>a.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="f0405c6cb8d8",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=f0405c6cb8d8"></script>
+<script src="platform.js?v=f0405c6cb8d8"></script>
+<script src="leapling.js?v=f0405c6cb8d8"></script>
 </body>
 </html>
