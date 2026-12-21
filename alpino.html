@@ -5,24 +5,26 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e9e8f3">
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=edab01a469a1">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=edab01a469a1">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=072076730c23">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=072076730c23">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=edab01a469a1">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=072076730c23">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=edab01a469a1">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=072076730c23">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="edab01a469a1">
+<meta name="build" content="072076730c23">
 <style>
 
+@font-face{font-family:Outfit;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Outfit-SemiBold.woff2) format("woff2")}
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
 :root{font-synthesis:none;
  color-scheme:only light;
@@ -843,11 +845,13 @@ body.ov-open #rewards2{display:block;pointer-events:auto}
  --radius-tile:20px;
  --radius-panel:28px;
  --radius-pill:999px;
+ --size-stat:32px;
  --size-touch:44px;
  --size-main:56px;
  --size-dock:64px;
  --type-caption:13px;
  --type-footnote:14px;
+ --type-chip:15px;
  --type-body:17px;
  --type-action:18px;
  --type-title:20px;
@@ -857,12 +861,17 @@ body.ov-open #rewards2{display:block;pointer-events:auto}
  --motion-press:130ms;
  --motion-sheet:320ms;
  --font:Chillax,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+ --font-stat:Outfit,var(--font);
  --ink:var(--text-main);
 }
 #hud{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
 #hud .glass{box-shadow:none}
 #hud button.glass,:is(#heroStage,#resultStage) .pickerArrow{filter:none}
 #hud .pill{height:var(--size-touch);font-size:var(--type-body);font-weight:580}
+#hud #coins{min-width:80px;padding:0 5px;gap:var(--gap-4);border-radius:var(--radius-pill);
+ font:600 var(--type-body)/normal var(--font-stat);color:var(--text-main)}
+#coinN{min-width:42px;height:26px;display:flex;align-items:center}
+#coins img,#menuStats img{display:block;flex:none}
 body.st-open #lives,#hud #lives[hidden],#hud #lives.zero{display:none}
 #hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
 #hud #snd svg{width:23px;height:23px}
@@ -887,28 +896,27 @@ body.st-open #hud .logo{display:flex;align-items:center;width:calc(.8 * min(100%
  68%{transform:scaleY(.963)}
  84%{transform:translateY(-1%) scaleY(1.012)}
 }
-body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px}
-#menuStats .glass{display:flex;align-items:center;gap:6px;white-space:nowrap;height:32px;
- padding-inline:11px;border-radius:var(--radius-pill);font:580 15px/1 var(--font);color:var(--ink)}
+body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:var(--gap-8)}
 
 #menuStats button{width:auto;min-height:var(--size-touch);padding:0;pointer-events:auto;background:none;box-shadow:none;text-shadow:none}
-#daily1 svg{width:16px;height:16px}
-#menuStats button:enabled .glass::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:2px}
+#menuStats .glass{display:flex;align-items:center;gap:var(--gap-4);white-space:nowrap;height:var(--size-stat);
+ padding-inline:var(--gap-12) var(--gap-8);border-radius:var(--radius-pill);font:600 var(--type-chip)/normal var(--font-stat);color:var(--text-main)}
+#bestLabel{min-width:56px}
+#daily1 .glass{min-width:128px}
+#dailyLabel{min-width:65px}
+#menuStats #localBest,#daily1:disabled .glass{padding-inline:var(--gap-12)}
 #menuStats button:disabled{opacity:1;cursor:default}
-#menuStats [hidden]{display:none}
+#menuStats [hidden],#daily1:disabled .statNext{display:none}
 @media(max-width:365px){
- #menuStats .glass{font-size:14px;padding-inline:9px;gap:5px}
-}
-@media(max-width:335px){
- #menuStats .glass{font-size:13px;padding-inline:8px;gap:4px}
+ #menuStats.longScores .glass{font-size:var(--type-caption);padding-inline:var(--gap-8) var(--gap-6)}
 }
 #start .card{padding-top:calc(max(16px,env(safe-area-inset-top)) + 2 * var(--size-touch) + clamp(6px,3vh - 5px,20px))}
 @media(max-width:440px),(max-width:660px) and (min-aspect-ratio:1/1){
- body:not(.st-open) #hud:has(#lives:not(.zero,[hidden])) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
+ body:not(.st-open) #hud #lives{gap:3px;padding-inline:5px 8px;font-size:15px}
  body:not(.st-open) #hud:has(#lives:not(.zero,[hidden])) #res{gap:4px}
 }
 @media(max-width:365px){
- body:not(.st-open) #hud:has(#lives:not(.zero,[hidden])) .pill{gap:2px;padding-inline:4px 6px;font-size:14px}
+ body:not(.st-open) #hud #lives{gap:2px;padding-inline:4px 6px;font-size:14px}
  #hud .pill svg{width:18px;height:18px}
 }
 :is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -1143,8 +1151,16 @@ body.is-paused #dashBtn{visibility:hidden}
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
-<div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo"><span><img src="art/lipling-springs.webp" width="768" height="171" alt="LIPLING" draggable="false"></span></h1></div><div id="res"><div id="lives" class="pill zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-heart"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill"><button id="rewards2" title="Rewards" aria-label="Rewards" aria-haspopup="dialog"></button><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
-<div id="menuStats"><button id="lb1" class="lbbtn" aria-haspopup="dialog"><span id="best" class="glass">Leaderboards</span></button><span id="localBest" class="glass" hidden></span><button id="daily1"><span class="glass"><svg class="ico" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></span></button></div>
+<div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo"><span><img src="art/lipling-springs.webp" width="768" height="171" alt="LIPLING" draggable="false"></span></h1></div><div id="res"><div id="lives" class="pill zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-heart"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill"><button id="rewards2" title="Rewards" aria-label="Rewards" aria-haspopup="dialog"></button><img src="art/hud-coin.svg" alt="" draggable="false"><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
+<div id="menuStats">
+ <button id="lb1" class="lbbtn" aria-haspopup="dialog">
+  <span id="best" class="glass"><span id="bestLabel">Leaderboards</span><img class="statNext" src="art/hud-right.svg" alt="" draggable="false"></span>
+ </button>
+ <span id="localBest" class="glass" hidden></span>
+ <button id="daily1"><span class="glass">
+  <img src="art/hud-day.svg" alt="" draggable="false"><span id="dailyLabel"></span><img class="statNext" src="art/hud-right.svg" alt="" draggable="false">
+ </span></button>
+</div>
 <div id="boosts"><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span>Fever ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div>
 <button type="button" class="glass" id="dashBtn" hidden>
  <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1300,9 +1316,9 @@ body.is-paused #dashBtn{visibility:hidden}
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="edab01a469a1",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=edab01a469a1"></script>
-<script src="platform.js?v=edab01a469a1"></script>
-<script src="leapling.js?v=edab01a469a1"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="072076730c23",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=072076730c23"></script>
+<script src="platform.js?v=072076730c23"></script>
+<script src="leapling.js?v=072076730c23"></script>
 </body>
 </html>
