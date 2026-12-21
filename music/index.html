@@ -201,7 +201,7 @@
     </header>
 
     <div class="tracks" role="group" aria-label="Soundtracks">
-      <button class="track" data-track="stones" aria-pressed="true">
+      <button class="track" data-track="stones" aria-pressed="false">
         <span class="art stones"><img src="../art/ui/find-4.png" alt=""></span>
         <span><span class="name">Skipping Stones</span><span class="description">Koto-like plucks, gentle echoes</span></span>
         <span class="indicator" aria-hidden="true"></span>
@@ -211,14 +211,14 @@
         <span><span class="name">Last Tram</span><span class="description">Electric keys, soft groove</span></span>
         <span class="indicator" aria-hidden="true"></span>
       </button>
-      <button class="track" data-track="lanterns" aria-pressed="false">
+      <button class="track" data-track="lanterns" aria-pressed="true">
         <span class="art lanterns"><img src="../art/ui/find-3.png" alt=""></span>
-        <span><span class="name">Paper Lanterns</span><span class="description">Breathy flute &amp; felt piano</span></span>
+        <span><span class="name">Paper Lanterns</span><span class="description">Current theme · flute &amp; piano</span></span>
         <span class="indicator" aria-hidden="true"></span>
       </button>
       <button class="track" data-track="original" aria-pressed="false">
         <span class="art original"><img src="../art/ui/find-0.png" alt=""></span>
-        <span><span class="name">Original</span><span class="description">Current mix</span></span>
+        <span><span class="name">Original</span><span class="description">Previous theme</span></span>
         <span class="indicator" aria-hidden="true"></span>
       </button>
     </div>
@@ -233,16 +233,16 @@
       </div>
       <p id="status" role="status">80-second loop · switch at any point</p>
     </section>
-    <a id="open-game" href="../?music=stones&amp;v=cce067b22a67">Play with this music <span class="arrow" aria-hidden="true"></span></a>
+    <a id="open-game" href="../?v=2981d39c789b">Play with this music <span class="arrow" aria-hidden="true"></span></a>
   </main>
   <script>
     (() => {
-      const version = "cce067b22a67";
+      const version = "2981d39c789b";
       const sources = {
         stones: "stones.mp3?v=" + version,
         tram: "tram.mp3?v=" + version,
-        lanterns: "lanterns.mp3?v=" + version,
-        original: "../sfx/music.mp3"
+        lanterns: "../sfx/music.mp3?v=" + version,
+        original: "original.mp3?v=" + version
       };
       const buttons = document.querySelectorAll(".track");
       const playButton = document.querySelector("#play-pause");
@@ -254,7 +254,7 @@
       const hint = "80-second loop · switch at any point";
       const start = 0.5;
       const length = 80;
-      let selected = "stones";
+      let selected = "lanterns";
       let audio, current, pending;
       let playing = false, offset = 0, frame = 0;
 
@@ -376,7 +376,7 @@
         for (const button of buttons) {
           button.setAttribute("aria-pressed", String(button.dataset.track === slug));
         }
-        game.href = slug === "original"
+        game.href = slug === "lanterns"
           ? "../?v=" + version
           : "../?music=" + slug + "&v=" + version;
         if (playing) play();
