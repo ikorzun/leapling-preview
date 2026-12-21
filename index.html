@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=ec9262b13860">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=ec9262b13860">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=7a5bfa51974c">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=7a5bfa51974c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=ec9262b13860">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=7a5bfa51974c">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=ec9262b13860">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=7a5bfa51974c">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="ec9262b13860">
+<meta name="build" content="7a5bfa51974c">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -91,6 +91,11 @@ canvas{display:block}
  -webkit-backdrop-filter:blur(1.5px) saturate(115%);backdrop-filter:blur(1.5px) saturate(115%);
  font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:0 0;transform:translateY(-50%);
  transition:opacity .2s var(--ease-out),font-size .2s var(--ease-out)}
+#findWait{position:fixed;top:0;left:0;pointer-events:none;white-space:nowrap;transform:translateX(-50%);
+ padding:6px 12px;border-radius:99px;color:var(--ink);font:615 14px/1.15 var(--font);font-variant-numeric:tabular-nums;
+ background:linear-gradient(155deg,#ffffffed,#ffffffa6);box-shadow:inset 0 1px 1px white;
+ -webkit-backdrop-filter:blur(2.5px) saturate(125%);backdrop-filter:blur(2.5px) saturate(125%)}
+#findWait.hide{display:none}
 #streak.hide{opacity:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 #streak.fever{background-image:linear-gradient(110deg,#ff87644d,#ffd26947 30%,#63e4ba42 55%,#68bdff47 78%,#b49aff52)}
 #feverfx{position:fixed;left:50%;top:24%;translate:-50% -50%;pointer-events:none;opacity:0;font-weight:675;font-size:46px;letter-spacing:.05em;filter:drop-shadow(0 6px 16px rgba(13,28,67,.16))}
@@ -138,7 +143,7 @@ canvas{display:block}
 .pane-b>*{--d:.14s}.acts>*,.card>.credit{--d:.16s}
 .sheet.hide .card>:not(.pane),.sheet.hide .pane>*{opacity:0;translate:0 8px;transition-duration:.15s;transition-delay:0s}
 .card h1,.card h2{font-size:46px;line-height:1.05;margin:0;font-weight:675;letter-spacing:-.02em}
-body.is-paused :is(#toast,#streak,#pop){visibility:hidden!important}
+body.is-paused :is(#toast,#streak,#pop,#findWait){visibility:hidden!important}
 body.st-open #scoreRow,body.st-open #dchip,body.st-open #boosts{display:none}
 body.ov-open #hud>:not(#res){visibility:hidden}
 #hud{z-index:3}.fsheet{z-index:4}#toast{z-index:5}#ad{z-index:8}
@@ -1080,7 +1085,7 @@ body.is-paused #dashBtn{visibility:hidden}
 
 #toast.new-find #tsub{position:relative;top:-.24em}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
- #dashBtn,#toast,#theme,#hud #drag,#hud #hint[data-s=grad],#streak,#streak.fever{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #dashBtn,#findWait,#toast,#theme,#hud #drag,#hud #hint[data-s=grad],#streak,#streak.fever{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 #rewards .reward button{min-width:var(--size-touch)}
 #lboard .medal{color:var(--text-main)}
@@ -1160,6 +1165,7 @@ body.is-paused #dashBtn{visibility:hidden}
 <div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>−1 life</span></div>
 <div id="pop">+2</div>
 <div id="streak" class="hide">×2</div>
+<div id="findWait" class="hide" role="status" aria-atomic="true"></div>
 <div id="feverfx" class="rb">FEVER</div>
 <div id="touch"></div>
 <div id="theme" class="glass hide"><span class="dots"></span><span id="tlabel"></span></div>
@@ -1281,9 +1287,9 @@ body.is-paused #dashBtn{visibility:hidden}
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const w=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(w)?w:null;const a=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const t=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(t){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=t||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="ec9262b13860",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=ec9262b13860"></script>
-<script src="platform.js?v=ec9262b13860"></script>
-<script src="leapling.js?v=ec9262b13860"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="7a5bfa51974c",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=7a5bfa51974c"></script>
+<script src="platform.js?v=7a5bfa51974c"></script>
+<script src="leapling.js?v=7a5bfa51974c"></script>
 </body>
 </html>
