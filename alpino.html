@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=2eb25ded4ffd">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2eb25ded4ffd">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=61eff69d8769">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=61eff69d8769">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=2eb25ded4ffd">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=61eff69d8769">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=2eb25ded4ffd">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=61eff69d8769">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="2eb25ded4ffd">
+<meta name="build" content="61eff69d8769">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -202,8 +202,8 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 #hint[data-s=late] .s2 b{color:var(--wada-rose)}
 #hint .s3{display:none}
 #hint[data-s=grad] .hs,#hint[data-s=grad] .hf{display:none}
-#hint[data-s=grad]{padding:10px 24px;border-radius:var(--radius-panel)}
-#hint[data-s=grad] .s3{display:flex;align-items:center}
+#hint.full[data-s=grad]{padding:10px 24px;border-radius:var(--radius-panel)}
+#hint[data-s=grad] .s3{display:flex;align-items:center;gap:3px}
 #hint .s3 b{font-weight:615}
 #hint .s3 small{font-size:var(--type-caption);font-weight:500;line-height:1.25;color:var(--text-secondary)}
 
@@ -1072,6 +1072,7 @@ body.is-paused #dashBtn{visibility:hidden}
 #hud:has(#dashBtn:not([hidden])) #hint{bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px))}
 #hud:has(#dashBtn:not([hidden])) ~ #theme{bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px))}
 #hud:has(#hint:not(.hide)) ~ #theme{bottom:max(132px,calc(env(safe-area-inset-bottom) + 88px))}
+#hud:has(#dashBtn:not([hidden])):has(#hint:not(.hide)) ~ #theme{bottom:max(164px,calc(env(safe-area-inset-bottom) + 152px))}
 #toast.hide,#theme.hide,#hud #hint[data-s=grad].hide,#hud #drag:not(.on){-webkit-backdrop-filter:none;backdrop-filter:none}
 #over #toast{padding:7px 14px;border-radius:22px}
 #toast #tkind:empty{display:none}
@@ -1152,7 +1153,7 @@ body.is-paused #dashBtn{visibility:hidden}
   <path fill="url(#tapSkin)" d="M32 1C28 6 24.6 11 22.8 16.4C22 19 17.4 26.1 15.8 30.5C12.8 38.8 23.8 43.1 28.3 36.2C30.3 33.2 32.2 29.4 34 26.2C35.6 23.3 37.2 22.1 39.2 19.8L48 9Z"/>
   <path fill="url(#tapNail)" d="M18.6 30.3C19.1 28.6 20.8 25.6 22 24.9C24.2 23.5 29 26 28.1 28.9C27.6 31.1 25.6 34.5 24 35C21.2 35.9 17.7 33.2 18.6 30.3Z"/>
  </g>
-</svg><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b>You got it!</b><small>Guide off</small></span></div>
+</svg><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><i class="ar">›</i><span class="st s2"><b>Release</b></span></div><span class="st s3"><b></b><small>Hold longer to jump farther</small></span></div>
 <div id="drag" class="glass" aria-hidden="true"><b>Hold, don’t drag</b><small>Release to jump</small></div>
 <div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run</div>
 </div>
@@ -1280,9 +1281,9 @@ body.is-paused #dashBtn{visibility:hidden}
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const w=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(w)?w:null;const a=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10"),window.leaplingStorage=window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="2eb25ded4ffd",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=2eb25ded4ffd"></script>
-<script src="platform.js?v=2eb25ded4ffd"></script>
-<script src="leapling.js?v=2eb25ded4ffd"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const w=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(w)?w:null;const a=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(a)?a:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10"),window.leaplingStorage=window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="61eff69d8769",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=61eff69d8769"></script>
+<script src="platform.js?v=61eff69d8769"></script>
+<script src="leapling.js?v=61eff69d8769"></script>
 </body>
 </html>
