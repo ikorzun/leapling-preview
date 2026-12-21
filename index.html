@@ -7,20 +7,20 @@
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=ad13f335d163">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=ad13f335d163">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=2249320cbf3b">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2249320cbf3b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=ad13f335d163">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=2249320cbf3b">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=ad13f335d163">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=2249320cbf3b">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="ad13f335d163">
+<meta name="build" content="2249320cbf3b">
 <style>
 
 @font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
@@ -132,7 +132,6 @@ canvas{display:block}
 .card::before,.card::after{content:none}
 .card>*,.pane>*{flex:none}
 .card>.stage{flex:1 1 0;min-height:0}                                      
-#start #go{order:1}#start .acts>.row{order:2}
 @media (max-height:700px){.card{gap:8px}.card h1,.card h2{font-size:40px}.card p{margin-bottom:6px}.card button{min-height:50px}}
 .pane{display:contents}            
 .card>:not(.pane),.pane>*{transition:opacity .3s var(--ease-out) var(--d,0s),translate .4s var(--ease-out) var(--d,0s),transform .16s var(--ease-out),filter .2s}
@@ -177,7 +176,6 @@ button[hidden]{display:none}
 button:active{transform:scale(.97);filter:brightness(.96)}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.04)}button.alt:hover{background:rgba(var(--ink-rgb),.09)}}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 body.st-open :is(#hint,#drag){visibility:hidden}   
 
 #dchip{display:flex;width:max-content;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:6px 12px 6px 10px;border-radius:99px;color:var(--accent);transition:opacity .25s var(--ease-out),translate .3s var(--ease-out)}
@@ -609,20 +607,17 @@ button:disabled:active{transform:none}
  .sheet::before{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  #start.stg::before{content:''}   
  button.alt,.seg{box-shadow:inset 0 0 0 1.5px rgba(var(--ink-rgb),.5)}
- #best,.note,.credit,.tile .req,.lr .rk{opacity:.85}
+ .note,.credit,.tile .req,.lr .rk{opacity:.85}
 }
 
-body.st-open #best.empty{display:none!important}
 #start .card{--stage-edge:22px;display:flex;align-items:stretch;max-width:680px;gap:clamp(8px,1.3vh,16px)}
-#start .card>.pane{display:contents}
-
-#start .card>.acts{display:grid;grid-auto-rows:1fr;justify-items:center;gap:inherit}
-#start .acts>#go,#start .card>.acts>.row{align-self:stretch}
-#start .acts>.row{flex:none}
+#start .card>.pane{width:min(100%,360px);align-self:center}
+#start .card>.pane-b{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);align-items:center;--side:clamp(46px,calc(50% - 96px),70px)}
+#start .card>.acts{display:flex;justify-content:center}
+#start #skins{grid-area:1/2}
 #heroStage{margin-inline:calc(-1 * var(--stage-edge));overflow:clip}
 #start .card>#heroStage{position:relative;display:block;flex:1 1 0;min-height:96px;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
 :is(#heroStage,#resultStage):active{cursor:grabbing}
-@media (max-width:355px){#start #skinfo{font-size:12px;gap:7px}}
 :is(#heroStage,#resultStage) button.hero{position:absolute;left:50%;top:54%;padding:0;min-width:0;min-height:0;aspect-ratio:1;background:none;box-shadow:none;transition:none;touch-action:pan-y}
 :is(#heroStage,#resultStage) button.hero[hidden]{display:none}
 :is(#heroStage,#resultStage) img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
@@ -651,32 +646,29 @@ body.st-open #best.empty{display:none!important}
 .swatch[data-id=lava]{--paint:radial-gradient(circle at 75% 75%,#fbd073,#f66884 32%,transparent 55%),linear-gradient(140deg,#fb89ab,#663198 60%)}
 .swatch[aria-pressed=true]::after{content:'';position:absolute;inset:5px;border:2px solid var(--ink);border-radius:50%}
 .swatch svg{position:absolute;z-index:1;width:16px;height:16px;color:var(--ink);background:#fafaff;border-radius:50%;padding:2px;right:5px;bottom:5px}
-#start #go{align-self:center;flex:none;width:min(100%,360px);min-height:56px;font-size:19px}
- #start .acts>.row{align-self:center;display:flex;width:min(100%,360px);min-width:0;gap:0;justify-content:center}
- #start .acts .row button{display:flex;flex:1 1 0;width:auto;min-width:0;padding:4px 0;min-height:52px;flex-direction:column;gap:4px;background:none;box-shadow:none;color:var(--ink);text-shadow:none;font-size:12px;opacity:.78}
- #start .acts .row button[hidden]{display:none}
- #start .acts .row button span{display:block}
- #start .acts .row button svg{width:22px;height:22px;stroke-width:1.9}
-#rewardsOpen{position:relative}
-#rewardsOpen.ready:after{content:'';position:absolute;top:3px;left:calc(50% + 9px);width:8px;height:8px;background:var(--accent);border:2px solid #f7f8fa;border-radius:100%}
-@media (hover:hover){ #start .acts .row button:hover,#daily1:enabled:hover{opacity:1;transform:translateY(-2px)}}
+#start #go{width:100%}
 
+#start #rewardsOpen{grid-area:1/1;justify-self:center;width:clamp(44px,13vw,50px);aspect-ratio:1;min-height:44px;padding:0;
+ background:var(--glass-fill);color:var(--ink);box-shadow:none;text-shadow:none}
+#rewardsOpen svg.ico{width:24px;height:24px;stroke-width:1.9}
+#rewardsOpen:not(.ready) .giftIcon,#rewardsOpen.ready .albumIcon{display:none}
+#start #rewardsOpen.ready{color:#b34318}
+#rewardsOpen.ready::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:radial-gradient(closest-side,#ffcc68 0%,#ffda817a 61%,#ffdc9300 100%);opacity:.64}
+@keyframes giftLight{0%,100%{opacity:.38}50%{opacity:.92}}
+@media(prefers-reduced-motion:no-preference){
+ body.st-open #start:not([inert]) #rewardsOpen.ready::before{animation:giftLight 2.8s ease-in-out infinite}
+}
+@media (hover:hover){#rewardsOpen:hover,#menuStats button:enabled:hover{transform:translateY(-2px)}}
+@media(max-width:335px){
+ #start .card{padding-inline:16px;--stage-edge:16px}
+}
 @media(max-height:600px){
  #start .card{gap:6px;padding-top:calc(max(14px,env(safe-area-inset-top)) + 48px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
- #start #go{min-height:48px}
 }
 @media(max-height:500px){
- #start .card>.acts{display:flex;justify-content:center;align-items:center;gap:14px}
- #start .card>.acts{order:1}
  #start .card{gap:4px}
- #start #go{flex:1;min-width:0;min-height:44px;max-width:260px;font-size:16px}
- #start .acts>.row{flex:none;width:144px}
- #start .acts .row button{min-height:44px}
- #start .acts .row button span{display:none}
- #start #skins{display:flex;justify-content:center;align-items:center}
- #start #skinfo{height:40px}
  #start .previewLock{font-size:0;gap:0}
- #start #skins{flex-wrap:wrap}
  #start .acts>#go{padding:0 8px;white-space:normal;line-height:1.12}
  #start #go[data-action=unlock]{font-size:14px;gap:3px}
  #start #go .cost svg{width:16px;height:16px}
@@ -879,10 +871,17 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #menuStats .glass{display:flex;align-items:center;gap:6px;white-space:nowrap;height:32px;
  padding-inline:11px;border-radius:var(--radius-pill);font:580 15px/1 var(--font);color:var(--ink)}
 
-#daily1{width:auto;min-height:var(--size-touch);padding:0;pointer-events:auto;background:none;box-shadow:none;text-shadow:none}
+#menuStats button{width:auto;min-height:var(--size-touch);padding:0;pointer-events:auto;background:none;box-shadow:none;text-shadow:none}
 #daily1 svg{width:16px;height:16px}
-#daily1:enabled .glass::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:2px}
-#daily1:disabled{opacity:1;cursor:default}
+#menuStats button:enabled .glass::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:2px}
+#menuStats button:disabled{opacity:1;cursor:default}
+#menuStats [hidden]{display:none}
+@media(max-width:365px){
+ #menuStats .glass{font-size:14px;padding-inline:9px;gap:5px}
+}
+@media(max-width:335px){
+ #menuStats .glass{font-size:13px;padding-inline:8px;gap:4px}
+}
 #start .card{padding-top:calc(max(16px,env(safe-area-inset-top)) + 2 * var(--size-touch) + clamp(6px,3vh - 5px,20px))}
 @media(max-width:440px),(max-width:660px) and (min-aspect-ratio:1/1){
  body:not(.st-open) #hud:has(#lives:not(.zero,[hidden])) .pill{gap:3px;padding-inline:5px 8px;font-size:15px}
@@ -908,12 +907,8 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #start #go,#again,#resumeRun{border-radius:var(--radius-pill);min-height:var(--size-main);font:580 1.125rem var(--font);text-shadow:none;box-shadow:none}
 #over #again[data-action=unlock]:disabled{opacity:1;filter:none;gap:6px;flex-wrap:wrap;font-size:16px}
 #again .need{font-size:13px;font-weight:540}
-#over #again{min-height:var(--size-dock)}
+#start #go,#over #again{min-height:var(--size-dock)}
 #start #go:disabled,#over #again:disabled{background:var(--surface-control);color:var(--action-disabled);box-shadow:inset 0 0 0 1px #0d1c431f}
-#start .acts .row{padding:4px;background:var(--glass-fill);border:1px solid #ffffffd9;border-radius:var(--radius-pill);min-height:var(--size-dock);align-items:center}
- #start .acts .row button{min-height:54px;font:550 .875rem/1.2 var(--font);color:var(--text-main);opacity:1;gap:3px}
- #start .acts .row button:active{background:var(--surface-control);color:var(--ink)}
- #start .acts .row button svg{width:23px;height:23px}
 #over #home,#over #daily2,#over #rankline{color:var(--text-secondary)}
 #over #resultStats,#over #pgsub,#over #ovtxt{color:var(--text-secondary)}
 #over #rankline{min-height:var(--size-touch)}
@@ -929,6 +924,28 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #album .fs-head h2,#lboard .fs-head h2,#rewards .fs-head h2{font:615 1.25rem var(--font)}
 .fsheet .xbtn,#rewardsClose{height:var(--size-touch);width:var(--size-touch);top:15px;right:var(--gap-16);box-shadow:none;background:var(--surface-control)}
 .fsheet .xbtn svg{width:17px;height:17px}
+
+:is(#album,#rewards) .fs-head:has(#libraryTabs:not([hidden])){padding-inline:16px 68px;justify-content:flex-start;gap:10px}
+
+:is(#album,#rewards) .fs-panel:has(#libraryTabs:not([hidden])){max-width:540px}
+@media(orientation:landscape) and (min-width:820px),(orientation:landscape) and (max-height:500px){
+ :is(#album,#rewards) .fs-panel:has(#libraryTabs:not([hidden])){max-width:860px}
+}
+#libraryTabs:not([hidden])~h2{display:none}
+#libraryTabs:not([hidden]){display:flex;align-items:center;gap:16px;flex:none}
+#libraryTabs button{position:relative;width:auto;min-height:44px;padding:0;background:none;color:var(--text-secondary);
+ font:580 18px/1.2 var(--font);box-shadow:none;text-shadow:none}
+#libraryTabs button[aria-pressed=true]{color:var(--ink)}
+#libraryTabs button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 2px;height:3px;border-radius:4px;background:currentColor}
+#libraryTabs:not([hidden])~#rewardBalance{position:static;margin-left:auto;gap:3px;font-size:15px}
+#libraryTabs~#rewardBalance span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rewardBalance svg{flex:none}
+@media(max-width:365px){
+ #libraryTabs:not([hidden]){gap:12px}
+ #libraryTabs button{font-size:15px}
+ #libraryTabs:not([hidden])~#rewardBalance{font-size:13px}
+ #libraryTabs~#rewardBalance svg{width:18px;height:18px}
+}
 .fsheet .seg{flex:none;min-height:52px;margin:0 auto 12px;width:calc(100% - 32px);background:var(--surface-control)}
 .fsheet .seg button{min-height:var(--size-touch);padding:0 4px;opacity:1;color:var(--text-secondary);font:540 .9375rem var(--font)}
 .fsheet .seg button[aria-selected=true]{font-weight:615;color:var(--text-main)}
@@ -985,26 +1002,30 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 #resumeRun{background:var(--action-primary);color:var(--text-inverse)}
 #pauseSound{background:var(--surface-control);color:var(--text-main);box-shadow:none;text-shadow:none;min-height:var(--size-touch)}
 @media(max-height:700px){
- #start #go{min-height:48px}
- #over #again{min-height:54px}
- #start .acts .row{min-height:54px}
- #start .acts .row button{min-height:44px}
+ #start #go,#over #again{min-height:54px}
 }
 @media(max-height:540px){
- #start #heroName{display:none}
+ #start #skins{--hero-title:17px}
+ #start #skinfo{font-size:12px}
+ #start #heroName{line-height:1.1}
  #start #go,#over #again{min-height:44px}
- #start .acts .row{padding:0;border:none;min-height:44px}
- #start .acts .row button{min-height:44px}
  #over .resultScore #final{font-size:min(9vw,46px)}
  #album .fs-head,#lboard .fs-head,#rewards .fs-head{height:58px}
  .fsheet .xbtn,#rewardsClose{top:10px}
+}
+@media(max-height:380px) and (orientation:landscape){
+ #start .card>.pane-b{width:min(100%,400px);--side:58px}
+ #start #skins{display:flex;align-items:center;justify-content:center;gap:12px}
+ #start #skins:has(#pawnColors:not([hidden])):has(#skinfo:not([hidden])) #heroName{display:none}
+ #start #pawnColors{flex:none}
+ #start #skinfo{gap:2px 6px}
 }
 @media(max-width:365px){
  #hud{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
  #hud .pill{gap:3px;font-size:15px;padding-inline:5px 9px}
  #hud #res{gap:4px}
- #start .acts .row button span{font-size:12px}
  #start #skins{--hero-title:17px}
+ #start #skinfo{column-gap:5px;font-size:12px}
  #hint.full{gap:6px;padding-inline:8px}
  #hint.full .st b{font-size:18px}
  .fsheet .seg button{font-size:14px}
@@ -1018,12 +1039,11 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 @media(prefers-contrast:more){
  .fsheet button,.sheet button{outline:1px solid currentColor}
  .sheet button:focus-visible,.fsheet button:focus-visible{outline-width:3px}
- .fsheet .fs-body *:is(p,small,.req,.perk,.gn), #start .acts .row button{color:var(--ink)!important}
+ .fsheet .fs-body *:is(p,small,.req,.perk,.gn){color:var(--ink)!important}
 }
 
 #start #go:enabled,#over #again{filter:none}
 #start #go:disabled{filter:none}
-#start .acts .row button svg{stroke-width:2.1}
 #start #go,#again{font-weight:615;letter-spacing:.005em}
 #over #home,#over #daily2,#over #rankline{color:var(--text-main)}
 #rankline::after,#daily2:enabled::after{opacity:1}
@@ -1089,7 +1109,7 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
 <div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo">LEAPLING</h1></div><div id="res"><div id="lives" class="pill zero"><svg class="life-icon" role="img" aria-label="Lives"><use href="#i-heart"/></svg><span id="lifeN">0</span></div><div id="coins" class="pill"><button id="rewards2" title="Rewards" aria-label="Rewards" aria-haspopup="dialog"></button><svg class="coin-ico"><use href="#i-coin"/></svg><span id="coinN">0</span></div><button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.4 9.3h3.2l4.7-3.9v13.2l-4.7-3.9H4.4z"/><path class="on" d="M15.7 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.7a7.9 7.9 0 0 1 0 10.6"/><path class="off" d="M16.2 9.7l4.6 4.6M20.8 9.7l-4.6 4.6"/></svg></button></div>
-<div id="menuStats"><div id="best" class="glass"></div><button id="daily1"><span class="glass"><svg class="ico" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></span></button></div>
+<div id="menuStats"><button id="lb1" class="lbbtn" aria-haspopup="dialog"><span id="best" class="glass">Leaderboards</span></button><span id="localBest" class="glass" hidden></span><button id="daily1"><span class="glass"><svg class="ico" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></span></button></div>
 <div id="boosts"><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span>Fever ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div>
 <div id="hint" class="hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><svg class="hf" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
  <defs>
@@ -1121,9 +1141,20 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="feverfx" class="rb">FEVER</div>
 <div id="touch"></div>
 <div id="theme" class="glass hide"><span class="dots"></span><span id="tlabel"></span></div>
-<div id="start" class="sheet hide"><div class="card"><div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div><div class="pane pane-b"><div id="skins" class="skins" role="group" aria-label="Character style"><div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div><div id="skinfo" class="sk-info" aria-live="polite"></div></div></div><div class="pane acts"><button id="go">Play</button>
- <div class="row"><button id="col1" aria-label="Collection"><svg class="ico"><use href="#i-col"/></svg><span>Collection</span></button><button id="rewardsOpen" aria-haspopup="dialog"><svg class="ico"><use href="#i-gift"/></svg><span>Rewards</span></button><button id="lb1" class="lbbtn" aria-label="Leaderboard"><svg class="ico"><use href="#i-rank"/></svg><span>Leaderboard</span></button></div></div>
- </div></div>
+<div id="start" class="sheet hide"><div class="card">
+ <div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div>
+ <div class="pane pane-b">
+  <button id="rewardsOpen" class="glass" aria-label="Collection and rewards" aria-haspopup="dialog">
+   <svg class="ico albumIcon" aria-hidden="true"><use href="#i-col"/></svg>
+   <svg class="ico giftIcon" aria-hidden="true"><use href="#i-gift"/></svg>
+  </button>
+  <div id="skins" class="skins" role="group" aria-label="Character style">
+   <div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div>
+   <div id="skinfo" class="sk-info" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="pane acts"><button id="go">Play</button></div>
+</div></div>
 <section id="over" class="sheet hide" aria-labelledby="ovtxt">
  <button id="home" class="glass" title="Main menu" aria-label="Main menu">
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.1 11 3.8a1.6 1.6 0 0 1 2 0l7.5 6.3v8.4a2 2 0 0 1-2 2h-4.1v-6a1 1 0 0 0-1-1h-2.8a1 1 0 0 0-1 1v6H5.5a2 2 0 0 1-2-2Z"/></svg>
@@ -1156,6 +1187,10 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 
 <div id="rewards" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="rewardsTitle"><div class="fs-panel">
  <header class="fs-head">
+  <div id="libraryTabs" role="group" aria-label="Collection and rewards" hidden>
+   <button id="col1" aria-controls="album">Collection</button>
+   <button id="rewardsTab" aria-controls="rewards">Rewards</button>
+  </div>
   <div id="rewardBalance"><svg class="coin-ico" aria-hidden="true"><use href="#i-coin"/></svg><span></span></div>
   <h2 id="rewardsTitle">Rewards</h2>
   <button class="xbtn" id="rewardsClose" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
@@ -1226,9 +1261,9 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:8px
 <div id="ad" class="hide"><span id="adtag">Ad</span><div><small>Demo placeholder: a rewarded video plays here</small><b>Thanks for watching</b>
  <svg id="adring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="rgba(255,255,255,.15)"/><circle id="adarc" cx="42" cy="42" r="36" stroke="#f15a30" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/>
  <text id="adsec" x="42" y="50" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">5</text></svg></div></div>
-<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const i=t.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(i)?i:null;const l=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(l)?l:null;const a=new Map;window.leaplingStorage=window.leaplingFind||window.leaplingGuest?{getItem:e=>a.get(e)??null,setItem:(e,n)=>a.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="ad13f335d163",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=ad13f335d163"></script>
-<script src="platform.js?v=ad13f335d163"></script>
-<script src="leapling.js?v=ad13f335d163"></script>
+<script>(()=>{const t=new URLSearchParams(location.search);window.leaplingPreview=t.get("mode")!=="play";const i=t.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(i)?i:null;const l=t.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(l)?l:null;const a=new Map;window.leaplingStorage=window.leaplingFind||window.leaplingGuest?{getItem:e=>a.get(e)??null,setItem:(e,n)=>a.set(e,String(n))}:{getItem:e=>localStorage.getItem(e),setItem:(e,n)=>localStorage.setItem(e,n)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="2249320cbf3b",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const n=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&n.searchParams.get("v")!==e&&(n.searchParams.set("v",e),location.replace(n.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=2249320cbf3b"></script>
+<script src="platform.js?v=2249320cbf3b"></script>
+<script src="leapling.js?v=2249320cbf3b"></script>
 </body>
 </html>
