@@ -8,20 +8,20 @@
 <link rel="preload" href="fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=4a0da01ebb44">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4a0da01ebb44">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=9510db2accc1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=9510db2accc1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=4a0da01ebb44">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=9510db2accc1">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=4a0da01ebb44">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=9510db2accc1">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="4a0da01ebb44">
+<meta name="build" content="9510db2accc1">
 <style>
 
 @font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Outfit-Medium.woff2) format("woff2")}
@@ -380,8 +380,8 @@ button:disabled:active{transform:none}
 .sk-dots{display:flex}
 .sk-dots i{border-radius:50%;transition:background .3s var(--ease-out)}
 
-.gbox{--gsz:150px;--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 6.6 4.4 10.4 12 12-7.6 1.6-11.1 5.4-12 12-.9-6.6-4.4-10.4-12-12C7.6 10.4 11.1 6.6 12 0z'/%3E%3C/svg%3E");
- position:relative;width:calc(var(--gsz) + 44px);height:calc(var(--gsz) + 10px);display:grid;place-items:center;margin:0 auto 2px}
+.gbox,.pz-stage{--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 6.6 4.4 10.4 12 12-7.6 1.6-11.1 5.4-12 12-.9-6.6-4.4-10.4-12-12C7.6 10.4 11.1 6.6 12 0z'/%3E%3C/svg%3E")}
+.gbox{--gsz:150px;position:relative;width:calc(var(--gsz) + 44px);height:calc(var(--gsz) + 10px);display:grid;place-items:center;margin:0 auto 2px}
 .gb-fl{position:relative;width:var(--gsz);height:var(--gsz)}
 .gb-art{width:100%;height:100%;display:block;transform-origin:50% 92%;transition:filter .45s var(--ease-out),opacity .45s var(--ease-out)}
 .gb-spk{position:absolute;left:50%;top:46%;width:18px;height:18px;translate:-50% -50%;opacity:0;pointer-events:none;
@@ -392,13 +392,23 @@ button:disabled:active{transform:none}
 
 .pz-stage{position:relative;width:var(--art);height:var(--art)}
 .pz-m,.pz-rv{position:absolute;inset:0;pointer-events:none}
+.pz-m{transform-origin:50% 91%}
 .pz-m img,.pz-rv img{display:block;width:100%;height:100%;object-fit:contain}
 .pz-stage.rv .pz-m,.pz-rv{opacity:0}
 .pz-stage.rv .pz-rv{opacity:1}
-.pz-cap{position:absolute;inset:24%;--k:1;opacity:0;pointer-events:none}
-.pz-cap i{position:absolute;left:0;width:100%;height:50%;background:url(art/capsules.webp) calc(var(--k)*50%) 0/300% 200% no-repeat}
-.pz-cap .t{top:0}
-.pz-cap .b{bottom:0;background-position-y:100%}
+.pz-lens{position:absolute;left:14%;top:8.6%;width:72%;height:72%;border-radius:50%;overflow:hidden;isolation:isolate}
+.pz-stage.wishing .pz-lens::before,.pz-stage.wishing .pz-lens::after{content:"";position:absolute}
+.pz-lens::before{inset:-25%;background:
+ radial-gradient(ellipse at 42% 34%,#fff 2%,#fff5b9e6 12%,transparent 34%),
+ radial-gradient(ellipse at 68% 56%,#fff 3%,#89fffbdb 15%,transparent 35%),
+ conic-gradient(#709fff,#f8acff,#ffdef4,#83eeff,#709fff)}
+.pz-lens::after,.pz-star{background:#fff;mask:var(--spk) center/contain no-repeat;-webkit-mask:var(--spk) center/contain no-repeat}
+.pz-lens::after{inset:17%}
+.pz-star{position:absolute;left:50%;top:45%;width:13%;height:13%;translate:-50% -50%;opacity:0}
+.pz-star:nth-of-type(1){--x:-276%;--y:-205%;background:#fff5be}
+.pz-star:nth-of-type(2){--x:260%;--y:-250%;--delay:40ms}
+.pz-star:nth-of-type(3){--x:295%;--y:191%;--delay:75ms;background:#95f5ff}
+.pz-star:nth-of-type(4){--x:-302%;--y:148%;--delay:105ms}
 
 
 @media(prefers-reduced-motion:no-preference){
@@ -406,7 +416,7 @@ button:disabled:active{transform:none}
   animation:rewardIn .42s var(--ease-out) var(--arrival,0s) backwards}
  #prize{--arrival:.05s}#chest{--arrival:.1s}#goals{--arrival:.15s}#strk{--arrival:.2s}
  #rewards:not(.hide) :is(.ready .gb-fl,.chest.ready .chart){animation:boxNod .74s ease-in-out .29s;transform-origin:50% 84%}
- #rewards:not(.hide) .pz-stage:not(.rv,.spin) .pz-body{animation:rewardSettle .66s var(--ease-out) .26s backwards}
+ #rewards:not(.hide) .pz-stage:not(.rv,.wishing) .pz-body{animation:rewardSettle .66s var(--ease-out) .26s backwards}
  #rewards:not(.hide) #skImg{animation:rewardSettle .7s var(--ease-out) .36s backwards}
  #rewards:not(.hide) .sk-dots i{animation:dayWave .48s ease-in-out calc(.38s + var(--day)*.052s) backwards}
  #rewards:not(.hide) .gl .bar i{transform-origin:left;animation:goalFill .6s var(--ease-out) var(--delay) backwards}
@@ -414,10 +424,11 @@ button:disabled:active{transform:none}
  #gift.open .gb-o,.chest.unboxing .c-open{animation:rewardUnwrap .54s var(--ease-out)}
  .chest.unboxing .c-shut,.gb-c{transition:opacity .18s ease-out}
  #gift.open>div:last-child,.chest.unboxing>div:last-child,.pz-result>div:last-child{animation:rewardText .18s ease-out}
- .pz-stage.reveal .pz-cap{animation:capFade .29s ease-out}
- .pz-stage.reveal .t{animation:capTop .29s var(--ease-out)}
- .pz-stage.reveal .b{animation:capBottom .29s var(--ease-out)}
- .pz-stage.reveal .pz-rv{animation:prizeArrive .51s var(--ease-out)}
+ .wishing .pz-lens::before{animation:wishLight var(--wish-time) ease-in-out both}
+ .wishing .pz-lens::after{animation:wishStar var(--wish-time) ease-in-out both}
+ .wishing .pz-rv{animation:wishForm var(--wish-time) ease-in-out both}
+ .pz-stage.reveal .pz-star{animation:wishSpark .46s var(--ease-out) var(--delay,0ms)}
+ .pz-stage.reveal .pz-rv{animation:prizeArrive .44s var(--ease-out)}
 }
 @keyframes rewardIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes rewardText{from{opacity:0;transform:translateY(4px)}}
@@ -427,10 +438,24 @@ button:disabled:active{transform:none}
 @keyframes rewardSettle{0%{opacity:.5;transform:translateY(6px) scale(.92)}52%{opacity:1;transform:translateY(-3px) scale(1.018)}100%{transform:none}}
 @keyframes rewardUnwrap{0%{opacity:0;transform:scale(1.04,.91)}32%{opacity:1;transform:translateY(-4px) scale(.98,1.04)}66%{transform:scale(1.012,.988)}100%{transform:none}}
 @keyframes gburst{0%{opacity:0;transform:scale(.3)}24%{opacity:.92}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(60deg)}}
-@keyframes capFade{0%,15%{opacity:1}100%{opacity:0}}
-@keyframes capTop{to{transform:translate(-28%,-108%) rotate(-24deg)}}
-@keyframes capBottom{to{transform:translate(24%,104%) rotate(18deg)}}
-@keyframes prizeArrive{0%{opacity:0;transform:scale(.56)}30%{opacity:1}52%{transform:scale(1.015) translateY(-2%)}80%{transform:scale(.988)}100%{transform:none}}
+@keyframes wishLight{
+ 0%{opacity:0;transform:rotate(-60deg)}55%{opacity:.94}100%{opacity:0;transform:rotate(185deg)}}
+@keyframes wishStar{
+ 0%{opacity:0;transform:translate(-29%,23%) scale(.12) rotate(-35deg)}
+ 45%{opacity:1;transform:scale(1.05) rotate(4deg)}
+ 80%,100%{opacity:0;transform:translate(30%,-26%) scale(.25) rotate(42deg)}}
+@keyframes wishForm{
+ 0%,42%{opacity:0;transform:translateY(-5%) scale(.2)}
+ 80%{opacity:.9;transform:translateY(-5%) scale(.56)}
+ 100%{opacity:1;transform:translateY(-4%) scale(.69)}}
+@keyframes wishSpark{
+ from{opacity:0;transform:scale(.3)}
+ 28%{opacity:1}
+ to{opacity:0;transform:translate(var(--x),var(--y)) scale(.5) rotate(58deg)}}
+@keyframes prizeArrive{
+ from{transform:translateY(-4%) scale(.69)}
+ 50%{transform:translateY(-2%) scale(1.025)}
+ 78%{transform:scale(.994)}to{transform:none}}
 
 
 #mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(96px,calc(20% - 6.4px)),1fr));gap:8px}
@@ -472,8 +497,11 @@ button:disabled:active{transform:none}
 #rewards #gift:where(.open,.wait) h3{font-weight:600;letter-spacing:normal;color:var(--text-score)}
 #rewards :is(#gift1,#copen){width:90px;height:44px;padding:1px 12px 0;background:var(--text-main);font:500 17px/24px var(--font)}
 #rewards #pzGo{width:100px;height:44px;font:600 var(--type-chip)/24px var(--font-stat);padding:0 12px}
-#rewards #pzGo:has(img){width:128px}
-#rewards #pzGo span{width:76px}
+#rewards #pzGo.paid{width:128px}
+#rewards #pzGo:not(.again) span{width:76px}
+#rewards #pzGo.again{width:116px}
+#rewards #pzGo.again.paid{width:162px}
+#rewards #pzGo[data-act=wishing]{background:linear-gradient(105deg,#c7e9fd,#e2dbfe 48%,#ffd3ed);color:var(--wada-grape)}
 #rewards .reward button img{flex:none}
 #goals{padding:0 0 14px;margin-top:24px}
 #goals header{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:0 0 6px;min-height:28px;flex-wrap:wrap}
@@ -1302,11 +1330,11 @@ body.is-paused #dashBtn{visibility:hidden}
    </section>
    <section id="prize" class="reward" aria-labelledby="pzName">
     <div class="rewardArt">
-     <div id="pzStage" class="pz-stage"><div id="pzCap" class="pz-cap"><i class="t"></i><i class="b"></i></div><div id="pzRv" class="pz-rv"><img id="pzImg" alt=""></div></div>
+     <div id="pzStage" class="pz-stage"><div id="pzRv" class="pz-rv"><img id="pzImg" alt=""></div></div>
     </div>
     <div>
      <div role="status"><h3 tabindex="-1" id="pzName">Magic Ball</h3><p id="pzTxt"></p></div>
-     <div class="rewardActions"><button id="pzGo">Spin</button></div>
+     <div class="rewardActions"><button id="pzGo">Wish</button></div>
     </div>
    </section>
    <section id="chest" class="reward chest" aria-labelledby="ctitle">
@@ -1347,9 +1375,9 @@ body.is-paused #dashBtn{visibility:hidden}
   <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
  </div>
 </div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="4a0da01ebb44",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=4a0da01ebb44"></script>
-<script src="platform.js?v=4a0da01ebb44"></script>
-<script src="leapling.js?v=4a0da01ebb44"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(a)?a:null;const t=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(t)?t:null;const l=new Map;window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const o=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(o){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=w||o||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="9510db2accc1",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=9510db2accc1"></script>
+<script src="platform.js?v=9510db2accc1"></script>
+<script src="leapling.js?v=9510db2accc1"></script>
 </body>
 </html>
