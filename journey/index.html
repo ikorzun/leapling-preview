@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEAPLING · Две версии</title>
+<style>
+@font-face{font-family:Chillax;src:url(a/fonts/Chillax-Variable.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top left,#dff8f5,transparent 70%),linear-gradient(145deg,#f6f7ff,#eeedfb);font:500 16px/1.35 Chillax,system-ui,sans-serif;color:#131f45}
+main{width:min(94vw,630px);padding:30px 6px}
+header{text-align:center;margin-bottom:26px}header img{width:min(54%,238px)}
+h1{font-size:clamp(23px,5vw,32px);letter-spacing:-.04em;margin:15px 0 6px}
+p{font-size:14px;color:#516183;margin:4px auto;max-width:39ch}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a{display:flex;flex-direction:column;text-decoration:none;background:#ffffffb8;border-radius:26px;padding:14px;font-size:clamp(15px,3vw,19px);font-weight:650;color:inherit;align-items:center;text-align:center;transition:transform .2s}
+a:hover{transform:translateY(-3px)}a:focus-visible{outline:3px solid #5542a3}
+a img{width:100%;height:clamp(96px,18vh,154px);object-fit:contain}
+a span{font-size:13px;font-weight:500;color:#526087}
+em{display:block;width:100%;background:linear-gradient(#7568b3,#55438f);color:#fff;font-style:normal;padding:11px 0;border-radius:40px;margin-top:12px}
+a+a em{background:linear-gradient(#209e84,#007664)}
+article{background:#ffffffa8;margin:14px 0;padding:16px 22px;border-radius:26px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;width:23%;padding:6px 0}th:first-child{text-align:left;font-weight:500;width:54%}thead th:first-child{font-weight:650}
+tbody tr{border-top:1px solid #e1e6f4;color:#4f6080}td{color:#131f45;font-weight:600}
+button{display:block;color:#463980;border:0;background:none;margin:3px auto 0;padding:12px 16px;min-height:44px;font:600 14px system-ui;cursor:pointer}
+button[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){a{transition:none}a:hover{transform:none}}
+footer{text-align:center;font-size:12px;color:#536381}
+@media(max-width:425px){a{padding:10px 6px}section{gap:8px}article{padding:12px 16px}main{padding:18px 4px}header{margin-bottom:16px}a span{font-size:12px}}
+</style></head>
+<body><main>
+<header><img src="a/art/leapling-springs.webp" alt="LEAPLING"><h1>Первые пять минут</h1>
+<p>Сыграй в обе версии. Вернись сюда, чтобы сравнить результаты.</p></header>
+<section>
+<a href="a/"><span>A · 1.4.39</span><img src="a/art/result-classic.webp" alt="">Эталон<em>Играть</em></a>
+<a href="b/"><span>B · 5 садов</span><img src="b/art/result-spring.webp" alt="">Приключение<em>Играть</em></a>
+</section>
+<article><table>
+<thead><tr><th>Последняя сессия</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table></article>
+<footer>Прогресс раздельный и хранится в этом браузере.<br>Меню и паузы не входят во время игры. Здесь нет рекламы.<button id="export" hidden>Скачать результаты CSV</button></footer>
+</main><script>
+function historyOf(arm){
+ try{const rows=JSON.parse(localStorage.getItem('garden1-'+arm+'-jump-study'));return Array.isArray(rows)?rows:[]}catch{return []}
+}
+const download=document.getElementById('export');
+download.onclick=()=>{
+ const lines=['version,session,active_seconds,landings,runs,defeats,retries,best,reached_300s'];
+ for(const arm of ['a','b'])historyOf(arm).forEach((s,i)=>{
+  lines.push([arm.toUpperCase(),i+1,...['seconds','blocks','runs','ends','retries','best'].map(k=>Number(s[k])||0),Number(s.seconds>=300)].join(','))
+ });
+ const link=document.createElement('a');link.download='leapling-sessions.csv';
+ link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+function refresh(){
+ const body=document.querySelector('tbody');body.replaceChildren();
+ const pair=['a','b'].map(arm=>historyOf(arm).at(-1));download.hidden=!pair.some(Boolean);
+ for(const [label,format] of [
+  ['В игре',s=>Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0')],
+  ['Прыжки',s=>s.blocks],['Забеги',s=>s.runs],['Повторы после падения',s=>s.retries+' / '+s.ends],
+  ['Лучший счёт',s=>s.best],['Пять минут',s=>s.seconds>=300?'Да':'Нет']
+ ]){
+  const row=body.insertRow(),th=document.createElement('th');th.textContent=label;row.append(th);
+  for(const s of pair)row.insertCell().textContent=s?format(s):'—'
+ }
+}
+addEventListener('pageshow',refresh);addEventListener('storage',refresh);
+</script></body></html>

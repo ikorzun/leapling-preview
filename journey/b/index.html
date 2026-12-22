@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" class="boot">
+<head>
+<meta charset="utf-8">
+
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#e9e8f3">
+<link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LEAPLING · B</title>
+<style>
+/* Chillax загружается локально. Лицензия в fonts/FFL.txt. */
+@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Outfit-Medium.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Outfit-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Chillax;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/Chillax-Variable.woff2) format("woff2")}
+:root{font-synthesis:none;
+ color-scheme:only light;
+ /* цвета интерфейса — из Wada vol.2: Dull Violet Black, Peach Red, Spectrum Red, Orange Yellow, Scarlet */
+ --ink:#0d1c43;--ink-rgb:13,28,67;--accent:#f15a30;--life:#c53c69;--red:#ff383c;--gold:#fcb315;--perk:#cb2f43;
+ --font:Chillax,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;
+ /* движение — по навыкам Emil Kowalski (aiforui.dev/skills): вход и выход на ease-out, шторки — кривая drawer, ease-in нигде */
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+ --pop:cubic-bezier(.34,1.45,.64,1);                                   /* лёгкий перелёт — только для игровых «попов» */
+ /* Стекло остаётся белым поверх любой игровой палитры и при любой теме ОС. */
+ --glass-fill:var(--surface-raised);
+ --glass-drop:0 2px 6px #0d1c4309;
+}
+@property --pa{syntax:'<color>';inherits:true;initial-value:#66629c}   /* Play в цвет героя: верх, низ градиента, надпись — плавно перетекают */
+@property --pb{syntax:'<color>';inherits:true;initial-value:#4f4086}
+@property --pi{syntax:'<color>';inherits:true;initial-value:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e8f3;font-family:var(--font);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html.boot body>*:not(#boot){display:none!important}   /* до Bridge и загрузки игры ничего не рисуем (обязательный порядок старта) */
+canvas{display:block}
+/* ---------- стекло ---------- */
+.glass,.card,.fs-panel,#toast{position:relative;isolation:isolate}
+.glass{background:var(--glass-fill);box-shadow:var(--glass-drop)}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;   /* блик-линза */
+ background:radial-gradient(120% 80% at 22% -18%,rgba(255,255,255,.75),rgba(255,255,255,0) 58%),radial-gradient(80% 60% at 105% 125%,rgba(255,255,255,.38),rgba(255,255,255,0) 62%)}
+.card::after,.fs-panel::after,#streak::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;   /* светлая кромка */
+ background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 32%,rgba(255,255,255,0) 52%,rgba(255,255,255,.6));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* ---------- HUD ---------- */
+#hud{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;pointer-events:none}
+#score{font-size:52px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;transform-origin:0 70%;letter-spacing:-.02em}
+#hud .logo,#menuStats{display:none}
+#res{display:flex;gap:8px;align-items:center}
+/* звук: круглая стеклянная кнопка рядом с монетами (Playgama 3.3.3); M на клавиатуре — то же */
+#snd{position:relative;isolation:isolate;pointer-events:auto;flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;color:var(--ink);text-shadow:none}
+#snd img{position:absolute;transition:opacity 130ms ease-out}
+#snd .off,#snd.muted .on{opacity:0}
+#snd.muted .off{opacity:1}
+.pill{display:flex;align-items:center;justify-content:center;transform-origin:80% 50%;transition:opacity .3s var(--ease-out)}
+.coin-ico{width:24px;height:24px;display:block}
+/* У бонусов общий ряд во всю ширину HUD, независимо от количества монет. */
+#boosts{grid-column:1/-1;display:flex;gap:6px;margin-top:6px}
+#boosts:not(:has(> :not(.hide))),#boosts .hide,#dchip.hide{display:none}
+#boosts .glass{align-items:center;justify-content:center;gap:var(--gap-4);height:var(--size-boost);padding:0 8px;border-radius:var(--radius-pill);overflow:hidden;
+ color:#000;font:600 var(--type-caption)/20px var(--font-stat);white-space:nowrap}
+#perk{min-width:84px}
+#fever{min-width:132px}
+#fever>span:first-child{min-width:62px;text-align:center}
+#boosts .glass:not(.hide){display:flex}
+#perk{--glint:radial-gradient(circle,#63e4d1,#94dcff 29%,#d1abff98 53%,transparent 71%);--period:5.6s}
+#fever{--glint:radial-gradient(circle,#ff243e,#ff4940 28%,#ff9968bd 51%,transparent 71%);--period:3.2s}
+/* Непрозрачная середина оставляет для блика одну полосу шириной 1,5 px. */
+#boosts .glass::before,#boosts .glass::after{content:"";position:absolute;pointer-events:none}
+#boosts .glass::before{inset:1.5px;z-index:-1;border-radius:inherit;background:var(--surface-raised)}
+@supports (offset-path:inset(1px round 99px)){
+ #boosts .glass::after{left:0;top:0;width:36px;height:36px;z-index:-2;
+  offset-path:inset(1px round 99px);offset-anchor:50% 50%;offset-rotate:0deg;background:var(--glint)}
+ @media(prefers-reduced-motion:no-preference){
+  body:not(.ov-open,.st-open) #hud:not([inert]) #boosts .glass:not(.hide)::after{animation:perkGlow var(--period) linear infinite}
+ }
+}
+@keyframes perkGlow{to{offset-distance:100%}}
+.rb{background:linear-gradient(90deg,#e31f26,#f15a30 22%,#fcb315 42%,#3fa66b 62%,#3d7fd9 80%,#7d4fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fever .dots{display:flex;gap:var(--gap-4)}
+#fever .dots i{width:6px;height:6px;background:url(art/ui/step-off.svg) center no-repeat}
+#fever .dots i.on{background-image:url(art/ui/step-on.svg)}
+#streak{position:fixed;left:0;top:0;pointer-events:none;font-weight:675;font-size:19px;line-height:1;color:var(--ink);padding:5px 9px 6px;border-radius:99px;
+ background-color:rgba(255,255,255,.28);background-image:linear-gradient(155deg,#ffffff70,transparent 46%,#ffffff26);
+ -webkit-backdrop-filter:blur(1.5px) saturate(115%);backdrop-filter:blur(1.5px) saturate(115%);
+ font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:0 0;transform:translateY(-50%);
+ transition:opacity .2s var(--ease-out),font-size .2s var(--ease-out)}
+#findWait{position:fixed;top:0;left:0;pointer-events:none;white-space:nowrap;transform:translateX(-50%);
+ padding:6px 12px;border-radius:99px;color:var(--ink);font:615 14px/1.15 var(--font);font-variant-numeric:tabular-nums;
+ background:linear-gradient(155deg,#ffffffed,#ffffffa6);box-shadow:inset 0 1px 1px white;
+ -webkit-backdrop-filter:blur(2.5px) saturate(125%);backdrop-filter:blur(2.5px) saturate(125%)}
+#findWait.hide{display:none}
+#streak.hide{opacity:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#streak.fever{background-image:linear-gradient(110deg,#ff87644d,#ffd26947 30%,#63e4ba42 55%,#68bdff47 78%,#b49aff52)}
+#feverfx{position:fixed;left:50%;top:24%;translate:-50% -50%;pointer-events:none;opacity:0;font-weight:675;font-size:46px;letter-spacing:.05em;filter:drop-shadow(0 6px 16px rgba(13,28,67,.16))}
+#feverfx img{display:block;width:min(54vw,clamp(150px,27vh,234px));height:auto;color:#e33812}
+#feverfx.bloom img,#feverfx:not(.bloom) span{display:none}
+#feverfx:not(.bloom){filter:none}
+#feverfx.show{animation:lifefx 1.15s var(--ease-out) forwards}
+@media(max-width:680px){
+ #feverfx:not(.bloom){top:max(24%,calc(max(16px,env(safe-area-inset-top)) + 114px))}
+}
+@media(min-aspect-ratio:4/3) and (min-width:540px){
+ #feverfx:not(.bloom){top:max(13%,calc(max(16px,env(safe-area-inset-top)) + 22px))}
+ #feverfx img{width:clamp(128px,24vw,min(27vh + 36px,234px))}
+ #pop:has(~ #feverfx.show:not(.bloom)){
+  --pop-rise:clamp(-46px,88px - 30vh,-8px);
+  margin-top:clamp(0px,112px - 30vh,16px);
+  font-size:clamp(20px,6.25vh,26px)
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #feverfx.show{animation:wordFade 1.15s ease-out forwards!important}
+ @keyframes wordFade{0%,100%{opacity:0}12%,72%{opacity:1}}
+}
+/* Рекорд виден в меню. В игре под счётом идут подсказки и статусы. */
+#hud #score{color:var(--text-score);opacity:1}
+#drag,#dchip{grid-column:1/-1;justify-self:start;margin-top:8px}
+#drag{justify-self:center}
+.skins{display:grid;gap:12px;margin:0 0 4px;container-type:inline-size}
+.sk-info{height:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;font-weight:550;white-space:nowrap;overflow:hidden}
+.sk-info[hidden]{display:none}
+.sk-info b{font-weight:615}
+.sk-info .muted{opacity:.5;font-weight:500}
+.sk-info .rq{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;opacity:.62}
+.sk-info svg{width:15px;height:15px;flex:none}
+.sk-info svg.blk{fill:none;stroke:currentColor}
+#lifefx{position:fixed;left:50%;top:26%;translate:-50% -50%;display:grid;justify-items:center;gap:6px;pointer-events:none;opacity:0;font-weight:675;font-size:22px;color:var(--life)}
+#lifefx svg{width:44px;height:44px;fill:var(--life);filter:drop-shadow(0 8px 18px rgba(197,60,105,.18))}
+#lifefx.show{animation:lifefx .52s var(--ease-out) forwards}
+@keyframes lifefx{0%{opacity:0;scale:.6}18%{opacity:1;scale:1.08;animation-timing-function:var(--ease-out)}32%{scale:1}70%{opacity:1;scale:1;translate:-50% -50%}100%{opacity:0;scale:.9;translate:-50% -85%}}
+#pop{position:fixed;left:0;top:0;font-weight:675;font-size:26px;color:var(--ink);pointer-events:none;opacity:0;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#pop.show{animation:pop .7s var(--ease-out) forwards}
+@keyframes pop{0%{opacity:0;translate:0 10px;scale:.7}25%{opacity:1;scale:1.06}40%{scale:1}70%{opacity:1}100%{opacity:0;translate:0 var(--pop-rise,-46px);scale:1}}
+#touch{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,rgba(255,255,255,.55) 0 30%,rgba(255,255,255,0) 31%);border:2px solid rgba(var(--ink-rgb),.16);
+ transition:opacity .2s var(--ease-out),scale .3s var(--ease-out)}
+#touch.on{opacity:1}
+/* ---------- старт и конец — полноценные экраны (Ivan 19.12: вместо карточки-шторки снизу) ----------
+ Во весь экран: стеклянная вуаль поверх мира, сверху заголовок или счёт, внизу герои и кнопки — в зоне большого пальца.
+ На старте посередине «сцена»: там вуаль прозрачная, а камера крупно берёт пешку (примерку скина видно сразу).
+ Появление: вуаль проявляется, содержимое поднимается лесенкой. */
+.sheet{position:fixed;inset:0;z-index:2;transition:opacity .3s var(--ease-out),visibility 0s}
+.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(248,247,252,.86),rgba(242,241,249,.8));
+ -webkit-mask-image:var(--veil,none);mask-image:var(--veil,none)}   /* Ivan 19.12: без размытия фона */
+.sheet.hide{opacity:0;visibility:hidden;transition:opacity .22s var(--ease-out),visibility 0s .25s}
+#start.stg::before{content:none}   /* Ivan 19.12: на главном экране вуали (и её градиентов сверху и снизу) нет — мир виден целиком; без окна (альбомная) вуаль ровная, текст не ложится на блоки */
+.card{position:relative;width:100%;max-width:680px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px;text-align:center;
+ padding:calc(max(18px,env(safe-area-inset-top)) + 56px) max(22px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}
+.card::-webkit-scrollbar{display:none}
+.card::before,.card::after{content:none}
+.card>*,.pane>*{flex:none}
+.card>.stage{flex:1 1 0;min-height:0}                                      /* всё свободное место — сцене (на старте) или паузе между счётом и кнопками */
+@media (max-height:700px){.card{gap:8px}.card h1,.card h2{font-size:40px}.card p{margin-bottom:6px}.card button{min-height:50px}}
+.pane{display:contents}            /* две половины экрана: в портрете их нет, в альбомной — колонки */
+.card>:not(.pane),.pane>*{transition:opacity .3s var(--ease-out) var(--d,0s),translate .4s var(--ease-out) var(--d,0s),transform .16s var(--ease-out),filter .2s}
+.pane-b>*{--d:.14s}.acts>*,.card>.credit{--d:.16s}
+.sheet.hide .card>:not(.pane),.sheet.hide .pane>*{opacity:0;translate:0 8px;transition-duration:.15s;transition-delay:0s}
+.card h1,.card h2{font-size:46px;line-height:1.05;margin:0;font-weight:675;letter-spacing:-.02em}
+body.is-paused :is(#toast,#streak,#pop,#findWait){visibility:hidden!important}
+body.st-open #scoreRow,body.st-open #dchip,body.st-open #boosts{display:none}
+body.ov-open #hud>:not(#res){visibility:hidden}
+#hud{z-index:3}.fsheet{z-index:4}#toast{z-index:5}
+.card p{font-size:16px;line-height:1.45;margin:0 0 12px;opacity:.72}
+.credit{display:block;font-size:11.5px;line-height:1.35;opacity:.45;margin-top:4px}
+/* ---------- кнопки: нажатие сразу на pointer-down, scale .97 за 160 мс; Ivan 19.12 13:08 — у всех кнопок 100% скругление ---------- */
+button{-webkit-appearance:none;appearance:none;font:550 17px var(--font);border:0;border-radius:999px;color:#fff;width:100%;min-height:54px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+ background:var(--accent);background:linear-gradient(180deg,color-mix(in oklab,var(--accent),#fff 16%),var(--accent) 62%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 22px rgba(241,90,48,.3),0 1px 2px rgba(var(--ink-rgb),.12);
+ text-shadow:0 1px 1px rgba(150,40,10,.18);transition:transform .16s var(--ease-out),filter .2s var(--ease-out)}
+#go,#again{background:linear-gradient(var(--pa),var(--pb));color:var(--pi);transition:transform .13s ease-out}
+/* 19.12: скрытое не анимируется — шторки, экраны и подсказка с .hide ставят свои CSS-анимации на паузу (экономия кадра в забеге) */
+:is(.sheet,.fsheet,#hint).hide *,:is(.sheet,.fsheet,#hint).hide *::before,:is(.sheet,.fsheet,#hint).hide *::after{animation-play-state:paused!important}
+button.alt{background:rgba(var(--ink-rgb),.06);color:var(--ink);text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 .5px rgba(var(--ink-rgb),.07)}
+button svg.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button[hidden]{display:none}
+button:active{transform:scale(.97);filter:brightness(.96)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.04)}button.alt:hover{background:rgba(var(--ink-rgb),.09)}}
+body.st-open :is(#hint,#drag){visibility:hidden}   /* подсказка новичка не просвечивает сквозь экраны */
+
+#dchip{display:flex;width:max-content;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:6px 12px 6px 10px;border-radius:99px;color:var(--accent);transition:opacity .25s var(--ease-out),translate .3s var(--ease-out)}
+#dchip svg.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Палец и текст без подложки. Вся область высотой 48 px принимает касание. */
+#hint{position:fixed;inset-inline:0;margin-inline:auto;width:max-content;min-height:48px;
+ bottom:max(clamp(20px,7vh,60px),calc(env(safe-area-inset-bottom) + 12px));
+ display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;
+ pointer-events:auto;touch-action:none;cursor:pointer;white-space:nowrap;color:var(--ink)}
+#hint>*{pointer-events:none}
+#hint,#drag{transition-property:opacity,translate,display,scale;transition-duration:.2s;transition-behavior:allow-discrete}
+#hint.hide,#drag:not(.on){display:none;pointer-events:none;opacity:0;translate:0 4px}
+@starting-style{#hint:not(.hide),#drag.on{opacity:0;translate:0 4px}}
+#hint:not([data-s=grad]){gap:var(--gap-6);width:min(282px,100% - 32px);padding:0}
+#hint .hf{position:relative;flex:none;width:48px;height:48px}
+#hint .hf img{position:absolute}
+#hint .contact{left:1.31px;top:26.69px}
+#hint .tip{left:14.11px;top:.92px}
+#hint .hs{display:flex;align-items:center;gap:var(--gap-6)}
+#hint .st{display:flex;justify-content:center;align-items:center}
+#hint .st b{font:500 var(--type-title)/30px var(--font)}
+#hint .s1{width:106px}
+#hint .s2{width:78px}
+#hint .s2 b{font-family:var(--font-stat);color:var(--text-secondary)}
+#hint[data-s=idle] .s2{opacity:.4}
+#hint[data-s=go] .s1 b{color:var(--text-secondary)}
+#hint[data-s=go] .s2 b{color:var(--state-done)}
+#hint[data-s=late] .s2 b{color:var(--wada-rose)}
+#hint .s3{display:none}
+#hint[data-s=grad] .hs,#hint[data-s=grad] .hf{display:none}
+#hint.full[data-s=grad]{padding:10px 24px;border-radius:var(--radius-panel)}
+#hint[data-s=grad] .s3{display:flex;align-items:center;gap:3px}
+#hint .s3 b{font-weight:615}
+#hint .s3 small{font-size:var(--type-caption);font-weight:500;line-height:1.25;color:var(--text-secondary)}
+/* Кончик опускается, удерживается и отрывается. Центр волн остаётся на поверхности. */
+@media (prefers-reduced-motion:no-preference){
+ #hint .tip{transition:transform .18s var(--ease-out)}
+ #hint[data-s=idle] .tip{animation:tapPress 2.6s ease-in-out infinite}
+ #hint[data-s=idle] .contact{animation:tapContact 2.6s ease-in-out infinite}
+ #hint[data-s=go] .tip{transform:translate(2px,-6px)}
+}
+@keyframes tapPress{
+ 0%,7%,76%,100%{transform:translate(2px,-6px)}
+ 20%,57%{transform:translate(0,0)}
+}
+@keyframes tapContact{
+ 0%,13%,80%,100%{opacity:.58;transform:scale(.88)}
+ 22%,58%{opacity:.94;transform:scale(1)}
+}
+
+#drag{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 18px 9px;border-radius:20px;pointer-events:none;white-space:nowrap;color:var(--ink)}
+#drag b{font-size:16px;font-weight:615;line-height:1.15}
+#drag small{font-size:12.5px;font-weight:500;opacity:.62}
+/* смена сочетания Wada */
+#theme{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 15px 8px 10px;border-radius:99px;font-size:13px;font-weight:550;pointer-events:none;white-space:nowrap;
+ transition:opacity .35s var(--ease-out),translate .45s var(--ease-out),scale .45s var(--ease-out)}
+#theme.hide{opacity:0;translate:-50% 14px;scale:.96;transition-duration:.25s}
+#theme .dots{display:flex}
+#theme .dots i{width:15px;height:15px;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+#theme .dots i:first-child{margin-left:0}
+#toast{position:fixed;top:calc(max(16px,env(safe-area-inset-top)) + max(62px,var(--hud-height,0px) + 8px));left:50%;translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:26px;width:min(92vw,360px);
+ pointer-events:none;
+ transition:translate .45s var(--ease-out),opacity .3s var(--ease-out),scale .45s var(--ease-out)}
+#toast.hide{translate:-50% -6px;opacity:0;scale:.96;transition-duration:.3s,.22s,.3s}
+#tview{width:84px;height:84px;flex:none;position:relative}   /* Ivan 19.12: без серой подложки, герой крупнее на 20% */
+#tview>img,#tview>canvas{scale:1.2}
+#tview canvas,.tv canvas{width:100%!important;height:100%!important;display:block}
+#tview img{width:100%;height:100%;display:block;object-fit:contain}
+@media (prefers-reduced-motion:no-preference){
+ #tview .friend-capture{animation:friendFill .58s cubic-bezier(.36,0,.26,1) .06s both}
+ @keyframes friendFill{from{clip-path:inset(100% 0 0);opacity:.45}to{clip-path:inset(0);opacity:1}}
+}
+#toast small{display:block;font-size:13px;opacity:.6}#toast b{display:block;font-size:20px;margin:2px 0}#toast span{font-size:13px;opacity:.72}
+/* ---------- полноэкранная шторка: едет на пружине, тянется вниз за шапку, кнопка прижата к низу ---------- */
+.fsheet{position:fixed;inset:0;background:rgba(var(--ink-rgb),0);transition:opacity .2s var(--ease-out)}
+.fsheet.hide{opacity:0;visibility:hidden;transition:opacity .2s var(--ease-out),visibility 0s .2s}
+.fs-panel{position:absolute;left:0;right:0;bottom:0;top:max(10px,env(safe-area-inset-top));margin:0 auto;max-width:560px;display:flex;flex-direction:column;overflow:hidden;
+ border-radius:32px 32px 0 0;background:var(--surface-sheet);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 -12px 44px rgba(var(--ink-rgb),.18);transform:translate3d(0,110%,0);will-change:transform}
+.fs-head{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:58px;padding:0 64px;touch-action:none;cursor:grab}
+.fs-head:active{cursor:grabbing}
+.fs-head::before{content:'';position:absolute;top:7px;left:50%;width:38px;height:5px;border-radius:3px;background:rgba(var(--ink-rgb),.16);translate:-50% 0}
+.fs-head h2{margin:0;font-size:19px;font-weight:615;letter-spacing:-.01em}
+.xbtn{position:absolute;right:14px;top:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:rgba(var(--ink-rgb),.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);text-shadow:none;display:grid;place-items:center}
+.xbtn svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;fill:none}
+.fs-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:4px 20px calc(118px + env(safe-area-inset-bottom));text-align:center}
+.fs-body>*{transition:opacity .35s var(--ease-out),translate .5s var(--ease-out)}
+.fs-body>:nth-child(2){transition-delay:.04s}.fs-body>:nth-child(3){transition-delay:.08s}.fs-body>:nth-child(n+4){transition-delay:.11s}
+.fsheet.hide .fs-body>*{opacity:0;translate:0 24px;transition-delay:0s}
+
+#agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,calc(50% - 9px)),1fr));gap:12px 18px}
+/* плитка = два жёстких блока (Ivan): сверху квадрат под фигуру, снизу текст фиксированной высоты.
+   Колонка всегда во всю ширину плитки (раньше у кнопки justify-content:center сжимал её до ширины текста,
+   и размер фигуры зависел от длины строк). Картинка и живая фигура лежат в квадрате абсолютно,
+   строки — в одну линию: ни выбор, ни текст ничего не сдвигают. */
+.tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60px;justify-content:stretch;align-content:start;align-items:stretch;gap:6px;
+ padding:10px 10px 12px;border-radius:24px;background:rgba(var(--ink-rgb),.045);box-shadow:none;text-shadow:none;
+ font:500 13px var(--font);color:var(--ink);min-height:0;width:auto;text-align:center;transition:transform .16s var(--ease-out),background .2s var(--ease-out)}
+.tile .tv{position:relative;width:100%;height:0;padding-bottom:100%;overflow:hidden}
+.tile .tv img,.tile .tv canvas{position:absolute;left:0;top:0;width:100%!important;height:100%!important;display:block}
+.tile .tv.moving img{visibility:hidden}
+.tile .tx{display:grid;grid-template-rows:22px 19px 17px;align-content:start;min-width:0}
+.tile .tx>*{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{font-size:17px;font-weight:615;letter-spacing:-.01em;line-height:22px}
+.tile .perk{font-size:13px;font-weight:550;line-height:19px;color:var(--perk)}
+.tile.locked .perk{color:rgba(var(--ink-rgb),.7)}
+.tile .req{font-size:12px;font-weight:500;line-height:17px;opacity:.55}
+.tile.sel{background:#fff}
+@media (max-width:365px){
+ .tile{padding-inline:6px}
+ .tile .perk{font-size:11.5px}
+ .tile .req{font-size:11px}
+}
+/* находки: шесть особых предметов, 3 в ряд */
+#fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:900px) and (orientation:landscape){#fgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}   /* на широком экране все шесть находок в ряд */
+.find{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 38px;gap:4px;padding:8px 8px 10px;border-radius:22px;background:rgba(var(--ink-rgb),.045);text-align:center}
+.find .fv{position:relative;width:100%;height:0;padding-bottom:100%}
+.find .fv img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.find .ft{display:grid;grid-template-rows:20px 18px;min-width:0}
+.find .ft>*{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.find b{font-size:14px;font-weight:615;line-height:20px}
+.find span{font-size:13px;font-weight:550;line-height:18px;color:var(--perk)}
+.find.locked b,.find.locked span{opacity:.5}.find.locked span{color:var(--ink)}
+/* ---------- рейтинг ---------- */
+.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),1fr);padding:4px;border-radius:99px;background:rgba(var(--ink-rgb),.07);box-shadow:inset 0 1px 2px rgba(var(--ink-rgb),.08);margin:4px auto 10px;max-width:440px}
+.seg button{position:relative;z-index:1;min-height:38px;border-radius:99px;background:none;box-shadow:none;text-shadow:none;color:var(--ink);font-size:15px;font-weight:550;opacity:.55;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px;display:block;transition:opacity .2s var(--ease-out),transform .16s var(--ease-out)}
+.seg button[aria-selected=true]{opacity:1}
+.seg-thumb{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/var(--n,2));border-radius:99px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.88));
+ box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(var(--ink-rgb),.05),0 3px 10px rgba(var(--ink-rgb),.14),0 1px 2px rgba(var(--ink-rgb),.1);will-change:transform}
+.note{font-size:12.5px;line-height:1.35;opacity:.55;margin:0 auto 12px;max-width:330px}
+.note[hidden]{display:none}
+#lview{transition:opacity .18s var(--ease-out),translate .25s var(--ease-out)}
+#lview.swap{opacity:0;translate:0 6px;transition-duration:.12s}
+#lrows{list-style:none;margin:0;padding:0;display:grid;gap:var(--gap-4);text-align:left}
+.lr{display:grid;grid-template-columns:40px 36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 14px 8px 4px;border-radius:16px;background:var(--surface-canvas)}
+.lr .rk{justify-self:center;font:500 15px/1 var(--font);color:var(--text-secondary);text-align:center}
+.lr .medal{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:600;color:var(--text-main)}
+.lr[value="1"] .medal{background:linear-gradient(135deg,#ffe28a,var(--gold))}
+.lr[value="2"] .medal{background:linear-gradient(135deg,#e1e6f1,#abb8c9)}
+.lr[value="3"] .medal{background:linear-gradient(135deg,#ffd5ac,#d59263)}
+.lr .nm{font:500 var(--type-body)/normal var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc{font-size:10.5px;font-weight:615;letter-spacing:.04em;padding:2px 5px;border-radius:6px;background:rgba(var(--ink-rgb),.07);margin-left:6px;vertical-align:1px;opacity:.75}
+.lr .sc{font:500 var(--type-action)/normal var(--font);letter-spacing:-.02em}
+.lr.me{background:var(--surface-prize);box-shadow:inset 0 0 0 1.5px rgba(89,61,163,.25)}
+.lr.me :is(.nm,.sc){color:var(--action-primary);font-weight:600}
+.av{width:36px;height:36px;border-radius:50%;display:block;background-color:#e3daf7;overflow:hidden}
+.av[data-avatar]{background-image:url('art/avatars.webp');background-size:1200% 1600%;background-repeat:no-repeat}
+.av img{width:100%;height:100%;object-fit:cover}
+#lboard #editAvatar,#avatarGrid button,#avatarTones button{position:relative;padding:0;min-height:44px;background:none;box-shadow:none;touch-action:pan-y}
+#lboard #editAvatar{position:absolute;left:var(--gap-16);width:44px;height:44px}
+#editAvatar .av{width:38px;height:38px}
+#editAvatar svg{position:absolute;bottom:0;right:-2px;border-radius:100%;width:18px;height:18px;padding:3px;background:var(--text-main);color:white;box-shadow:0 0 0 2px var(--surface-prize)}
+#lboard #avatarGrid[hidden],#lboard [hidden],#lboard.picking :is(#editAvatar,#lseg,#rankWindow){display:none}
+#avatarTones{display:flex;justify-content:center;gap:6px;padding:0 0 10px}
+#avatarTones button{width:44px}
+#avatarTones span{width:29px;height:29px;border-radius:50%}
+#avatarTones [aria-pressed=true] span,#avatarGrid [aria-pressed=true] .av{outline:2px solid var(--text-main);outline-offset:2px}
+#lboard #avatarGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:max-content;align-content:space-between;gap:8px 4px;padding-top:6px;position:relative}
+#avatarGrid button{min-width:0;aspect-ratio:1;align-self:start;scroll-margin:8px}
+#avatarGrid .av{width:calc(100% - 8px);height:auto;aspect-ratio:1}
+@media(max-width:319px){#lboard #avatarGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-height:460px) and (min-width:540px){#avatarTones{padding-bottom:2px}#lboard #avatarGrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+#rankWindow{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;overflow:clip}
+#rankFoot{flex:none;display:flex;justify-content:center;align-items:center;padding:8px 16px max(12px,env(safe-area-inset-bottom));background:var(--surface-sheet)}
+/* Float the jump control over the edge so changing sides never shifts the list. */
+#rankFoot.pinned{position:absolute;inset:auto 0 0;z-index:1;pointer-events:none}
+#rankFoot.above{inset:0 0 auto;padding-block:0 8px}
+#rankFoot.pinned::before{content:'';position:absolute;inset:auto 0 100%;height:10px;background:linear-gradient(transparent,var(--surface-sheet))}
+#rankFoot.above::before{inset:100% 0 auto;transform:scaleY(-1)}
+#lme{display:flex;align-items:center;gap:8px;background:var(--surface-prize);border-radius:var(--radius-pill);min-height:44px;padding:0 18px;font:550 16px/1.2 var(--font);color:var(--action-primary)}
+#lme button{pointer-events:auto;width:auto;min-height:44px;margin:0 -18px;padding:0 18px;color:inherit;background:none;font:inherit;box-shadow:none;text-shadow:none}
+#lme .sc{border-left:1px solid rgba(var(--ink-rgb),.2);padding-left:10px;margin-left:2px;color:var(--text-main)}
+#lme svg{width:18px;height:18px}
+#rankFoot.above svg{transform:rotate(180deg)}
+#rankStatus{font:500 15px/1.4 var(--font);color:var(--text-secondary)}
+
+button:disabled{opacity:.45;filter:saturate(.5);cursor:default}
+button:disabled:active{transform:none}
+.flyc{position:absolute;left:0;top:0;width:22px;height:22px;z-index:70;pointer-events:none;opacity:0;will-change:transform}
+.flyc img{width:100%;height:100%;display:block}
+
+.gl .gr{display:flex;align-items:center;gap:2px;font-size:20px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text-main)}
+.gl .gr span{width:26px;text-align:center}
+.gl .gr img{width:32px;height:32px;flex:none}
+
+.gl.done .gr{opacity:.45}
+
+.chart{position:relative;display:grid;place-items:center}
+.chart img{position:absolute;display:block;transform-origin:50% 80%}
+.chest .chart .c-open,.chest.open .chart .c-shut{opacity:0}
+.chest.open .chart .c-open{opacity:1}
+/* №19 серия дней: чашка, 7 точек, подпись */
+.strk img{display:block}
+.sk-tx{display:grid;min-width:0}
+.sk-dots{display:flex}
+.sk-dots i{border-radius:50%;transition:background .3s var(--ease-out)}
+/* Подарок и шар оживают при открытии. */
+.gbox,.pz-stage{--spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 6.6 4.4 10.4 12 12-7.6 1.6-11.1 5.4-12 12-.9-6.6-4.4-10.4-12-12C7.6 10.4 11.1 6.6 12 0z'/%3E%3C/svg%3E")}
+.gbox{--gsz:150px;position:relative;width:calc(var(--gsz) + 44px);height:calc(var(--gsz) + 10px);display:grid;place-items:center;margin:0 auto 2px}
+.gb-fl{position:relative;width:var(--gsz);height:var(--gsz)}
+.gb-art{width:100%;height:100%;display:block;transform-origin:50% 92%;transition:filter .45s var(--ease-out),opacity .45s var(--ease-out)}
+.gb-spk{position:absolute;left:50%;top:46%;width:18px;height:18px;translate:-50% -50%;opacity:0;pointer-events:none;
+ background:radial-gradient(closest-side,#fff 18%,#ffb3c6 45%,#ff7f9f);-webkit-mask:var(--spk) center/contain no-repeat;mask:var(--spk) center/contain no-repeat}
+.gb-art.gb-o{position:absolute;inset:0;opacity:0}
+#gift:is(.open,.wait) .gb-c{opacity:0}
+#gift:is(.open,.wait) .gb-o{opacity:1}
+/* Magic Ball — lens aligned with the glass in the 100 × 100 illustration. */
+.pz-stage{position:relative;width:var(--art);height:var(--art)}
+.pz-m,.pz-rv{position:absolute;inset:0;pointer-events:none}
+.pz-m{transform-origin:50% 91%}
+.pz-m img,.pz-rv img{display:block;width:100%;height:100%;object-fit:contain}
+.pz-stage.rv .pz-m,.pz-rv{opacity:0}
+.pz-stage.rv .pz-rv{opacity:1}
+.pz-lens{position:absolute;left:14%;top:8.6%;width:72%;height:72%;border-radius:50%;overflow:hidden;isolation:isolate}
+.pz-stage.wishing .pz-lens::before,.pz-stage.wishing .pz-lens::after{content:"";position:absolute}
+.pz-lens::before{inset:-25%;background:
+ radial-gradient(ellipse at 42% 34%,#fff 2%,#fff5b9e6 12%,transparent 34%),
+ radial-gradient(ellipse at 68% 56%,#fff 3%,#89fffbdb 15%,transparent 35%),
+ conic-gradient(#709fff,#f8acff,#ffdef4,#83eeff,#709fff)}
+.pz-lens::after,.pz-star{background:#fff;mask:var(--spk) center/contain no-repeat;-webkit-mask:var(--spk) center/contain no-repeat}
+.pz-lens::after{inset:17%}
+.pz-star{position:absolute;left:50%;top:45%;width:13%;height:13%;translate:-50% -50%;opacity:0}
+.pz-star:nth-of-type(1){--x:-276%;--y:-205%;background:#fff5be}
+.pz-star:nth-of-type(2){--x:260%;--y:-250%;--delay:40ms}
+.pz-star:nth-of-type(3){--x:295%;--y:191%;--delay:75ms;background:#95f5ff}
+.pz-star:nth-of-type(4){--x:-302%;--y:148%;--delay:105ms}
+
+/* One short cascade per visit. Idle cards do not need a frame loop. */
+@media(prefers-reduced-motion:no-preference){
+ #rewards:not(.hide) #rewardContent:not([hidden]) :is(.reward,#goals,#strk){
+  animation:rewardIn .42s var(--ease-out) var(--arrival,0s) backwards}
+ #prize{--arrival:.05s}#chest{--arrival:.1s}#goals{--arrival:.15s}#strk{--arrival:.2s}
+ #rewards:not(.hide) :is(.ready .gb-fl,.chest.ready .chart){animation:boxNod .74s ease-in-out .29s;transform-origin:50% 84%}
+ #rewards:not(.hide) .pz-stage:not(.rv,.wishing) .pz-body{animation:rewardSettle .66s var(--ease-out) .26s backwards}
+ #rewards:not(.hide) #skImg{animation:rewardSettle .7s var(--ease-out) .36s backwards}
+ #rewards:not(.hide) .sk-dots i{animation:dayWave .48s ease-in-out calc(.38s + var(--day)*.052s) backwards}
+ #rewards:not(.hide) .gl .bar i{transform-origin:left;animation:goalFill .6s var(--ease-out) var(--delay) backwards}
+ #gift.open .gb-b{animation:gburst .74s var(--ease-out) var(--d) both}
+ #gift.open .gb-o,.chest.unboxing .c-open{animation:rewardUnwrap .54s var(--ease-out)}
+ .chest.unboxing .c-shut,.gb-c{transition:opacity .18s ease-out}
+ #gift.open>div:last-child,.chest.unboxing>div:last-child,.pz-result>div:last-child{animation:rewardText .18s ease-out}
+ .wishing .pz-lens::before{animation:wishLight var(--wish-time) ease-in-out both}
+ .wishing .pz-lens::after{animation:wishStar var(--wish-time) ease-in-out both}
+ .wishing .pz-rv{animation:wishForm var(--wish-time) ease-in-out both}
+ .pz-stage.reveal .pz-star{animation:wishSpark .46s var(--ease-out) var(--delay,0ms)}
+ .pz-stage.reveal .pz-rv{animation:prizeArrive .44s var(--ease-out)}
+}
+@keyframes rewardIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes rewardText{from{opacity:0;transform:translateY(4px)}}
+@keyframes goalFill{from{transform:scaleX(0)}}
+@keyframes dayWave{0%{opacity:0;transform:translateY(3px) scale(.65)}48%{opacity:1;transform:translateY(-2px) scale(1.09)}100%{transform:none}}
+@keyframes boxNod{0%,100%{transform:none}30%{transform:rotate(-4deg) translateY(-2px)}63%{transform:rotate(2deg)}}
+@keyframes rewardSettle{0%{opacity:.5;transform:translateY(6px) scale(.92)}52%{opacity:1;transform:translateY(-3px) scale(1.018)}100%{transform:none}}
+@keyframes rewardUnwrap{0%{opacity:0;transform:scale(1.04,.91)}32%{opacity:1;transform:translateY(-4px) scale(.98,1.04)}66%{transform:scale(1.012,.988)}100%{transform:none}}
+@keyframes gburst{0%{opacity:0;transform:scale(.3)}24%{opacity:.92}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(60deg)}}
+@keyframes wishLight{
+ 0%{opacity:0;transform:rotate(-60deg)}55%{opacity:.94}100%{opacity:0;transform:rotate(185deg)}}
+@keyframes wishStar{
+ 0%{opacity:0;transform:translate(-29%,23%) scale(.12) rotate(-35deg)}
+ 45%{opacity:1;transform:scale(1.05) rotate(4deg)}
+ 80%,100%{opacity:0;transform:translate(30%,-26%) scale(.25) rotate(42deg)}}
+@keyframes wishForm{
+ 0%,42%{opacity:0;transform:translateY(-5%) scale(.2)}
+ 80%{opacity:.9;transform:translateY(-5%) scale(.56)}
+ 100%{opacity:1;transform:translateY(-4%) scale(.69)}}
+@keyframes wishSpark{
+ from{opacity:0;transform:scale(.3)}
+ 28%{opacity:1}
+ to{opacity:0;transform:translate(var(--x),var(--y)) scale(.5) rotate(58deg)}}
+@keyframes prizeArrive{
+ from{transform:translateY(-4%) scale(.69)}
+ 50%{transform:translateY(-2%) scale(1.025)}
+ 78%{transform:scale(.994)}to{transform:none}}
+
+/* коллекция: платформы */
+#mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(96px,calc(20% - 6.4px)),1fr));gap:8px}
+.mat{position:relative;display:grid;grid-template-rows:auto 26px;gap:2px;padding:6px 3px 5px;border-radius:16px;background:rgba(var(--ink-rgb),.045);text-align:center}
+.mat .mv{position:relative;width:100%;height:0;padding-bottom:100%}
+.mat img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:contain}
+.mat small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:11px;font-weight:550;line-height:13px;opacity:.7;overflow:hidden;overflow-wrap:anywhere}   /* длинные имена — в две строки, без многоточия */
+.mat.locked img{filter:grayscale(1) brightness(1.15) contrast(.7);opacity:.4}
+.mat.locked small{opacity:.4}
+.mat.new{box-shadow:inset 0 0 0 2px var(--accent)}
+.mat .lk{position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:rgba(var(--ink-rgb),.55);box-shadow:0 1px 2px rgba(var(--ink-rgb),.15)}
+.mat .lk svg{width:9px;height:9px}
+
+/* Оттенки Wada Vol. 2 — Hermosa Pink, Grayish Lavender, Cream Yellow, Cobalt Green с белым.
+   Rewards — один экран с постоянной шапкой. Содержимое можно прокручивать целиком. */
+#hud[inert]{visibility:hidden}
+#rewards .fs-panel{background:#f7f8fa;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:540px}
+#rewardContent{padding:4px 16px max(24px,env(safe-area-inset-bottom));overflow-x:hidden;min-height:0;outline-offset:-4px;text-align:left}
+.rewardStack,.rewardProgress{display:grid;align-content:start;min-width:0;gap:12px}
+/* Figma 7:116 */
+.reward,.strk,.reward button{-webkit-font-smoothing:antialiased}
+.reward,.strk{--art:100px;display:grid;align-items:center;grid-template-columns:var(--art) minmax(0,1fr);gap:12px;
+ position:relative;isolation:isolate;overflow:hidden;padding:10px 16px 10px 8px;min-height:120px;border-radius:var(--radius-panel)}
+.rewardArt{position:relative;display:grid;place-items:center;height:100%;min-height:80px;pointer-events:none}
+.rewardArt>*{position:absolute;top:50%;left:50%;translate:-50% -50%;margin:0}
+#rewards .gbox{scale:calc(2 / 3)}
+#rewards .chart{width:100px;height:100px}
+#rewards .chart img{width:120%;height:120%;left:-10%;top:-10%}
+#rewards .chest.ready .rewardArt{pointer-events:auto;cursor:pointer}
+#rewardContent h3{margin:0;font:500 20px/26px var(--font);letter-spacing:-.02em;color:var(--text-main)}
+#rewards .reward p{margin:0;font:500 14px/22px var(--font)}
+.rewardActions{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+#rewards .reward button{min-height:var(--size-touch);width:auto;gap:4px;font:500 17px/24px var(--font);padding:0 12px;margin-top:8px;
+ box-shadow:none;text-shadow:none;background:var(--button);color:white;white-space:nowrap}
+#rewards .reward button.alt{color:var(--button);background:var(--surface-raised);padding:0 10px;font-size:14px}
+#rewards .reward button:disabled{background:rgba(var(--ink-rgb),.085);opacity:1;color:var(--action-disabled)}
+#rewards .reward button svg{width:16px;height:16px}
+#rewards .reward button[hidden]{display:none}
+#rewards #gift:not(.ready) .rewardActions{display:none}
+#rewards #gift:where(.open,.wait) h3{font-weight:600;letter-spacing:normal;color:var(--text-score)}
+#rewards :is(#gift1,#copen){width:90px;height:44px;padding:1px 12px 0;background:var(--text-main);font:500 17px/24px var(--font)}
+#rewards #pzGo{width:100px;height:44px;font:600 var(--type-chip)/24px var(--font-stat);padding:0 12px}
+#rewards #pzGo.paid{width:128px}
+#rewards #pzGo:not(.again) span{width:76px}
+#rewards #pzGo.again{width:116px}
+#rewards #pzGo.again.paid{width:162px}
+#rewards #pzGo[data-act=wishing]{background:linear-gradient(105deg,#c7e9fd,#e2dbfe 48%,#ffd3ed);color:var(--wada-grape)}
+#rewards .reward button img{flex:none}
+#goals{padding:0 0 14px;margin-top:24px}
+#goals header{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:0 0 6px;min-height:28px;flex-wrap:wrap}
+#gsub{font-size:15px;font-weight:500;color:rgba(var(--ink-rgb),.7);font-variant-numeric:tabular-nums}
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 0;min-height:48px}
+.gl .gh{display:flex;justify-content:space-between;align-items:baseline;gap:5px;line-height:24px}
+.gl b{font-size:15px;font-weight:550}
+.gl .gn{font-size:17px;font-weight:500;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .bar{height:4px;border-radius:var(--radius-pill);background:var(--surface-control);overflow:hidden;margin-top:8px}
+.gl .bar i{display:block;height:100%;width:0;border-radius:inherit;background:#66629c;}
+#rewards .gl.done .gn{color:#1a7444}
+.gl.done .bar i{background:#489b6e}
+#rewards.hide *{animation-play-state:paused!important}
+@media(max-width:379px),(orientation:landscape) and (max-height:500px){
+ #rewardContent{padding:3px 12px max(18px,env(safe-area-inset-bottom))}
+ #rewards .reward{--art:82px;gap:6px;padding:10px 9px 10px 2px;border-radius:22px}
+ #rewards .gbox{scale:.49}
+ #rewards .chart{width:76px;height:76px}
+ #rewardContent h3{font-size:17px}
+ #rewards .reward p{font-size:13px}
+ #rewards .reward button,#rewards .reward button.alt{font-size:13px;padding:0 9px;gap:4px;margin-top:8px}
+ .gl{gap:7px}
+ .gl .gn{font-size:15px}
+ #goals{margin-top:19px}
+}
+@media(min-width:820px) and (orientation:landscape) and (min-height:501px){
+ #rewards .fs-panel{max-width:930px}
+ #rewardContent{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:stretch;align-content:safe center;padding:14px 28px max(28px,env(safe-area-inset-bottom))}
+ .rewardProgress{align-content:space-between}
+ #goals{margin-top:8px}
+ .glist{gap:0}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-height:500px){
+ #rewards .fs-panel{max-width:920px;left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
+ #rewardContent{padding-top:2px}
+ .rewardStack{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+ #rewards .reward{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px 6px 12px;gap:6px}
+ .rewardArt{height:clamp(72px,23vh,100px);min-height:0;width:100%}
+ #rewards .pz-stage{width:clamp(64px,23vh,82px);aspect-ratio:1;height:auto}
+ #rewards .gbox{scale:.47}
+ .rewardActions{justify-content:center}
+ #rewards .reward button,#rewards .reward button.alt{padding:0 7px}
+ #rewards .reward button svg{width:15px;height:15px}
+ .rewardProgress{grid-template-columns:1.15fr 1fr;align-items:center;margin-top:12px}
+ #goals{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #rewards,#rewards *,#rewards *::before{transition:none!important;animation:none!important}
+ #rewards button:active{transform:none}
+}
+@media(prefers-contrast:more){#rewards .reward,#rewards .strk{box-shadow:inset 0 0 0 1px var(--ink)}#rewards .reward p,#gsub{color:var(--ink)}}
+
+/* ---------- доступность ---------- */
+@media (max-height:700px) and (max-aspect-ratio:9/10){
+ .card{padding-top:calc(max(14px,env(safe-area-inset-top)) + 50px)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+ .sheet.hide .card>*,.sheet.hide .pane>*,.fsheet.hide .fs-body>*,#lview.swap{transform:none!important;translate:none!important}
+ #theme.hide,#toast.hide{translate:-50% 0!important;scale:none!important}
+}
+@media (prefers-reduced-transparency:reduce){
+ .sheet::before{background:var(--surface-sheet)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media (prefers-contrast:more){
+ .glass,.fs-panel,#toast{box-shadow:inset 0 0 0 1.5px rgba(var(--ink-rgb),.55)!important}
+ .sheet::before{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ #start.stg::before{content:''}   /* повышенный контраст: светлая вуаль под текстом остаётся */
+ button.alt,.seg{box-shadow:inset 0 0 0 1.5px rgba(var(--ink-rgb),.5)}
+ .note,.credit,.tile .req,.lr .rk{opacity:.85}
+}
+/* Выбор героя и материала пешки. */
+#start .card{--stage-edge:22px;display:flex;align-items:stretch;max-width:680px;gap:clamp(8px,1.3vh,16px)}
+#start .card>.pane{width:min(100%,360px);align-self:center}
+#start .card>.pane-b{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);align-items:center;--side:clamp(46px,calc(50% - 96px),70px)}
+#start .card>.acts{display:flex;justify-content:center}
+#start #skins{grid-area:1/2}
+#heroStage{margin-inline:calc(-1 * var(--stage-edge));overflow:clip}
+/* Прозрачный край движется относительно портретов, стрелки остаются чёткими. */
+.pickerStrip{position:absolute;inset:0;
+ --edge-fade:linear-gradient(to right,transparent,#0003 2.5%,#000c 7%,#000 11%,#000 89%,#000c 93%,#0003 97.5%,transparent);
+ -webkit-mask-image:var(--edge-fade);mask-image:var(--edge-fade)}
+#start .card>#heroStage{position:relative;display:block;flex:1 1 0;min-height:96px;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
+:is(#heroStage,#resultStage):active{cursor:grabbing}
+:is(#heroStage,#resultStage) button.hero{position:absolute;left:50%;top:54%;padding:0;min-width:0;min-height:0;aspect-ratio:1;background:none;box-shadow:none;transition:none;touch-action:pan-y}
+:is(#heroStage,#resultStage) button.hero[hidden]{display:none}
+:is(#heroStage,#resultStage) .hero img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+:is(#heroStage,#resultStage) .pickerArrow{position:absolute;z-index:12;translate:-50% -50%;width:var(--size-touch);height:var(--size-touch);min-height:0;padding:0;background:none;color:var(--ink);box-shadow:none;opacity:.3}
+:is(#heroStage,#resultStage) .pickerArrow:focus-visible{opacity:1}
+:is(#heroStage,#resultStage) .pickerArrow[hidden]{display:none}
+@media (hover:hover){:is(#heroStage,#resultStage) .pickerArrow:hover{opacity:.8;transform:scale(1.1)}}
+:is(#heroStage,#resultStage) .pickerArrow:active{transform:scale(.88)}
+:is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#start #skins{margin:0;gap:0;min-height:44px;align-content:center}
+#start #pawnColors{display:flex;justify-content:center}
+#start #skinfo{height:42px;overflow:visible}
+#start #go[data-action=unlock],#over #again[data-action=unlock]{display:grid;grid-template-columns:1fr auto;align-content:center;
+ text-align:left;padding-inline:var(--gap-24);gap:0 var(--gap-4);background:var(--unlock-gradient);color:var(--text-inverse)}
+:is(#go,#again) .cost{display:inline-flex;align-items:center;gap:var(--gap-4)}
+#again .need{grid-column:1/-1;text-align:center;font:500 var(--type-caption)/1.1 var(--font)}
+#start #go:disabled{background:rgba(var(--ink-rgb),.095);color:rgba(var(--ink-rgb),.6);text-shadow:none;filter:none;opacity:1;box-shadow:none}
+#start .previewLock{display:flex;align-items:center;gap:4px}
+#start #pawnColors[hidden]{display:none}
+#pawnColors button.swatch{width:44px;min-height:44px;padding:0;background:none;box-shadow:none;position:relative}
+.swatch::before{content:'';width:28px;height:28px;border-radius:50%;background:var(--paint)}
+.swatch[data-id=classic]{--paint:radial-gradient(22.581px at 35% 20%,#c9bbff,#9d8ce2 37%,#705cc5 74%)}
+.swatch[data-id=pink]{--paint:radial-gradient(22.581px at 35% 20%,#ffc6d9,#f28db5 38%,#eb70a2 57%,#e45390 76%)}
+.swatch[data-id=metal]{--paint:linear-gradient(130.426deg,#9198b1,#fff 38%,#838ba6 63%,#d1d6e2)}
+.swatch[data-id=lava]{--paint:radial-gradient(25.455px at 75% 75%,#fbd073,#f99c7c 16%,#f66884 32%,#f6688400 55%),linear-gradient(130.426deg,#fb89ab,#663198 60%)}
+.swatch[aria-pressed=true]::after{content:'';position:absolute;inset:3px;border:2px solid var(--ink);border-radius:50%}
+.swatch svg{position:absolute;z-index:1;width:16px;height:16px;color:var(--ink);background:#fafaff;border-radius:50%;padding:2px;right:5px;bottom:5px}
+#start #go{width:100%}
+/* Вход в коллекцию занимает левый край, подпись остаётся на оси героя. */
+#start #rewardsOpen{grid-area:1/1;justify-self:center;width:clamp(44px,13vw,50px);aspect-ratio:1;min-height:44px;padding:0;
+ background:var(--glass-fill);color:var(--ink);box-shadow:none;text-shadow:none}
+/* Free spring. Use the same portrait as the picker, with a compact time label. */
+#springOffer{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;min-height:44px;
+ grid-area:1/3;justify-self:center;width:clamp(44px,13vw,50px);aspect-ratio:1;padding:0;
+ background:var(--glass-fill);color:var(--state-done);box-shadow:none;text-shadow:none;
+ font:600 11px/1.1 var(--font);font-variant-numeric:tabular-nums}
+#springOffer[hidden]{display:none}
+#springOffer span{width:32px;height:22px;position:relative;overflow:hidden}
+#springOffer img{position:absolute;width:53px;height:53px;max-width:none;left:-10.5px;top:-9px}
+#springOffer b{font:inherit}
+#over #springOffer{position:absolute;top:max(16px,env(safe-area-inset-top));left:calc(max(16px,env(safe-area-inset-left)) + 52px);z-index:2;width:44px}
+@media(max-width:365px){#over #springOffer{left:max(64px,calc(env(safe-area-inset-left) + 52px))}}
+#springBuy{min-height:44px;width:auto;padding:0 12px;font:580 14px/1 var(--font);gap:5px;
+ background:var(--glass-fill);color:var(--ink);box-shadow:none;text-shadow:none}
+#springBuy svg{width:18px;height:18px}
+:is(#go,#again)[data-action=trial]{font-variant-numeric:tabular-nums}
+#rewardsOpen svg.ico{width:24px;height:24px;stroke-width:1.9}
+#rewardsOpen:not(.ready) .giftIcon,#rewardsOpen.ready .albumIcon{display:none}
+#start #rewardsOpen.ready{width:50px;border:1px solid #ffffff99;border-radius:var(--radius-pill);
+ background-image:radial-gradient(circle closest-side,#409cff,#65b2ff 25%,#8bc8ff 50%,#b1deff 75%,#d7f4ff);
+ background-origin:border-box}
+#rewardsOpen .giftIcon{pointer-events:none}
+/* A pair of small, independently moving colour fields. Keep the gift and rim still. */
+#start #rewardsOpen.fresh{color:var(--text-inverse);background-color:#4699ed}
+#start #rewardsOpen:is(.ready,.fresh){overflow:hidden;isolation:isolate}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference){
+ #start:not(.hide):not([inert]) #rewardsOpen:is(.ready,.fresh)::before,
+ #start:not(.hide):not([inert]) #rewardsOpen:is(.ready,.fresh)::after{
+  content:'';position:absolute;inset:-36%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 42% 34% at 33% 29%,#ef67a4 9%,#b757ecb3 52%,transparent),
+   radial-gradient(ellipse 40% 43% at 65% 70%,#1bd6bb 3%,#348cfedb 55%,transparent);
+  animation:giftFlow 4.6s linear infinite}
+ #start:not(.hide):not([inert]) #rewardsOpen:is(.ready,.fresh)::after{
+  background:radial-gradient(ellipse 42% 32% at 28% 66%,#ffd486,#ff7c908a 58%,transparent),
+   radial-gradient(ellipse 42% 38% at 71% 36%,#42ecff,#3d6af99c 53%,transparent);
+  animation:giftFlow 3.2s linear -1s infinite reverse}
+ @keyframes giftFlow{
+  0%{transform:rotate(0) translate(-5%,3%) scale(1,.96)}
+  25%{transform:rotate(90deg) translate(9%,-5%) scale(.87,1.14)}
+  50%{transform:rotate(180deg) translate(-6%,-6%) scale(1.1,.94)}
+  75%{transform:rotate(270deg) translate(8%,4%) scale(.9,1.15)}
+  100%{transform:rotate(360deg) translate(-5%,3%) scale(1,.96)}
+ }
+}
+@media(prefers-contrast:more){
+ #start #rewardsOpen:is(.ready,.fresh){background:var(--action-pressed);color:var(--text-inverse)}
+}
+@media (hover:hover){#rewardsOpen:hover,#menuStats button:enabled:hover{transform:translateY(-2px)}}
+@media(max-width:335px){
+ #start .card{padding-inline:16px;--stage-edge:16px}
+}
+@media(max-height:600px){
+ #start .card{gap:6px;padding-top:calc(max(14px,env(safe-area-inset-top)) + 48px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(max-height:500px){
+ #start .card{gap:4px}
+ #start .previewLock{font-size:0;gap:0}
+ #start .acts>#go{padding:0 8px;white-space:normal;line-height:1.12}
+ #start #go[data-action=unlock]{font-size:16px;gap:3px;padding-inline:12px}
+}
+/* Итог забега. Общие с меню цвета, портрет, панель навигации и отступы. */
+.sheet.hide{pointer-events:none}
+#over{transition:opacity .13s var(--ease-out),visibility 0s}
+#over.hide{transition:opacity .16s ease-out,visibility 0s .16s}
+#over::before{background:#edf0f8;mask:none;-webkit-mask:none}
+.resultLayout{position:relative;display:grid;grid-template-rows:auto minmax(104px,1fr) auto;justify-items:center;gap:clamp(6px,1.3vh,16px);
+ height:100%;margin:auto;text-align:center;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+ padding:calc(max(14px,env(safe-area-inset-top)) + clamp(50px,8vh,94px)) max(22px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.resultScore{align-self:center;position:relative;max-width:100%;outline:none}
+#ovtxt{margin:0;font:550 clamp(17px,2.4vh,23px)/1.2 var(--font);color:rgba(var(--ink-rgb),.77)}
+#final{font-size:min(var(--score-size,22vw),clamp(54px,10.5vh,98px));font-weight:675;letter-spacing:-.04em;line-height:1.04;font-variant-numeric:tabular-nums}
+#resultStats{font-size:16px;line-height:1.4;margin-top:4px;font-weight:500;color:rgba(var(--ink-rgb),.77)}
+#over :is(#rankline,#daily2){background:none;color:rgba(var(--ink-rgb),.78);box-shadow:none;text-shadow:none;font-size:15px;min-height:44px;padding:0 6px}
+#rankline{margin:auto;width:max-content;max-width:100%;z-index:1}
+#rankline[aria-busy=true]{visibility:hidden}
+#rankline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rankline svg,#daily2 svg{width:17px;height:17px}
+#resultStage{position:relative;align-self:center;width:min(100%,420px);height:min(100%,350px);min-height:0;
+ overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-3px}
+#resultPortrait{position:absolute;left:50%;top:54%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:10;pointer-events:none}
+#over #home{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));z-index:2;
+ width:var(--size-touch);height:var(--size-touch);min-height:0;padding:0;box-shadow:none}
+#home svg.ico{width:22px;height:22px}
+@media(max-width:365px){#over #home{left:max(12px,env(safe-area-inset-left))}}
+#resultStage .hero{border-radius:24px}
+#resultPortrait img{transform:scale(1.4)}
+#rankline::after,#daily2:enabled::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
+.resultFoot{width:min(100%,360px);align-self:center;min-width:0}
+#resultSpot{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:clamp(68px,11vh,104px);margin:0 0 clamp(8px,2vh,22px);text-align:left}
+#resultSpot:has(#prog[hidden]):not(:has(#toast:not(.hide))){display:none}
+#resultSpot>*{grid-area:1/1}
+#prog:not([hidden]),#over #toast{display:grid;grid-template-columns:clamp(54px,8vh,76px) minmax(0,1fr);align-items:center;gap:14px;padding:0 12px}
+#prog{position:relative;transition:opacity .16s ease-out}
+/* Награды доступны с баланса только на итогах. Во время игры касание монет по-прежнему заряжает прыжок. */
+#coins{position:relative}
+#col2,#rewards2{position:absolute;inset:0;height:100%;min-height:var(--size-touch);padding:0;background:none;box-shadow:none}
+#col2{border-radius:16px}
+#rewards2{display:none}
+body.ov-open #rewards2{display:block;pointer-events:auto}
+#resultSpot:has(#toast:not(.hide)) #prog{visibility:hidden;opacity:0}
+#pgimg,#over #tview{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#pgtxt,#over #toast b{font-size:17px;font-weight:615;line-height:1.2}
+#pgsub,#over #toast span,#over #toast small{display:block;font-size:14px;color:rgba(var(--ink-rgb),.78);line-height:1.25;opacity:1;margin-top:2px}
+#prog .bar{height:5px;border-radius:99px;background:rgba(var(--ink-rgb),.1);overflow:hidden;margin-top:9px}
+#pgfill{display:block;height:100%;border-radius:inherit;background:var(--hint-color);transition:width .34s var(--ease-out)}
+#over #toast{position:relative;inset:auto;width:auto;translate:none!important;scale:none;transition:opacity .16s ease-out}
+#over #toast.hide{display:none}
+#over .acts{display:grid;gap:clamp(8px,1.3vh,16px)}
+#again{padding:0 10px}
+#over #daily2:disabled{opacity:1;cursor:default}
+@media (prefers-reduced-motion:no-preference){
+ #over:not(.hide) .resultFoot{animation:resultIn .14s var(--ease-out)}
+ @keyframes resultIn{from{transform:translateY(6px);opacity:0}}
+}
+@media (max-height:680px){
+ .resultLayout{padding-block:max(60px,calc(env(safe-area-inset-top) + 46px)) max(16px,env(safe-area-inset-bottom));gap:4px}
+ #resultSpot{margin-bottom:6px}
+ #prog:not([hidden]),#over #toast{padding:0 4px;gap:10px}
+ #pgtxt,#over #toast b{font-size:16px}
+ #pgsub,#over #toast span,#over #toast small{font-size:13px}
+}
+@media (min-aspect-ratio:1/1) and (max-height:700px),(min-aspect-ratio:4/3) and (min-width:940px){
+ .resultLayout{max-width:840px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(16px,4vw,48px);
+  grid-template-rows:auto minmax(100px, min(46vh,328px));align-content:center;padding-block:max(60px,calc(env(safe-area-inset-top) + 46px)) max(8px,env(safe-area-inset-bottom))}
+ .resultFoot{grid-column:2;grid-row:1/3}
+ .resultScore{align-self:end}
+ #resultStats{font-size:14px}
+ #over #rankline{font-size:14px}
+ #resultStage{align-self:start}
+ #final{font-size:min(calc(var(--score-size) * .5),clamp(46px,10.5vh,98px))}
+}
+@media (max-height:440px) and (orientation:landscape){
+ #final{font-size:min(calc(var(--score-size) * .5),46px)}
+ #over #rankline{font-size:13px}
+ #resultSpot{min-height:62px}
+ #over .acts{gap:6px}
+ #over #toast small{display:none}
+}
+@media (max-height:680px) and (max-aspect-ratio:1/1){
+ #over #rankline{font-size:13px}
+ #over #rankline .localRank{display:none}
+}
+@media (max-height:620px){
+ #resultSpot{min-height:58px}
+ #over #toast small{display:none}
+}
+@media (prefers-contrast:more){
+ #over :is(#home,#rankline,#daily2,#ovtxt,#resultStats,#pgsub),#over #toast span,#over #toast small{color:var(--ink);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+ #over,#over *,#over *::before,#over *::after{transition:none!important;animation:none!important}
+ #over button:active{transform:none}
+}
+/* Shared game and Figma tokens */
+:root{
+ --wada-ink:#0d1c43;
+ --wada-sumi:#000000;
+ --text-score:var(--wada-sumi);
+ --wada-slate:#485477;
+ --wada-paper:#f7f8fa;
+ --wada-snow:#ffffff;
+ --wada-mist:#e9e8f3;
+ --wada-lavender:#e4e3f0;
+ --wada-violet:#4f4086;
+ --wada-iris:#66629c;
+ --wada-pine:#004f46;
+ --wada-rose:#a72144;
+ --wada-brown:#7c4226;
+ --wada-coral:#f15a30;
+ --wada-sakura:#f9c1ce;
+ --wada-leaf:#489b6e;
+ --wada-orchid:#713b4c;
+ --wada-pink:#f37f94;
+ --wada-steel:#97acc8;
+ --wada-grape:#59256a;
+ --wada-melon:#fbe9ed;
+ --wada-lilac:#eceaf6;
+ --wada-honey:#fdf0dc;
+ --wada-tea:#e5f4ed;
+ --wada-midnight:#30345e;
+ --text-main:var(--wada-ink);
+ --text-secondary:#5b6a96;
+ --text-inverse:var(--wada-snow);
+ --surface-canvas:var(--wada-mist);
+ --surface-sheet:var(--wada-paper);
+ --surface-raised:var(--wada-snow);
+ --surface-control:var(--wada-lavender);
+ --action-primary:var(--wada-violet);
+ --action-pressed:#3d2a89;
+ --action-secondary:var(--wada-violet);
+ --action-disabled:var(--text-secondary);
+ --action-gift:var(--wada-orchid);
+ --action-chest:var(--wada-brown);
+ --state-ready:var(--wada-coral);
+ --state-done:var(--wada-pine);
+ --surface-gift:var(--wada-melon);
+ --surface-prize:var(--wada-lilac);
+ --surface-chest:var(--wada-honey);
+ --surface-streak:var(--wada-tea);
+ --progress-active:var(--wada-iris);
+ --hero-classic:var(--wada-violet);
+ --hero-frog:var(--wada-pine);
+ --hero-jelly:var(--wada-rose);
+ --hero-rabbit:var(--wada-ink);
+ --hero-metal:var(--wada-steel);
+ --hero-lava:var(--wada-grape);
+ --hero-pink:var(--wada-pink);
+ --gap-0:0px;
+ --gap-2:2px;
+ --gap-4:4px;
+ --gap-6:6px;
+ --gap-8:8px;
+ --gap-10:10px;
+ --gap-12:12px;
+ --gap-14:14px;
+ --gap-16:16px;
+ --gap-18:18px;
+ --gap-20:20px;
+ --gap-22:22px;
+ --gap-24:24px;
+ --gap-28:28px;
+ --gap-32:32px;
+ --radius-tile:20px;
+ --radius-panel:28px;
+ --radius-pill:999px;
+ --size-stat:32px;
+ --size-boost:24px;
+ --type-counter:40px;
+ --size-touch:44px;
+ --size-main:56px;
+ --size-primary:64px;
+ --size-dock:var(--size-primary);
+ --action-gradient:linear-gradient(#625cb1,#523ca3);
+ --unlock-gradient:linear-gradient(#2ab857,#07896d);
+ --surface-tool:rgba(255,255,255,.1);
+ --type-caption:13px;
+ --type-footnote:14px;
+ --type-chip:15px;
+ --type-body:17px;
+ --type-action:20px;
+ --type-title:20px;
+ --type-large:28px;
+ --type-logo:48px;
+ --type-score:80px;
+ --motion-press:130ms;
+ --motion-sheet:320ms;
+ --font:Chillax,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+ --font-stat:Outfit,var(--font);
+ --ink:var(--text-main);
+}
+#hud{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
+#hud .glass{box-shadow:none}
+#hud button.glass,:is(#heroStage,#resultStage) .pickerArrow{filter:none}
+#hud .pill{height:var(--size-touch);gap:var(--gap-4);font:600 var(--type-title)/normal var(--font);letter-spacing:-.02em;color:var(--text-main)}
+#hud #coins{min-width:80px;border-radius:var(--radius-pill)}
+#hud #lives{min-width:64px;margin-right:-10px}
+#lifeN{min-width:24px;line-height:24px}
+#hud img,.pickerArrow img,.xbtn img,#home img{display:block;flex:none;pointer-events:none;-webkit-user-drag:none}
+body.st-open #lives,#hud #lives[hidden],#hud #lives.zero{display:none}
+#hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
+#hud #snd,#pauseRun,#over #home,.fsheet .xbtn,#rewards #rewardsClose{background:var(--surface-tool);border:1px solid #ffffff94;box-shadow:none}
+#over #home,.fsheet .xbtn,#rewards #rewardsClose{background:linear-gradient(145deg,#0d1c430b,transparent 58%,#ffffffb3),var(--surface-tool)}
+body:not(.st-open,.ov-open) #hud #snd,
+#pauseRun[hidden]{display:none}
+/* Keep the score readable when lives and a large balance share a narrow header. */
+#hud>:first-child{container-type:inline-size}
+#hud #score{font-size:clamp(18px,calc(138cqw / var(--digits,5)),var(--type-counter));width:max-content}
+/* Название и рекорд делят левый столбец. Справа остаётся место для баланса и звука. */
+body.st-open #hud .logo{display:flex;align-items:center;width:calc(.8 * min(100% - 12px,216px));min-height:var(--size-touch);margin:0;
+ font-size:min(18cqw,10vw,var(--type-logo));font-weight:625;line-height:1}
+#hud .logo span{position:relative;width:100%}
+#hud .logo img{display:block;width:100%;height:auto}
+#hud .logo i{position:absolute;inset:0;background:center/100% 100% no-repeat;transform-origin:50% 97%;
+ animation:logoSpring var(--logo-duration) ease-in-out}
+@keyframes logoSpring{
+ 0%,100%{transform:none}
+ 18%{transform:scaleY(.925)}
+ 43%{transform:translateY(-8%) scaleY(1.045)}
+ 68%{transform:scaleY(.963)}
+ 84%{transform:translateY(-1%) scaleY(1.012)}
+}
+body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:var(--gap-4)}
+/* The visible chips are 32px tall. Keep the 44px hit areas and let longer scores expand. */
+#menuStats button{width:auto;min-height:var(--size-touch);padding:0;pointer-events:auto;background:none;box-shadow:none;text-shadow:none}
+#menuStats .glass{display:flex;align-items:center;gap:var(--gap-4);white-space:nowrap;height:var(--size-stat);
+ padding-inline:var(--gap-12) var(--gap-8);border-radius:var(--radius-pill);font:600 var(--type-chip)/normal var(--font-stat);color:var(--text-main)}
+#bestLabel{min-width:56px}
+#daily1 .glass{min-width:128px;padding-inline-end:5px}
+#dailyLabel{min-width:65px}
+#menuStats #localBest,#daily1:disabled .glass{padding-inline:var(--gap-12)}
+#menuStats button:disabled{opacity:1;cursor:default}
+#menuStats [hidden],#daily1:disabled .statNext{display:none}
+@media(max-width:365px){
+ #menuStats.longScores .glass{font-size:var(--type-caption);padding-inline:var(--gap-8) var(--gap-6)}
+}
+#start .card{padding-top:calc(max(16px,env(safe-area-inset-top)) + 2 * var(--size-touch) + clamp(6px,3vh - 5px,20px))}
+@media(max-width:365px){
+ #hud #lives{min-width:48px;margin-right:0}
+ #hud #res{gap:4px}
+ #hud #lives #lifeN{min-width:14px}
+}
+:is(#heroStage,#resultStage) button.hero:focus-visible,#start button:focus-visible,#home:focus-visible,button:focus-visible,.fs-body:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Одинаковая высота ряда с палитрой и без неё удерживает подиум на месте. */
+#start #skins{gap:var(--gap-4);--hero-title:var(--type-title)}
+@media(min-height:541px){#start #skins{min-height:calc(var(--size-touch) + var(--gap-4) + 1.2 * var(--hero-title))}}
+#start #heroName{text-align:center;font-size:var(--hero-title);font-weight:600;line-height:1.2}
+#start #skinfo{height:auto;min-height:28px;display:flex;flex-wrap:wrap;gap:5px 12px;font-size:var(--type-footnote);white-space:normal;color:var(--text-secondary)}
+#start #skins:has(>#skinfo.ability){row-gap:var(--gap-2)}
+#start #skinfo.ability{min-height:20px;color:rgba(var(--ink-rgb),.6);font:500 var(--type-footnote)/20px var(--font-stat)}
+#start #skinfo[hidden]{display:none}
+#start #skinfo .rq{opacity:1}
+#start #pawnColors{gap:var(--gap-4);justify-content:center}
+#start #go,#again,#resumeRun{border-radius:var(--radius-pill);min-height:var(--size-primary);font:500 var(--type-action)/1.2 var(--font);letter-spacing:-.02em;text-shadow:none;box-shadow:none}
+#start #go:disabled,#over #again:disabled{background:var(--surface-control);color:var(--action-disabled);filter:none;opacity:1;box-shadow:none}
+#start #go[data-id=spring][data-action=play],#over #again[data-id=spring][data-action=play]{opacity:.4}
+#start #go:enabled:active,#over #again:enabled:active,#pausePanel #resumeRun:active{background:var(--action-pressed);opacity:1;filter:none}
+#over #home,#over #daily2,#over #rankline{color:var(--text-secondary)}
+#over #resultStats,#over #pgsub,#over #ovtxt{color:var(--text-secondary)}
+#over #rankline{min-height:var(--size-touch)}
+#over #resultSpot{margin-bottom:var(--gap-12)}
+#over .resultScore #final{font-size:min(var(--score-size),clamp(52px,10vh,var(--type-score)))}
+#over #prog:not([hidden]){width:min(100%,354px);min-height:74px;justify-self:center;grid-template-columns:70px minmax(0,264px);padding:0;gap:12px}
+#over #pgimg{width:70px;height:70px}
+#over #pgtxt{font:600 var(--type-body)/normal var(--font-stat)}
+#over #pgsub{font:500 var(--type-footnote)/normal var(--font);margin:0}
+#over #prog .bar{height:4px;margin-top:8px;background:rgba(91,106,150,.11)}
+#pgfill{background:var(--wada-pink)}
+/* All three library screens use one sheet geometry and dismissal pattern. */
+.fsheet.hide{pointer-events:none}
+#lboard .fs-panel,#rewards .fs-panel{background:var(--surface-sheet);border-radius:var(--radius-panel) var(--radius-panel) 0 0;backdrop-filter:none;-webkit-backdrop-filter:none;
+ left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
+#lboard .fs-head,#rewards .fs-head{height:68px;padding-top:6px}
+#lboard .fs-head h2{font:600 var(--type-title)/44px var(--font);letter-spacing:normal}
+.fsheet .xbtn,#rewardsClose{height:var(--size-touch);width:var(--size-touch);top:15px;right:var(--gap-16);box-shadow:none}
+#lboard #lseg{width:min(340px,100% - 32px);padding-inline:5px}
+#lseg .seg-thumb{left:5px;width:calc((100% - 10px)/var(--n,3))}
+/* Переключатель остаётся на месте, прокручивается только выбранный раздел. */
+#rewards .fs-head{height:80px;padding:12px 16px 0;display:grid;grid-template-columns:1fr min(332px,100% - 132px) 1fr;gap:8px}
+#rewards #libraryTabs{width:100%;margin:0;min-width:0}
+#rewards #rewardsClose{position:static;justify-self:end}
+#rewardBalance{display:flex;align-items:center;gap:4px;font:600 15px/1.1 var(--font);font-variant-numeric:tabular-nums;min-width:0}
+#rewardBalance img{flex:none;width:22px;height:22px}
+#rewardBalance span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rewards .fs-body[hidden]{display:none}
+@media(max-width:365px){
+ #rewards .fs-head{padding-inline:12px;gap:6px;grid-template-columns:1fr calc(100% - 108px) 1fr}
+ #rewardBalance{font-size:13px;gap:3px}
+ #rewardBalance img{width:18px;height:18px}
+}
+@media(max-width:540px){
+ #rewardBalance.long{flex-direction:column;justify-self:start;gap:2px;font-size:12px;max-width:100%}
+}
+.fsheet .seg{box-shadow:none;flex:none;min-height:52px;margin:0 auto 12px;width:calc(100% - 32px);background:var(--surface-control)}
+.fsheet .seg button{min-height:var(--size-touch);padding:0 4px;opacity:1;color:var(--text-secondary);font:500 .9375rem var(--font)}
+.fsheet .seg button[aria-selected=true]{font-weight:500;color:var(--text-main)}
+.fsheet .seg-thumb{background:var(--surface-raised);box-shadow:none}
+#album.fs-body,#lboard .fs-body{padding:0 var(--gap-16) max(24px,env(safe-area-inset-bottom));outline-offset:-3px}
+#album section+section{margin-top:28px}
+#album h3{margin:4px 4px 2px;display:flex;justify-content:space-between;align-items:baseline;font:615 1.25rem/1.2 var(--font);letter-spacing:-.012em}
+#album h3 span{color:var(--action-primary);font:580 .9375rem var(--font);font-variant-numeric:tabular-nums}
+#album .fsub{text-align:left;margin:0 4px 12px}
+#ldemo.note{font-size:.875rem;line-height:1.35;color:var(--text-secondary);opacity:1;margin:0 auto 14px}
+#album .tile{padding:16px;min-height:232px;gap:2px;grid-template-rows:auto 1fr;border-radius:var(--radius-tile);background:var(--surface-raised);box-shadow:none}
+#album .tile:focus-visible{outline:2px solid var(--action-primary);outline-offset:2px}
+#album .tile .tx{display:flex;flex-direction:column;gap:2px}
+#album .tile .tx>*{white-space:normal;overflow:visible;line-height:18px}
+#album .tile .perk,#album .tile .req{font-size:var(--type-footnote);font-weight:500;opacity:1;color:var(--text-secondary)}
+#album .tile:not(.locked) .perk{color:var(--text-secondary)}
+#album .tile .tx b{font:500 20px/24px var(--font);letter-spacing:-.02em}
+#album .tile .tv{height:132px;width:min(132px,100%);justify-self:center;padding-bottom:0}
+#album .tile .tv img,#album .tile .tv canvas{object-fit:contain}
+#album .find,#album .mat{background:var(--surface-raised);border-radius:var(--radius-tile)}
+#album .fsub,#album .mat small{font-size:.875rem;line-height:1.3;color:var(--text-secondary);opacity:1}
+#album .mat{grid-template-rows:auto minmax(24px,auto);padding:8px 8px 10px;gap:2px;min-height:140px}
+#album .mat .mv,#album .find .fv{height:96px;width:min(96px,100%);justify-self:center;padding-bottom:0}
+#album .find{grid-template-rows:96px auto;gap:2px;min-height:157px;padding:8px 8px 10px}
+#album .find .ft{grid-template-rows:24px 17px}
+#album .find :is(b,span),#album .mat small{font:500 15px/normal var(--font);color:var(--text-secondary);opacity:1}
+#album .find img,#album .mat img{object-fit:contain}
+#album #fgrid{gap:9.5px}
+#album .mat small{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+#album .find.locked :is(b,span){opacity:1;color:var(--text-secondary)}
+#album #mgrid{grid-template-columns:repeat(auto-fill,minmax(min(114px,calc((100% - 16px)/3)),1fr))}
+#lboard .lr .cc{color:var(--text-secondary);opacity:1}
+#lboard .lr{min-height:52px;font-size:1rem}
+#rewards .reward{border-radius:var(--radius-panel)}
+#rewards :is(#gift.open,#gift.wait,#chest){border-radius:var(--radius-tile)}
+#rewards #gift{background:var(--surface-gift);--button:var(--action-gift)}
+#rewards #prize{background:var(--surface-prize);--button:var(--wada-grape)}
+#rewards #chest{background:var(--surface-chest);--button:var(--action-chest)}
+#rewards #strk{background:var(--surface-streak)}
+#rewards #strk img{width:100px;height:100px;object-fit:contain}
+#rewards #strk b{font:500 20px/26px var(--font);padding-top:2px;letter-spacing:-.02em;color:var(--text-main)}
+#rewards #strk .sk-tx span{font:500 14px/20px var(--font)}
+#rewards .sk-dots{gap:5px;padding:8px 0}
+#rewards .sk-dots i{width:10px;height:10px;background:color-mix(in srgb,var(--wada-steel) 40%,transparent)}
+#rewards .sk-dots i.on{background:var(--state-done)}
+@media(max-width:379px),(orientation:landscape) and (max-height:500px){#rewards #strk{--art:80px}#rewards #strk img{width:80px;height:80px}}
+#rewards .reward p,#gsub,#strk .sk-tx span{color:var(--text-secondary);opacity:1}
+#rewards #gift.ready #gfTxt{display:none}
+#rewards .reward h3{padding-top:2px;line-height:24px}
+#rewards #prize h3{line-height:26px}
+#rewards #prize p{line-height:20px}
+#rewards #prize button{margin-top:6px}
+@media(min-width:380px) and (min-height:501px){
+ #rewards :is(#gift.open,#gift.wait,#chest){gap:14px;margin-right:-2px}
+}
+#rewards .gl.done .gr{opacity:1;color:var(--text-secondary)}
+#rewards .gl .bar i{background:var(--progress-active)}
+#rewards .gl.done .bar i{background:var(--state-done)}
+#rewards .gl.done .gn{color:var(--state-done)}
+#rewards .gl b{font-size:var(--type-body);font-weight:500}
+#pausePanel{position:fixed;inset:0;display:grid;place-items:center;z-index:7;background:#0d1c4352;padding:20px}
+#pausePanel[hidden]{display:none}
+.pauseContent{width:min(100%,328px);padding:24px;display:grid;gap:8px;text-align:center;border-radius:var(--radius-panel);background:var(--surface-raised)}
+.pauseContent h2{font:700 var(--type-large)/36px var(--font);margin:0}
+.pauseContent p{margin:0 0 16px;color:var(--text-secondary);font:500 var(--type-body)/28px var(--font)}
+#resumeRun{background:var(--action-gradient);color:var(--text-inverse)}
+#pausePanel button{height:var(--size-main);min-height:var(--size-main);font:500 var(--type-action)/1.2 var(--font);letter-spacing:-.02em;padding:0 12px;box-shadow:none;text-shadow:none}
+#pauseSound,#pauseHome{background:var(--surface-control);color:var(--text-main)}
+#pausePanel{overflow-y:auto}
+@media(max-height:360px){#pausePanel{--size-main:44px;padding:8px}.pauseContent{padding:14px}.pauseContent p{margin-bottom:4px}}
+@media(max-height:700px){
+ #start #go,#over #again{min-height:54px}
+}
+@media(max-height:540px){
+ #start #skins{--hero-title:17px}
+ #start #skinfo{font-size:12px}
+ #start #heroName{line-height:1.1}
+ #start #go,#over #again{min-height:44px}
+ #over .resultScore #final{font-size:min(9vw,46px)}
+ #lboard .fs-head{height:58px}
+ #rewards .fs-head{height:68px}
+ .fsheet .xbtn,#rewardsClose{top:10px}
+}
+@media(max-height:380px) and (orientation:landscape){
+ #start .card>.pane-b{width:min(100%,400px);--side:58px}
+ #start #skins{display:flex;align-items:center;justify-content:center;gap:12px}
+ #start #skins:has(#pawnColors:not([hidden])):has(#skinfo:not([hidden])) #heroName{display:none}
+ #start #pawnColors{flex:none}
+ #start #skinfo{gap:2px 6px}
+}
+@media(max-width:365px){
+ #hud{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+ #start #skins{--hero-title:17px}
+ #start #skinfo{column-gap:5px;font-size:12px}
+ #hint.full .hs{gap:4px}
+ #hint.full .st b{font-size:18px}
+ .fsheet .seg button{font-size:14px}
+ #album .tile{padding:12px 8px}
+ #album .tile .req,#album .tile .perk{font-size:14px}
+ #album #mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .sheet,.fsheet,.sheet *,.fsheet *,#hud *{animation:none!important;transition:none!important}
+ .sheet button:active,.fsheet button:active,#hud button:active{transform:none;filter:brightness(.85)}
+}
+@media(prefers-contrast:more){
+ .fsheet button,.sheet button{outline:1px solid currentColor}
+ .sheet button:focus-visible,.fsheet button:focus-visible{outline-width:3px}
+ .fsheet .fs-body *:is(p,small,.req,.perk,.gn){color:var(--ink)!important}
+}
+/* The same label colour applies to Play and paid unlocks. */
+#start #go:enabled,#over #again{filter:none}
+#start #go:disabled{filter:none}
+@media(prefers-contrast:more){
+ #start #go:enabled,#over #again:enabled{opacity:1!important;background:var(--action-pressed);color:#fff}
+ #start #go:disabled,#over #again:disabled{color:var(--text-main)}
+}
+#over #home,#over #daily2,#over #rankline{color:var(--text-main)}
+#rankline::after,#daily2:enabled::after{opacity:1}
+#dchip{color:var(--hero-jelly)}
+#toast small,#toast span,#drag small{color:var(--text-secondary);opacity:1}
+/* Общее белое стекло для всплывающих сообщений, включая очередь на экране результата. */
+#toast,#theme,#hud #drag,#hud #hint[data-s=grad]{
+ background-color:rgba(255,255,255,.62);
+ background-image:linear-gradient(155deg,#ffffff7a,transparent 42%,#ffffff24 75%,#ffffff65);
+ -webkit-backdrop-filter:blur(2.5px) saturate(125%);backdrop-filter:blur(2.5px) saturate(125%);
+ box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #ffffffb3,0 6px 22px rgba(var(--ink-rgb),.095)}
+#dashBtn{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));
+ pointer-events:auto;touch-action:manipulation;width:max-content;height:48px;min-height:var(--size-touch);
+ padding:0 10px 0 14px;gap:8px;font:600 17px/1 var(--font);color:var(--ink);text-shadow:none;
+ background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.94);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#dashBtn[hidden]{display:none}
+#dashBtn svg{width:24px;height:20px;color:var(--state-done)}
+#dashCount{min-width:26px;height:26px;padding:0 6px;display:grid;place-items:center;
+ border-radius:999px;background:#d9f4e9;color:var(--state-done);font-size:15px;font-variant-numeric:tabular-nums}
+#dashBtn:disabled{opacity:.55}
+#dashBtn.running{opacity:1}
+#dashBtn.running #dashCount{background:var(--state-done);color:white}
+body.is-paused #dashBtn{visibility:hidden}
+#hud:has(#dashBtn:not([hidden])) #hint{bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px))}
+#hud:has(#dashBtn:not([hidden])) ~ #theme{bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px))}
+#hud:has(#hint:not(.hide)) ~ #theme{bottom:max(132px,calc(env(safe-area-inset-bottom) + 88px))}
+#hud:has(#dashBtn:not([hidden])):has(#hint:not(.hide)) ~ #theme{bottom:max(164px,calc(env(safe-area-inset-bottom) + 152px))}
+#toast.hide,#theme.hide,#hud #hint[data-s=grad].hide,#hud #drag:not(.on){-webkit-backdrop-filter:none;backdrop-filter:none}
+#over #toast{padding:7px 14px;border-radius:22px}
+#toast #tkind:empty{display:none}
+/* Feedback: two lines with the announcement category retained for screen readers. */
+#toast,#over #toast{display:flex;gap:10px;justify-self:center;align-items:center;width:min(336px,calc(100vw - 32px));min-height:88px;
+ padding:8px;border:1px solid white;border-radius:var(--radius-pill);background:rgba(255,255,255,.38);box-shadow:none;
+ -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#toast.discovery,#over #toast.discovery{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#toast.hide,#over #toast.hide{-webkit-backdrop-filter:none;backdrop-filter:none}
+#toast.discovery #tkind{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+#toast #tview,#over #toast #tview{width:70px;height:70px}
+#toast #tview>*{scale:1}
+#toast #tname,#over #toast #tname{display:block;font:600 var(--type-title)/normal var(--font);margin:0;color:var(--text-main)}
+#toast #tsub,#over #toast #tsub{display:block;font:500 var(--type-footnote)/normal var(--font);margin:0;color:var(--text-main)}
+#streakDetails{display:none}
+#over #toast.day-streak{width:min(100%,340px);min-height:86px;padding:5px 0;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#over #toast.day-streak #tview{width:76px;height:76px}
+#over #toast.day-streak #tname{font:600 var(--type-body)/23px var(--font-stat)}
+#over #toast.day-streak #tsub{line-height:23px;color:var(--text-secondary)}
+#over #toast.day-streak:not(.hide) #streakDetails{display:block;position:absolute;inset:0;height:100%;pointer-events:auto;background:none;box-shadow:none;border-radius:16px}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #dashBtn,#findWait,#toast,#theme,#hud #drag,#hud #hint[data-s=grad],#streak,#streak.fever{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+#rewards .reward button{min-width:var(--size-touch)}
+#lboard .av{text-shadow:none}
+@media (max-height:440px) and (orientation:landscape){
+ #rankFoot{padding-block:4px max(6px,env(safe-area-inset-bottom))}
+ #lboard #ldemo{margin-bottom:6px}
+}
+@media (max-height:380px),(min-width:520px) and (max-width:660px) and (min-aspect-ratio:1/1){
+ #hint.full{padding:0 8px;gap:6px}
+ #hint.full .hf{transform:scale(.88)}
+ #hint.full .st b{font-size:17px}
+}
+
+/* 84% × 84% ≈ 71% of a large window. Apply zoom only to UI groups.
+   Both carousels keep unscaled CSS coordinates for WebGL and pointer input. */
+@media(min-width:700px) and (min-height:640px){
+ :root{
+  --frame-x:max(16px,min(8vw,calc(25vw - 150px)),calc(50vw - 1100px));
+  --frame-y:max(16px,min(8vh,calc(32vh - 196px)),calc(50vh - 780px));
+  --frame-top:max(var(--frame-y),env(safe-area-inset-top));
+  --frame-bottom:max(var(--frame-y),env(safe-area-inset-bottom));
+ }
+ body:is(.st-open,.ov-open) #hud{
+  left:max(var(--frame-x),env(safe-area-inset-left));right:max(var(--frame-x),env(safe-area-inset-right));top:var(--frame-top)}
+ body:is(.st-open,.ov-open) #hud>*,#over #home,#over #springOffer,#start .card>.pane,
+ #over .resultScore,#over .resultFoot{zoom:var(--menu-scale)}
+ #over :is(#home,#springOffer){
+  top:calc(var(--frame-top) / var(--menu-scale));
+  left:calc(max(var(--frame-x),env(safe-area-inset-left)) / var(--menu-scale))}
+ #over #springOffer{margin-left:52px}
+ #start .card{
+  max-width:min(100vw - 2 * var(--frame-x) + 44px,112vh,1650px);
+  padding-block:calc(var(--frame-top) + 96px * var(--menu-scale)) var(--frame-bottom);
+  gap:calc(10px * var(--menu-scale))}
+ :is(#heroStage,#resultStage) .pickerArrow{width:calc(44px * var(--menu-scale));height:calc(44px * var(--menu-scale))}
+ :is(#heroStage,#resultStage) .pickerArrow img{zoom:var(--menu-scale)}
+ .resultLayout{padding:calc(var(--frame-top) + 48px * var(--menu-scale)) var(--frame-x) var(--frame-bottom)}
+ #resultStage{width:100%;height:100%;max-width:calc(540px * var(--menu-scale));max-height:calc(440px * var(--menu-scale))}
+ #over .resultScore #final{font-size:min(80px,calc(500px / var(--score-chars,1)))}
+ .pauseContent,.fsheet .fs-panel{zoom:var(--panel-scale)}
+ .fsheet .fs-panel{top:max(calc(10px / var(--panel-scale)),env(safe-area-inset-top))}
+}
+/* Give the carousel its own column. Score, goal and action read from top to bottom. */
+@media(min-width:940px) and (min-height:640px) and (min-aspect-ratio:6/5){
+ .resultLayout{
+  max-width:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  column-gap:clamp(24px,4vw,108px);row-gap:calc(26px * var(--menu-scale));align-content:center}
+ #resultStage{grid-column:1;grid-row:1/3;align-self:stretch;height:auto;max-width:none;max-height:none}
+ .resultScore{grid-area:1/2;align-self:end}
+ .resultFoot{grid-area:2/2;align-self:start}
+ #over .resultScore #final{font-size:min(104px,calc(500px / var(--score-chars,1)))}
+ #over #resultStats,#over #rankline{font-size:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="cg" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".42" stop-color="#ffc24a"/><stop offset=".8" stop-color="#f39419"/><stop offset="1" stop-color="#c9600a"/></radialGradient>
+ <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#cg)"/><circle cx="12" cy="12" r="8.3" fill="none" stroke="#c9600a" stroke-opacity=".35" stroke-width="1.2"/><path d="M12 6.7l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff3c4" fill-opacity=".92"/></symbol>
+ <radialGradient id="heartTint" cx="30%" cy="20%" r="85%">
+  <stop stop-color="#ff94a3"/><stop offset=".48" stop-color="#f45170"/><stop offset="1" stop-color="#c53c69"/>
+ </radialGradient>
+ <symbol id="i-heart" viewBox="0 0 24 24">
+  <path fill="url(#heartTint)" d="M12 5.7C8.3.6 1.2 2.8 1.2 8.9c0 4.3 4.3 8.2 9.6 12.1a2 2 0 0 0 2.4 0c5.3-3.9 9.6-7.8 9.6-12.1C22.8 2.8 15.7.6 12 5.7Z"/>
+ </symbol>
+ <symbol id="i-col" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="8" height="8" rx="2"/><rect x="12.5" y="12.5" width="8" height="8" rx="2"/><rect x="8" y="3.5" width="8" height="8" rx="2"/></symbol>
+ <symbol id="i-rank" viewBox="0 0 24 24"><path d="M3.5 20.5h17M5 20.5v-6h4.5v6M9.5 20.5V9h5v11.5M14.5 20.5v-8H19v8"/></symbol>
+ <symbol id="i-day" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10h17M8 3v3.6M16 3v3.6"/><path d="M12 12.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" stroke-width="1.4"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 3.2l7.6 4.2v8.8L12 20.6l-7.6-4.4V7.4zM4.6 7.5L12 11.7l7.4-4.2M12 11.7v8.7" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+ <symbol id="i-ad" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.4 9.3v5.4l4.5-2.7z"/></symbol>
+ <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+ <symbol id="i-prize" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.3"/><path d="M7.6 14.4h8.8l-.8 6.1H8.4z"/><circle cx="10.1" cy="10.4" r="1.35" fill="currentColor" stroke="none"/><circle cx="13.9" cy="7.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="17.6" r="1.05" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
+</defs></svg>
+<div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo"><span><img src="art/leapling-springs.webp" width="1000" height="173" alt="LEAPLING" draggable="false"></span></h1></div>
+<div id="res">
+ <div id="lives" class="pill zero"><img class="life-icon" src="art/ui/heart.svg" alt="Lives"><span id="lifeN">0</span></div>
+ <div id="coins" class="pill">
+  <button id="rewards2" title="Rewards" aria-label="Rewards" aria-haspopup="dialog"></button>
+  <span id="coinN">0</span><img src="art/ui/coin-32.svg" alt="Coins" draggable="false">
+ </div>
+ <button id="pauseRun" hidden class="glass" aria-label="Pause game" aria-haspopup="dialog"><img src="art/ui/pause.svg" alt=""></button>
+ <button id="snd" class="glass" aria-label="Mute sound" aria-pressed="true">
+  <img class="on" src="art/ui/sound.svg" alt=""><img class="off" src="art/ui/sound-off.svg" alt="">
+ </button>
+</div>
+<div id="menuStats">
+ <button id="lb1" class="lbbtn" aria-haspopup="dialog">
+  <span id="best" class="glass"><span id="bestLabel">Leaderboards</span><img class="statNext" src="art/ui/best-next.svg" alt="" draggable="false"></span>
+ </button>
+ <span id="localBest" class="glass" hidden></span>
+ <button id="daily1"><span class="glass">
+  <img src="art/hud-day.svg?v=2" alt="" draggable="false"><span id="dailyLabel"></span><img class="statNext" src="art/ui/daily-next.svg" alt="" draggable="false">
+ </span></button>
+</div>
+<div id="boosts"><div id="perk" class="glass hide"></div><div id="fever" class="glass hide"><span>Fever ×2</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+<button type="button" class="glass" id="dashBtn" hidden>
+ <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M1.5 15C4 1 10 1 12 15C14 3 19 3 22 13M17.5 11.5 22 14l1-5"/>
+ </svg>Dash <span id="dashCount">0</span>
+</button>
+<div id="hint" class="hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><span class="hf" aria-hidden="true">
+ <img class="contact" alt="" src="art/ui/press-wave.svg"><img class="tip" alt="" src="art/ui/press-finger.svg">
+</span><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><img class="ar" alt="" src="art/ui/coach-next.svg"><span class="st s2"><b>Release</b></span></div><span class="st s3"><b></b><small>Hold longer to jump farther</small></span></div>
+<div id="drag" class="glass" aria-hidden="true"><b>Hold, don’t drag</b><small>Release to jump</small></div>
+<div id="dchip" class="glass hide"><svg class="ico"><use href="#i-day"/></svg>Daily run</div>
+</div>
+<div id="lifefx"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>−1 life</span></div>
+<div id="pop">+2</div>
+<div id="streak" class="hide">×2</div>
+<div id="findWait" class="hide" role="status" aria-atomic="true"></div>
+<div id="feverfx"><img src="art/fever-springs.webp" width="804" height="212" alt="FEVER" draggable="false" fetchpriority="low"><span class="rb">Full bloom</span></div>
+<div id="touch"></div>
+<div id="theme" class="glass hide"><span class="dots"></span><span id="tlabel"></span></div>
+<div id="start" class="sheet hide"><div class="card">
+ <div class="stage" id="heroStage" role="group" tabindex="0" aria-label="Choose character"></div>
+ <div class="pane pane-b">
+  <button id="rewardsOpen" class="glass" aria-label="Rewards and collection" aria-haspopup="dialog">
+   <svg class="ico albumIcon" aria-hidden="true"><use href="#i-col"/></svg>
+   <img class="giftIcon" src="art/ui/gift-ready.svg" alt="" draggable="false">
+  </button>
+  <button type="button" class="glass" hidden id="springOffer"><span><img alt="" draggable="false"></span><b>15m</b></button>
+  <div id="skins" class="skins" role="group" aria-label="Character style">
+   <div id="heroName" aria-live="polite"></div><div id="pawnColors" role="group" aria-label="Pawn color"></div>
+   <div id="skinfo" class="sk-info" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="pane acts"><button id="go">Play</button></div>
+</div></div>
+<section id="over" class="sheet hide" aria-labelledby="ovtxt">
+ <button id="home" class="glass" title="Main menu" aria-label="Main menu">
+  <img src="art/ui/home.svg" alt="">
+ </button>
+ <div class="resultLayout">
+  <div class="resultScore" role="group" tabindex="-1" aria-labelledby="ovtxt final resultStats">
+   <h2 id="ovtxt">Score</h2>
+   <div id="final">0</div>
+   <div id="resultStats"></div>
+   <button id="rankline" hidden><svg class="ico"><use href="#i-rank"/></svg><span></span></button>
+  </div>
+  <div id="resultStage" role="group" tabindex="0" aria-label="Choose character">
+   <div id="resultPortrait" class="hero"><img id="resultHero" alt="" draggable="false"></div>
+  </div>
+  <div class="resultFoot">
+   <div id="resultSpot" role="status">
+    <div id="prog" hidden>
+     <button id="col2" title="Collection" aria-label="Collection" aria-haspopup="dialog"></button>
+     <img id="pgimg" alt="">
+     <div><div id="pgtxt"></div><div id="pgsub"></div><div class="bar"><i id="pgfill"></i></div></div>
+    </div>
+   </div>
+   <div class="acts">
+    <button id="daily2" hidden><svg class="ico"><use href="#i-day"/></svg><span></span></button>
+    <button id="again">Play</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div id="rewards" class="fsheet hide" role="dialog" aria-modal="true" aria-label="Rewards and collection"><div class="fs-panel">
+ <header class="fs-head">
+  <div id="rewardBalance"><span></span><img src="art/ui/coin-22.svg" alt="" width="22" height="22"></div>
+  <div id="libraryTabs" class="seg" role="tablist" aria-label="Rewards and collection">
+   <span class="seg-thumb" aria-hidden="true"></span>
+   <button id="rewardsTab" role="tab" aria-controls="rewardContent" aria-selected="true">Rewards</button>
+   <button id="col1" role="tab" aria-controls="album" aria-selected="false" tabindex="-1">Collection</button>
+  </div>
+  <button class="xbtn" id="rewardsClose" aria-label="Close"><img src="art/ui/tool-close.svg" alt=""></button>
+ </header>
+ <div id="rewardContent" class="fs-body" role="tabpanel" tabindex="0" aria-labelledby="rewardsTab">
+  <div class="rewardStack">
+   <section id="gift" class="reward" aria-labelledby="gftitle">
+    <div class="rewardArt"><div id="gbox" class="gbox"></div></div>
+    <div>
+     <h3 tabindex="-1" id="gftitle">Free gift</h3>
+     <p id="gfTxt" role="status"></p>
+     <div class="rewardActions">
+      <button id="gift1">Claim</button>
+      <button id="gift2" class="alt" hidden><svg class="ico"><use href="#i-ad"/></svg>2× with ad</button>
+     </div>
+    </div>
+   </section>
+   <section id="prize" class="reward" aria-labelledby="pzName">
+    <div class="rewardArt">
+     <div id="pzStage" class="pz-stage"><div id="pzRv" class="pz-rv"><img id="pzImg" alt=""></div></div>
+    </div>
+    <div>
+     <div role="status"><h3 tabindex="-1" id="pzName">Magic Ball</h3><p id="pzTxt"></p></div>
+     <div class="rewardActions"><button id="pzGo">Wish</button></div>
+    </div>
+   </section>
+   <section id="chest" class="reward chest" aria-labelledby="ctitle">
+    <div class="rewardArt"><div class="chart"></div></div>
+    <div>
+     <div role="status"><h3 tabindex="-1" id="ctitle">Candy Box</h3><p id="csub"></p></div>
+     <button id="copen" aria-label="Claim Candy Box" hidden>Claim</button>
+    </div>
+   </section>
+  </div>
+  <div class="rewardProgress">
+   <section id="goals" aria-labelledby="gtitle">
+    <header><h3 id="gtitle">Daily goals</h3><span id="gsub"></span></header>
+    <ul id="glist" class="glist"></ul>
+   </section>
+   <section id="strk" class="strk"><img id="skImg" alt="" width="100" height="100"><div class="sk-tx"><b id="skTitle"></b><span id="skSub"></span>
+    <div id="skDots" class="sk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+  </div>
+ </div>
+ <div id="album" class="fs-body" role="tabpanel" tabindex="0" aria-labelledby="col1" hidden>
+  <section id="figures"><h3>Figures <span id="acount"></span></h3><p class="fsub">Figures unlock bonuses.</p><div id="agrid"></div></section>
+  <section id="finds"><h3>Finds <span id="fcount"></span></h3><p class="fsub">Wait 2s on a special block to collect.</p><div id="fgrid"></div></section>
+  <section id="mats"><h3>Platforms <span id="mcount"></span></h3><p class="fsub">Win patterns in the Magic Ball.</p><div id="mgrid"></div></section>
+ </div>
+</div></div>
+<div id="lboard" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="ltitle"><div class="fs-panel">
+ <header class="fs-head"><button id="editAvatar" aria-label="Change avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1Z M14 6l4 4"/></svg></button><h2 id="ltitle">Leaderboard</h2><button id="lx" class="xbtn" aria-label="Close"><img src="art/ui/close.svg" alt=""></button></header>
+ <div id="lseg" class="seg" role="tablist" aria-label="Leaderboard scope" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-selected="true">World</button><button role="tab" aria-selected="false">English</button><button role="tab" aria-selected="false">Today</button></div>
+ <div id="avatarTones" role="group" aria-label="Palette" hidden></div>
+ <div class="fs-body" id="avatarGrid" aria-label="Avatars" role="group" hidden></div>
+ <div id="rankWindow">
+ <div class="fs-body" id="rankings" tabindex="0" aria-label="Rankings"><p id="ldemo" class="note">Demo ranks · Real score</p>
+  <div id="lview" role="tabpanel" aria-live="polite"><ol id="lrows"></ol></div></div>
+ <div id="rankFoot" hidden><div id="lme" hidden></div><span id="rankStatus" hidden></span></div>
+ </div></div></div>
+
+<div id="toast" role="status" class="hide"><div id="tview"></div><div><small id="tkind">New figure</small><b id="tname"></b><span id="tsub"></span></div><button id="streakDetails" aria-haspopup="dialog" aria-label="View Matcha in collection"></button></div>
+<div id="pausePanel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+ <div class="pauseContent"><div><h2 id="pauseTitle">Paused</h2><p id="pauseStats"></p></div>
+  <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
+ </div>
+</div>
+<script src="telemetry.js"></script>
+<script src="platform.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
