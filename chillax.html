@@ -8,20 +8,20 @@
 <link rel="preload" href="fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=71062f3f8112">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=71062f3f8112">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=86bb4ab1080f">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=86bb4ab1080f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=71062f3f8112">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=86bb4ab1080f">
 <meta property="og:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=71062f3f8112">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=86bb4ab1080f">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a pink platform toward a star over a turquoise block.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="71062f3f8112">
+<meta name="build" content="86bb4ab1080f">
 <style>
 
 @font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Outfit-Medium.woff2) format("woff2")}
@@ -277,7 +277,7 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 .fs-body>*{transition:opacity .35s var(--ease-out),translate .5s var(--ease-out)}
 .fs-body>:nth-child(2){transition-delay:.04s}.fs-body>:nth-child(3){transition-delay:.08s}.fs-body>:nth-child(n+4){transition-delay:.11s}
 .fsheet.hide .fs-body>*{opacity:0;translate:0 24px;transition-delay:0s}
-.fs-foot{position:absolute;left:0;right:0;bottom:0;padding:22px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(rgba(246,246,251,0),rgba(246,246,251,.96) 36%)}
+
 #agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,calc(50% - 9px)),1fr));gap:12px 18px}
 
 .tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60px;justify-content:stretch;align-content:start;align-items:stretch;gap:6px;
@@ -320,28 +320,26 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 .note[hidden]{display:none}
 #lview{transition:opacity .18s var(--ease-out),translate .25s var(--ease-out)}
 #lview.swap{opacity:0;translate:0 6px;transition-duration:.12s}
-#podium{display:grid;grid-template-columns:repeat(3,minmax(0,110px));justify-content:center;gap:clamp(6px,100vw - 376px,14px);margin:8px 0 12px}
-.pod{display:grid;grid-template-rows:48px 26px 22px 24px;justify-items:center;padding:10px 4px 8px;border-radius:var(--radius-tile);background:var(--surface-canvas)}
-.pod .av{margin-top:4px;width:54px;height:54px;box-shadow:0 0 0 4px #fff}
-.pod .medal{font:500 15px/20px var(--font);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--text-secondary);position:relative}
-.pod b,.pod .sc{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 15px/22px var(--font)}
-.pod .sc{font-size:var(--type-body);line-height:24px}
-.pod.me{box-shadow:inset 0 0 0 1.5px rgba(241,90,48,.5)}
 #lrows{list-style:none;margin:0;padding:0;display:grid;gap:var(--gap-4);text-align:left}
 .lr{display:grid;grid-template-columns:40px 36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 14px 8px 4px;border-radius:16px;background:var(--surface-canvas)}
-.lr .rk{position:relative;left:4px;font:500 15px/1 var(--font);color:var(--text-secondary);text-align:center}
+.lr .rk{justify-self:center;font:500 15px/1 var(--font);color:var(--text-secondary);text-align:center}
+.lr .medal{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:600;color:var(--text-main)}
+.lr[value="1"] .medal{background:linear-gradient(135deg,#ffe28a,var(--gold))}
+.lr[value="2"] .medal{background:linear-gradient(135deg,#e1e6f1,#abb8c9)}
+.lr[value="3"] .medal{background:linear-gradient(135deg,#ffd5ac,#d59263)}
 .lr .nm{font:500 var(--type-body)/normal var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cc{font-size:10.5px;font-weight:615;letter-spacing:.04em;padding:2px 5px;border-radius:6px;background:rgba(var(--ink-rgb),.07);margin-left:6px;vertical-align:1px;opacity:.75}
 .lr .sc{font:500 var(--type-action)/normal var(--font);letter-spacing:-.02em}
-.lr.me{background:rgba(241,90,48,.13)}
+.lr.me{background:var(--surface-prize);box-shadow:inset 0 0 0 1.5px rgba(89,61,163,.25)}
+.lr.me :is(.nm,.sc){color:var(--action-primary);font-weight:600}
 .av{width:36px;height:36px;border-radius:50%;display:block;background-color:#e3daf7;overflow:hidden}
 .av[data-avatar]{background-image:url('art/avatars.webp');background-size:1200% 1600%;background-repeat:no-repeat}
 .av img{width:100%;height:100%;object-fit:cover}
 #lboard #editAvatar,#avatarGrid button,#avatarTones button{position:relative;padding:0;min-height:44px;background:none;box-shadow:none;touch-action:pan-y}
-#lboard #editAvatar{width:44px;margin-inline:-4px}
-#editAvatar .av{width:40px;height:40px}
+#lboard #editAvatar{position:absolute;left:var(--gap-16);width:44px;height:44px}
+#editAvatar .av{width:38px;height:38px}
 #editAvatar svg{position:absolute;bottom:0;right:-2px;border-radius:100%;width:18px;height:18px;padding:3px;background:var(--text-main);color:white;box-shadow:0 0 0 2px var(--surface-prize)}
-#lboard #avatarGrid[hidden],#lboard [hidden],#lboard.picking :is(#lseg,#rankings,.fs-foot){display:none}
+#lboard #avatarGrid[hidden],#lboard [hidden],#lboard.picking :is(#editAvatar,#lseg,#rankings,#rankFoot){display:none}
 #avatarTones{display:flex;justify-content:center;gap:6px;padding:0 0 10px}
 #avatarTones button{width:44px}
 #avatarTones span{width:29px;height:29px;border-radius:50%}
@@ -351,13 +349,13 @@ body.st-open :is(#hint,#drag){visibility:hidden}
 #avatarGrid .av{width:calc(100% - 8px);height:auto;aspect-ratio:1}
 @media(max-width:319px){#lboard #avatarGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-height:460px) and (min-width:540px){#avatarTones{padding-bottom:2px}#lboard #avatarGrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
-.merow{display:grid;grid-template-columns:auto 36px 1fr auto;align-items:center;gap:10px;padding:10px 14px;border-radius:20px;margin-bottom:10px;text-align:left;
- background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.78));box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1.5px rgba(241,90,48,.45),0 6px 18px rgba(var(--ink-rgb),.1)}
-.merow .rk{font-weight:615;font-variant-numeric:tabular-nums;color:var(--accent);font-size:15px}
-.merow b{display:block;font-size:15px}
-.merow small{display:block;font-size:12px;opacity:.55;font-weight:500}
-.merow .sc{font-weight:675;font-size:18px;font-variant-numeric:tabular-nums}
-#lboard .fs-body{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+#rankFoot{flex:none;display:flex;justify-content:center;align-items:center;padding:8px 16px max(12px,env(safe-area-inset-bottom));background:var(--surface-sheet)}
+#lme{display:flex;align-items:center;gap:8px;background:var(--surface-prize);border-radius:var(--radius-pill);min-height:44px;padding:0 18px;font:550 16px/1.2 var(--font);color:var(--action-primary)}
+#lme button{width:auto;min-height:44px;margin:0 -18px;padding:0 18px;color:inherit;background:none;font:inherit;box-shadow:none;text-shadow:none}
+#lme .sc{border-left:1px solid rgba(var(--ink-rgb),.2);padding-left:10px;margin-left:2px;color:var(--text-main)}
+#lme svg{width:18px;height:18px}
+#lme.above svg{transform:rotate(180deg)}
+#rankStatus{font:500 15px/1.4 var(--font);color:var(--text-secondary)}
 
 button:disabled{opacity:.45;filter:saturate(.5);cursor:default}
 button:disabled:active{transform:none}
@@ -1000,9 +998,7 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:var
 #album .mat small{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere}
 #album .find.locked :is(b,span){opacity:1;color:var(--text-secondary)}
 #album #mgrid{grid-template-columns:repeat(auto-fill,minmax(min(114px,calc((100% - 16px)/3)),1fr))}
-#lboard .fs-foot{flex:none;position:static;background:var(--surface-sheet);padding:10px 16px max(16px,env(safe-area-inset-bottom))}
-#lboard #lme{margin:0;border-radius:var(--radius-tile);background:var(--surface-prize)}
-#lboard #lme small,#lboard .lr :is(.cc,.rk){color:var(--text-secondary);opacity:1}
+#lboard .lr .cc{color:var(--text-secondary);opacity:1}
 #lboard .lr{min-height:52px;font-size:1rem}
 #rewards .reward{border-radius:var(--radius-panel)}
 #rewards :is(#gift.open,#gift.wait,#chest){border-radius:var(--radius-tile)}
@@ -1090,7 +1086,7 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:var
 }
 #over #home,#over #daily2,#over #rankline{color:var(--text-main)}
 #rankline::after,#daily2:enabled::after{opacity:1}
-#dchip,#lboard #lme .rk{color:var(--hero-jelly)}
+#dchip{color:var(--hero-jelly)}
 #toast small,#toast span,#drag small{color:var(--text-secondary);opacity:1}
 
 #toast,#theme,#hud #drag,#hud #hint[data-s=grad]{
@@ -1141,12 +1137,7 @@ body.is-paused #dashBtn{visibility:hidden}
 #rewards .reward button{min-width:var(--size-touch)}
 #lboard .av{text-shadow:none}
 @media (max-height:440px) and (orientation:landscape){
- #lboard .fs-foot{padding-block:4px max(6px,env(safe-area-inset-bottom))}
- #lboard #lme{padding-block:5px}
- #lboard #podium{margin:0 0 6px}
- #lboard .pod{padding:10px 6px;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;column-gap:4px}
- #lboard .pod .av{display:none}
- #lboard .pod .medal{margin:0;grid-row:span 2}
+ #rankFoot{padding-block:4px max(6px,env(safe-area-inset-bottom))}
  #lboard #ldemo{margin-bottom:6px}
 }
 @media (max-height:380px),(min-width:520px) and (max-width:660px) and (min-aspect-ratio:1/1){
@@ -1360,13 +1351,13 @@ body.is-paused #dashBtn{visibility:hidden}
  </div>
 </div></div>
 <div id="lboard" class="fsheet hide" role="dialog" aria-modal="true" aria-labelledby="ltitle"><div class="fs-panel">
- <header class="fs-head"><h2 id="ltitle">Leaderboard</h2><button id="lx" class="xbtn" aria-label="Close"><img src="art/ui/close.svg" alt=""></button></header>
+ <header class="fs-head"><button id="editAvatar" aria-label="Change avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1Z M14 6l4 4"/></svg></button><h2 id="ltitle">Leaderboard</h2><button id="lx" class="xbtn" aria-label="Close"><img src="art/ui/close.svg" alt=""></button></header>
  <div id="lseg" class="seg" role="tablist" aria-label="Leaderboard scope" style="--n:3"><span class="seg-thumb"></span><button role="tab" aria-selected="true">World</button><button role="tab" aria-selected="false">Country</button><button role="tab" aria-selected="false">Today</button></div>
  <div id="avatarTones" role="group" aria-label="Palette" hidden></div>
  <div class="fs-body" id="avatarGrid" aria-label="Avatars" role="group" hidden></div>
  <div class="fs-body" id="rankings" tabindex="0" aria-label="Rankings"><p id="ldemo" class="note">Demo ranks · Real score</p>
-  <div id="lview" role="tabpanel" aria-live="polite"><div id="podium"></div><ol id="lrows"></ol></div></div>
- <footer class="fs-foot"><div id="lme" class="merow"></div></footer></div></div>
+  <div id="lview" role="tabpanel" aria-live="polite"><ol id="lrows"></ol></div></div>
+ <footer id="rankFoot" hidden><div id="lme" hidden></div><span id="rankStatus" hidden></span></footer></div></div>
 
 <div id="toast" role="status" class="hide"><div id="tview"></div><div><small id="tkind">New figure</small><b id="tname"></b><span id="tsub"></span></div><button id="streakDetails" aria-haspopup="dialog" aria-label="View Matcha in collection"></button></div>
 <div id="pausePanel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
@@ -1374,9 +1365,9 @@ body.is-paused #dashBtn{visibility:hidden}
   <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
  </div>
 </div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("music");window.leaplingTheme="sfx/music.mp3?v=71062f3f8112",["stones","tram","original"].includes(a)&&(window.leaplingMusic="music/"+a+".mp3?v=71062f3f8112");const t=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(t)?t:null;const o=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(o)?o:null;const l=new Map;window.leaplingWeatherStudy=window.leaplingPreview&&["showers","breeze","heat","veil"].includes(n.get("weather"));const g=window.leaplingWeatherStudy||window.leaplingPreview&&n.get("weather")==="pond";window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(g||window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const p=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(p){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=g||w||p||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="71062f3f8112",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=71062f3f8112"></script>
-<script src="platform.js?v=71062f3f8112"></script>
-<script src="leapling.js?v=71062f3f8112"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const a=n.get("music");window.leaplingTheme="sfx/music.mp3?v=86bb4ab1080f",["stones","tram","original"].includes(a)&&(window.leaplingMusic="music/"+a+".mp3?v=86bb4ab1080f");const t=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(t)?t:null;const o=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(o)?o:null;const l=new Map;window.leaplingWeatherStudy=window.leaplingPreview&&["showers","breeze","heat","veil"].includes(n.get("weather"));const g=window.leaplingWeatherStudy||window.leaplingPreview&&n.get("weather")==="pond";window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(g||window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&l.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const p=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(p){const e=String(Date.now()-288e5);l.set("leapling-play:jump-tut","10"),l.set("leapling-play:jump-seen",e),l.set("leapling-play:jump-last-play",e)}window.leaplingStorage=g||w||p||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingSweets?{getItem:e=>l.get(e)??null,setItem:(e,i)=>l.set(e,String(i))}:{getItem:e=>localStorage.getItem(e),setItem:(e,i)=>localStorage.setItem(e,i)},window.leaplingKey=e=>"leapling-"+(window.leaplingPreview?"preview:":"play:")+e,window.LEAPLING_VERSION="86bb4ab1080f",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const i=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&i.searchParams.get("v")!==e&&(i.searchParams.set("v",e),location.replace(i.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=86bb4ab1080f"></script>
+<script src="platform.js?v=86bb4ab1080f"></script>
+<script src="leapling.js?v=86bb4ab1080f"></script>
 </body>
 </html>
