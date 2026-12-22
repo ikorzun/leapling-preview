@@ -22,17 +22,26 @@ table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:ta
 td,th{text-align:right;width:23%;padding:6px 0}th:first-child{text-align:left;font-weight:500;width:54%}thead th:first-child{font-weight:650}
 tbody tr{border-top:1px solid #e1e6f4;color:#4f6080}td{color:#131f45;font-weight:600}
 button{display:block;color:#463980;border:0;background:none;margin:3px auto 0;padding:12px 16px;min-height:44px;font:600 14px system-ui;cursor:pointer}
-button[hidden]{display:none}
+button[hidden],#trial,main.testing>:not(header):not(#trial),main.testing header :is(h1,p){display:none}
+main.testing #trial{display:block;text-align:center}
+main.testing header img{width:min(68%,294px)}
+#playTrial{width:min(80%,300px);margin:24px auto 16px;border-radius:32px;background:linear-gradient(#7568b3,#55438f);color:#fff;font-size:18px;min-height:54px}
+#trial small{color:#536381;font-size:12px}
 @media(prefers-reduced-motion:reduce){a{transition:none}a:hover{transform:none}}
 footer{text-align:center;font-size:12px;color:#536381}
 @media(max-width:425px){a{padding:10px 6px}section{gap:8px}article{padding:12px 16px}main{padding:18px 4px}header{margin-bottom:16px}a span{font-size:12px}}
 </style></head>
 <body><main>
 <header><img src="a/art/leapling-springs.webp" alt="LEAPLING"><h1>Первые пять минут</h1>
-<p>Сыграй в обе версии. Вернись сюда, чтобы сравнить результаты.</p></header>
+<p>Выбери версию. После игры вернись сюда, чтобы посмотреть результат.</p></header>
+<div id="trial">
+<p>Играй в своём темпе. После игры нажми «Назад», чтобы увидеть результат.</p>
+<button id="playTrial">Играть</button>
+<small>Результаты сохраняются в этом браузере.</small>
+</div>
 <section>
 <a href="a/"><span>A · 1.4.39</span><img src="a/art/result-classic.webp" alt="">Эталон<em>Играть</em></a>
-<a href="b/"><span>B · 5 садов</span><img src="b/art/result-spring.webp" alt="">Приключение<em>Играть</em></a>
+<a href="b/"><span>B3 · 5 садов</span><img src="b/art/result-spring.webp" alt="">Приключение<em>Играть</em></a>
 </section>
 <article><table>
 <thead><tr><th>Последняя сессия</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table></article>
@@ -41,11 +50,43 @@ footer{text-align:center;font-size:12px;color:#536381}
 function historyOf(arm){
  try{const rows=JSON.parse(localStorage.getItem('garden1-'+arm+'-jump-study'));return Array.isArray(rows)?rows:[]}catch{return []}
 }
+// Random assignment is opt-in. The Back button goes to results, never a redirect loop.
+function testEntry(){
+ const query=new URLSearchParams(location.search);
+ if(query.get('test')!=='1')return;
+ const main=document.querySelector('main');
+ main.classList.add('testing');document.title='LEAPLING';
+ query.delete('test');
+ const key='garden1-journey3-arm';
+ let arm;
+ try{arm=localStorage.getItem(key)}catch{}
+ if(!['a','b'].includes(arm)){
+  const previous=['a','b'].filter(tag=>historyOf(tag).length);
+  arm=previous.length?previous[0]:Math.random()<.5?'a':'b';
+  // A visitor who played before assignment is outside the first-exposure cohort.
+  if(!previous.length){
+   try{localStorage.setItem(key,arm)}catch{}
+  }
+ }
+ document.getElementById('playTrial').onclick=()=>{
+  const suffix=query.toString()?'?'+query:'';
+  history.replaceState(null,'',location.pathname+suffix);
+  main.classList.remove('testing');
+  location.assign(arm+'/'+suffix)
+ }
+}
+testEntry();
 const download=document.getElementById('export');
 download.onclick=()=>{
- const lines=['version,session,active_seconds,landings,runs,defeats,retries,best,reached_300s'];
- for(const arm of ['a','b'])historyOf(arm).forEach((s,i)=>{
-  lines.push([arm.toUpperCase(),i+1,...['seconds','blocks','runs','ends','retries','best'].map(k=>Number(s[k])||0),Number(s.seconds>=300)].join(','))
+ const lines=['version,session,active_seconds,landings,runs,defeats,retries,best,reached_300s,build,visit,assignment'];
+ let armKey;
+ try{armKey=localStorage.getItem('garden1-journey3-arm')}catch{}
+ const assignment=['a','b'].includes(armKey)?armKey.toUpperCase():'manual';
+ const visits=['a','b'].flatMap(arm=>historyOf(arm).map((s,i)=>({s,i,arm})));
+ visits.sort((a,b)=>(a.s.at||0)-(b.s.at||0));
+ visits.forEach(({s,i,arm},order)=>{
+  const build=arm==='a'?'control.1':s.build==='journey.3'?'journey.3':'legacy';
+  lines.push([arm.toUpperCase(),i+1,...['seconds','blocks','runs','ends','retries','best'].map(k=>Number(s[k])||0),Number(s.seconds>=300),build,order+1,assignment].join(','))
  });
  const link=document.createElement('a');link.download='leapling-sessions.csv';
  link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}));
@@ -54,6 +95,7 @@ download.onclick=()=>{
 function refresh(){
  const body=document.querySelector('tbody');body.replaceChildren();
  const pair=['a','b'].map(arm=>historyOf(arm).at(-1));download.hidden=!pair.some(Boolean);
+ document.querySelector('thead th:last-child').textContent=pair[1]&&!pair[1].build?'B (ранее)':'B3';
  for(const [label,format] of [
   ['В игре',s=>Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0')],
   ['Прыжки',s=>s.blocks],['Забеги',s=>s.runs],['Повторы после падения',s=>s.retries+' / '+s.ends],

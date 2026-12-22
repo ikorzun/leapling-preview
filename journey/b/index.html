@@ -208,8 +208,8 @@ body.st-open :is(#hint,#drag){visibility:hidden}   /* подсказка нов�
 #hint[data-s=late] .s2 b{color:var(--wada-rose)}
 #hint .s3{display:none}
 #hint[data-s=grad] .hs,#hint[data-s=grad] .hf{display:none}
-#hint.full[data-s=grad]{padding:10px 24px;border-radius:var(--radius-panel)}
-#hint[data-s=grad] .s3{display:flex;align-items:center;gap:3px}
+#hint.full[data-s=grad]{max-width:calc(100% - 32px);padding:10px 20px;border-radius:var(--radius-panel);white-space:normal;text-align:center}
+#hint[data-s=grad] .s3{display:flex;flex-direction:column;align-items:center;gap:2px}
 #hint .s3 b{font-weight:615}
 #hint .s3 small{font-size:var(--type-caption);font-weight:500;line-height:1.25;color:var(--text-secondary)}
 /* Кончик опускается, удерживается и отрывается. Центр волн остаётся на поверхности. */
@@ -1368,8 +1368,8 @@ body.is-paused #dashBtn{visibility:hidden}
   <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
  </div>
 </div>
-<script src="telemetry.js?v=bda7ae67544d"></script>
+<script src="telemetry.js?v=d20bdca6858f"></script>
 <script src="platform.js"></script>
-<script src="game.js?v=bda7ae67544d"></script>
+<script src="game.js?v=d20bdca6858f"></script>
 </body>
 </html>
