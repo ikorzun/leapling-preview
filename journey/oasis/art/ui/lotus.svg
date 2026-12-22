@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><linearGradient id="l" x2="0" y2="1"><stop stop-color="#fff5ec"/><stop offset=".4" stop-color="#ffb6ce"/><stop offset="1" stop-color="#e34c85"/></linearGradient><path id="petal" fill="url(#l)" d="M48 72Q23 50 48 10Q73 50 48 72Z"/></defs>
+<ellipse cx="46" cy="72" rx="38" ry="12" fill="#6ec7a1"/><ellipse cx="48" cy="70" rx="29" ry="7" fill="#44868a"/>
+<use href="#petal"/><use href="#petal" transform="rotate(-52 48 71) scale(.8) translate(12 17)"/><use href="#petal" transform="rotate(52 48 71) scale(.8) translate(12 17)"/><use href="#petal" transform="rotate(-23 48 71)"/><use href="#petal" transform="rotate(23 48 71)"/><ellipse cx="48" cy="55" rx="12" ry="9" fill="#fabc4c"/>
+<path fill="url(#l)" d="M48 74Q23 74 9 44Q31 43 48 62Q61 44 87 44Q75 74 48 74Z"/></svg>

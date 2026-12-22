@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Heart">
+<path id="Vector" d="M11 5.22478C7.60829 0.549783 1.09996 2.56645 1.09996 8.15812C1.09996 12.0998 5.04162 15.6748 9.89996 19.2498C10.2173 19.4878 10.6033 19.6164 11 19.6164C11.3966 19.6164 11.7826 19.4878 12.1 19.2498C16.9583 15.6748 20.9 12.0998 20.9 8.15812C20.9 2.56645 14.3916 0.549783 11 5.22478Z" fill="url(#paint0_radial_0_17)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_17" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(7.03995 6.0216) scale(16.83 14.4445)">
+<stop stop-color="#FF94A3"/>
+<stop offset="0.48" stop-color="#F45170"/>
+<stop offset="1" stop-color="#C53C69"/>
+</radialGradient>
+</defs>
+</svg>
