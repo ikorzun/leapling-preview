@@ -1227,16 +1227,12 @@ body.is-paused #dashBtn{visibility:hidden}
 #pop[data-melody]:after{content:attr(data-melody);display:block;text-align:center;letter-spacing:1px;color:#684492;font-size:15px;line-height:1;text-shadow:0 1px 3px #ffffff}
 @media(prefers-reduced-motion:no-preference){#start.hide .pane-b>*{translate:0 3px}}
 
-/* Keep the coach readable against the shaded side of the nearest dune. */
-body.dunes #hint:not([data-s=grad]) {color:#fff7e6;text-shadow:0 1px 5px #421e13aa}
-body.dunes #hint:not([data-s=grad]) .ar {filter:brightness(0) invert(1);opacity:.85}
+/* Keep the coach legible on the light mineral ground. */
+body.dunes #hint:not([data-s=grad]) {color:var(--ink)}
 body.dunes #hint:is([data-s=idle],[data-s=hold]) .s2 b,
-body.dunes #hint[data-s=go] .s1 b {color:#fff4d7}
-body.dunes #hint[data-s=idle] .s2 {opacity:.72}
-body.dunes #hint[data-s=go] .s2 b {color:#fff}
-body.dunes #hint[data-s=late] .s2 b {color:#ffb397}
-body.dunes #pauseRun {background-color:#fff8df55;border-color:#fff8dfa6}
-
+body.dunes #hint[data-s=go] .s1 b {color:#5d514b}
+body.dunes #hint[data-s=idle] .s2 {opacity:.85}
+body.dunes #hint[data-s=late] .s2 b {color:#9e3524}
 
 </style>
 </head>
@@ -1448,8 +1444,8 @@ body.dunes #pauseRun {background-color:#fff8df55;border-color:#fff8dfa6}
   <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
  </div>
 </div>
-<script src="telemetry.js?v=418631095a3b"></script>
-<script src="platform.js?v=418631095a3b"></script>
-<script src="game.js?v=418631095a3b"></script>
+<script src="telemetry.js?v=bdc9c536e852"></script>
+<script src="platform.js?v=bdc9c536e852"></script>
+<script src="game.js?v=bdc9c536e852"></script>
 </body>
 </html>
