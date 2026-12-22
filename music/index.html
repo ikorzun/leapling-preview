@@ -80,6 +80,16 @@
     .art.tram { background: #f9e8dd; }
     .art.lanterns { background: #ffe2e7; }
     .art.original { background: #e4f4f4; }
+    .art.yuzu { background: #ffefd3; }
+    .art.koi { background: #d3f4f1; }
+    .art.ferry { background: #e4e6ff; }
+    summary {
+      cursor: pointer; color: var(--muted); font-weight: 600; font-size: 15px;
+      text-align: center; padding: 12px 0; min-height: 44px;
+    }
+    details { margin-top: -6px; }
+    details[open] { margin-bottom: 4px; }
+    .track[aria-pressed="true"] .name { color: var(--purple); }
     .name, .description { display: block; }
     .name { font-size: 16px; font-weight: 650; line-height: 1.2; }
     .description { font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.35; margin-top: 3px; }
@@ -191,6 +201,12 @@
       .track { gap: 8px; padding-right: 10px; }
       .description { font-size: 12px; }
     }
+    @media (max-height: 610px) {
+      main { gap: 9px; }
+      .track { padding-block: 4px; min-height: 54px; grid-template-columns: 44px minmax(0, 1fr) 24px; }
+      .art, .art img { width: 42px; height: 42px; }
+      .transport { padding-block: 9px 7px; }
+    }
   </style>
 </head>
 <body>
@@ -200,7 +216,31 @@
       <h1>Music preview</h1>
     </header>
 
-    <div class="tracks" role="group" aria-label="Soundtracks">
+    <div class="tracks" role="group" aria-label="New music and current theme">
+      <button class="track" data-track="yuzu" aria-pressed="true">
+        <span class="art yuzu"><img src="../art/ui/figure-1.png" alt=""></span>
+        <span><span class="name">Yuzu Pop</span><span class="description">City pop · guitar &amp; bass</span></span>
+        <span class="indicator" aria-hidden="true"></span>
+      </button>
+      <button class="track" data-track="koi" aria-pressed="false">
+        <span class="art koi"><img src="../art/ui/figure-5.png" alt=""></span>
+        <span><span class="name">Koi Parade</span><span class="description">Koto &amp; marimba · playful</span></span>
+        <span class="indicator" aria-hidden="true"></span>
+      </button>
+      <button class="track" data-track="ferry" aria-pressed="false">
+        <span class="art ferry"><img src="../art/ui/figure-4.png" alt=""></span>
+        <span><span class="name">Sky Ferry</span><span class="description">Piano &amp; nylon guitar · 6/8</span></span>
+        <span class="indicator" aria-hidden="true"></span>
+      </button>
+      <button class="track" data-track="lanterns" aria-pressed="false">
+        <span class="art lanterns"><img src="../art/ui/find-3.png" alt=""></span>
+        <span><span class="name">Paper Lanterns</span><span class="description">Current theme · flute &amp; piano</span></span>
+        <span class="indicator" aria-hidden="true"></span>
+      </button>
+    </div>
+    <details>
+      <summary>Earlier tracks</summary>
+      <div class="tracks" role="group" aria-label="Earlier tracks">
       <button class="track" data-track="stones" aria-pressed="false">
         <span class="art stones"><img src="../art/ui/find-4.png" alt=""></span>
         <span><span class="name">Skipping Stones</span><span class="description">Koto-like plucks, gentle echoes</span></span>
@@ -211,18 +251,13 @@
         <span><span class="name">Last Tram</span><span class="description">Electric keys, soft groove</span></span>
         <span class="indicator" aria-hidden="true"></span>
       </button>
-      <button class="track" data-track="lanterns" aria-pressed="true">
-        <span class="art lanterns"><img src="../art/ui/find-3.png" alt=""></span>
-        <span><span class="name">Paper Lanterns</span><span class="description">Current theme · flute &amp; piano</span></span>
-        <span class="indicator" aria-hidden="true"></span>
-      </button>
       <button class="track" data-track="original" aria-pressed="false">
         <span class="art original"><img src="../art/ui/find-0.png" alt=""></span>
         <span><span class="name">Original</span><span class="description">Previous theme</span></span>
         <span class="indicator" aria-hidden="true"></span>
       </button>
-    </div>
-
+      </div>
+    </details>
     <section class="transport" aria-label="Playback">
       <div class="controls">
         <button id="play-pause" type="button" aria-label="Play" data-playing="false"><span id="play-icon" aria-hidden="true"></span></button>
@@ -233,12 +268,15 @@
       </div>
       <p id="status" role="status">80-second loop · switch at any point</p>
     </section>
-    <a id="open-game" href="../?v=7971dec51ddc">Play with this music <span class="arrow" aria-hidden="true"></span></a>
+    <a id="open-game" href="../?music=yuzu&amp;v=9dee0de123c1">Play with this music <span class="arrow" aria-hidden="true"></span></a>
   </main>
   <script>
     (() => {
-      const version = "7971dec51ddc";
+      const version = "9dee0de123c1";
       const sources = {
+        yuzu: "yuzu.mp3?v=" + version,
+        koi: "koi.mp3?v=" + version,
+        ferry: "ferry.mp3?v=" + version,
         stones: "stones.mp3?v=" + version,
         tram: "tram.mp3?v=" + version,
         lanterns: "../sfx/music.mp3?v=" + version,
@@ -254,7 +292,7 @@
       const hint = "80-second loop · switch at any point";
       const start = 0.5;
       const length = 80;
-      let selected = "lanterns";
+      let selected = "yuzu";
       let audio, current, pending;
       let playing = false, offset = 0, frame = 0;
 
@@ -384,7 +422,10 @@
       }
 
       for (const button of buttons) {
-        button.addEventListener("click", () => select(button.dataset.track));
+        button.addEventListener("click", () => {
+          select(button.dataset.track);
+          if (!playing) play();
+        });
       }
       playButton.addEventListener("click", () => playing ? stop() : play());
       scrubber.addEventListener("input", () => {
