@@ -41,7 +41,7 @@ footer{text-align:center;font-size:12px;color:#536381}
 </div>
 <section>
 <a href="a/"><span>A · 1.4.39</span><img src="a/art/result-classic.webp" alt="">Эталон<em>Играть</em></a>
-<a href="b/"><span>B3 · 5 садов</span><img src="b/art/result-spring.webp" alt="">Приключение<em>Играть</em></a>
+<a href="b/"><span>B3.1 · 5 садов</span><img src="b/art/result-spring.webp" alt="">Приключение<em>Играть</em></a>
 </section>
 <article><table>
 <thead><tr><th>Последняя сессия</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table></article>
@@ -85,7 +85,7 @@ download.onclick=()=>{
  const visits=['a','b'].flatMap(arm=>historyOf(arm).map((s,i)=>({s,i,arm})));
  visits.sort((a,b)=>(a.s.at||0)-(b.s.at||0));
  visits.forEach(({s,i,arm},order)=>{
-  const build=arm==='a'?'control.1':s.build==='journey.3'?'journey.3':'legacy';
+  const build=arm==='a'?'control.1':['journey.3','journey.3.1'].includes(s.build)?s.build:'legacy';
   lines.push([arm.toUpperCase(),i+1,...['seconds','blocks','runs','ends','retries','best'].map(k=>Number(s[k])||0),Number(s.seconds>=300),build,order+1,assignment].join(','))
  });
  const link=document.createElement('a');link.download='leapling-sessions.csv';
@@ -95,7 +95,7 @@ download.onclick=()=>{
 function refresh(){
  const body=document.querySelector('tbody');body.replaceChildren();
  const pair=['a','b'].map(arm=>historyOf(arm).at(-1));download.hidden=!pair.some(Boolean);
- document.querySelector('thead th:last-child').textContent=pair[1]&&!pair[1].build?'B (ранее)':'B3';
+ document.querySelector('thead th:last-child').textContent=pair[1]&&pair[1].build!=='journey.3.1'?'B (ранее)':'B3.1';
  for(const [label,format] of [
   ['В игре',s=>Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0')],
   ['Прыжки',s=>s.blocks],['Забеги',s=>s.runs],['Повторы после падения',s=>s.retries+' / '+s.ends],

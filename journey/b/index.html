@@ -1187,6 +1187,21 @@ body.is-paused #dashBtn{visibility:hidden}
  #over .resultScore #final{font-size:min(104px,calc(500px / var(--score-chars,1)))}
  #over #resultStats,#over #rankline{font-size:16px}
 }
+#orbitPanel:not([hidden]),#orbitAward:not([hidden]){display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;color:var(--ink);border-radius:24px;text-align:left;background:var(--surface-raised)}
+#orbitPanel:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);bottom:max(11vh,calc(26px + env(safe-area-inset-bottom)));max-width:calc(100vw - 24px);width:max-content;pointer-events:none;background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px #ffffffbb}
+#orbitPanel:not([hidden])~#hint,#orbitPanel:not([hidden])~#drag,body.is-paused #orbitPanel{visibility:hidden}
+#hud:has(#orbitPanel:not([hidden])) #dashBtn{visibility:hidden}
+:is(#orbitPanel,#orbitAward) b{display:block;font:615 17px/1.25 var(--font)}
+:is(#orbitPanel,#orbitAward) small{display:block;font:500 13px/1.4 var(--font);color:var(--text-secondary)}
+#orbitAward:not([hidden]){margin:12px 0 0;border-radius:var(--radius-tile)}
+.orbit-icon{display:block;flex:none;width:48px;height:48px}
+#orbitPanel[data-phase=charging] .orbit-icon{border-radius:50%;background:conic-gradient(#7964e7 calc(var(--charge)*100%),#cec6ed77 0)}
+#orbitPanel[data-phase=charging] .orbit-icon use{transform:translate(5px,5px) scale(.8)}
+@media(max-height:440px){#orbitPanel:not([hidden]){bottom:12px;padding:6px 12px 6px 8px}}
+
+#album #mgrid .mat{container-type:inline-size}
+#album #mgrid .mat small{min-width:0;margin-inline:-4px;white-space:nowrap;overflow-wrap:normal;
+ font-size:min(14px,calc(14cqi + 1px))}
 </style>
 </head>
 <body>
@@ -1211,6 +1226,15 @@ body.is-paused #dashBtn{visibility:hidden}
  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.8 11.2h16.4v7.6a1.7 1.7 0 0 1-1.7 1.7H5.5a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M3.8 11.2V9.3a5 5 0 0 1 5-5h6.4a5 5 0 0 1 5 5v1.9"/><rect x="10.3" y="10" width="3.4" height="4.4" rx="1"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6l4.2 4.2 9-9.6"/></symbol>
 </defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <linearGradient id="orbitBg" x2=".28" y2="1"><stop stop-color="#98afff"/><stop offset="1" stop-color="#5947b0"/></linearGradient>
+ <radialGradient id="orbitGold" cx=".28" cy=".25" r=".8"><stop stop-color="#fffad1"/><stop offset=".5" stop-color="#ffc367"/><stop offset="1" stop-color="#ff7678"/></radialGradient>
+ <g id="orbitArt">
+  <circle cx="25" cy="25" r="25" fill="url(#orbitBg)"/>
+  <g transform="rotate(-28 25 25)"><ellipse cx="25" cy="25" rx="20" ry="5.6" fill="none" stroke="#fbdf95" stroke-width="2.1"/>
+   <circle cx="25" cy="25" r="12" fill="url(#orbitGold)"/><path d="M5 25a20 5.6 0 0 0 40 0" fill="none" stroke="#fff4c2" stroke-width="2.1"/></g>
+  <path d="M12 9q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5M38 31q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4" fill="white"/>
+ </g></defs></svg>
 <div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo"><span><img src="art/leapling-springs.webp" width="1000" height="173" alt="LEAPLING" draggable="false"></span></h1></div>
 <div id="res">
  <div id="lives" class="pill zero"><img class="life-icon" src="art/ui/heart.svg" alt="Lives"><span id="lifeN">0</span></div>
@@ -1238,6 +1262,10 @@ body.is-paused #dashBtn{visibility:hidden}
   <path d="M1.5 15C4 1 10 1 12 15C14 3 19 3 22 13M17.5 11.5 22 14l1-5"/>
  </svg>Dash <span id="dashCount">0</span>
 </button>
+<div id="orbitPanel" role="status" aria-live="polite" hidden>
+ <svg class="orbit-icon" viewBox="0 0 50 50" aria-hidden="true"><use href="#orbitArt"/></svg>
+ <div><b id="orbitTitle"></b><small id="orbitSub"></small></div>
+</div>
 <div id="hint" class="hide" data-s="idle" role="img" aria-label="Tap and hold, then release to jump"><span class="hf" aria-hidden="true">
  <img class="contact" alt="" src="art/ui/press-wave.svg"><img class="tip" alt="" src="art/ui/press-finger.svg">
 </span><div class="hs"><span class="st s1"><b>Tap &amp; hold</b></span><img class="ar" alt="" src="art/ui/coach-next.svg"><span class="st s2"><b>Release</b></span></div><span class="st s3"><b></b><small>Hold longer to jump farther</small></span></div>
@@ -1348,6 +1376,10 @@ body.is-paused #dashBtn{visibility:hidden}
  <div id="album" class="fs-body" role="tabpanel" tabindex="0" aria-labelledby="col1" hidden>
   <section id="figures"><h3>Figures <span id="acount"></span></h3><p class="fsub">Figures unlock bonuses.</p><div id="agrid"></div></section>
   <section id="finds"><h3>Finds <span id="fcount"></span></h3><p class="fsub">Wait 2s on a special block to collect.</p><div id="fgrid"></div></section>
+  <section id="orbitAward" aria-label="Achievement" hidden>
+   <svg class="orbit-icon" viewBox="0 0 50 50" aria-hidden="true"><use href="#orbitArt"/></svg>
+   <div><b>Into orbit</b><small>Launched beyond the edge</small></div>
+  </section>
   <section id="mats"><h3>Platforms <span id="mcount"></span></h3><p class="fsub">Win patterns in the Magic Ball.</p><div id="mgrid"></div></section>
  </div>
 </div></div>
@@ -1368,8 +1400,8 @@ body.is-paused #dashBtn{visibility:hidden}
   <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
  </div>
 </div>
-<script src="telemetry.js?v=d20bdca6858f"></script>
+<script src="telemetry.js?v=3ca36ccefda8"></script>
 <script src="platform.js"></script>
-<script src="game.js?v=d20bdca6858f"></script>
+<script src="game.js?v=3ca36ccefda8"></script>
 </body>
 </html>
