@@ -2,40 +2,40 @@
 <html lang="en" class="boot">
 <head>
 <meta charset="utf-8">
-<link rel="preload" as="script" href="leapling.js?v=194292d5d53d">
-<link rel="preload" as="script" href="three.min.js?v=194292d5d53d">
-<link rel="preload" as="script" href="physics.js?v=194292d5d53d">
-<link rel="preload" as="script" href="coin.js?v=194292d5d53d">
-<link rel="preload" as="script" href="wada.js?v=194292d5d53d">
-<link rel="preload" as="script" href="materials.js?v=194292d5d53d">
-<link rel="preload" as="script" href="surfaces.js?v=194292d5d53d">
-<link rel="preload" as="script" href="leaderboard.js?v=194292d5d53d">
-<link rel="preload" as="script" href="specials.js?v=194292d5d53d">
-<link rel="preload" as="script" href="floor.js?v=194292d5d53d">
-<link rel="preload" as="script" href="heroes_mesh.js?v=194292d5d53d">
-<link rel="preload" as="script" href="heroes.js?v=194292d5d53d">
-<link rel="preload" as="script" href="deaths.js?v=194292d5d53d">
-<link rel="preload" as="script" href="figures.js?v=194292d5d53d">
+<link rel="preload" as="script" href="leapling.js?v=cc3c63579934">
+<link rel="preload" as="script" href="three.min.js?v=cc3c63579934">
+<link rel="preload" as="script" href="physics.js?v=cc3c63579934">
+<link rel="preload" as="script" href="coin.js?v=cc3c63579934">
+<link rel="preload" as="script" href="wada.js?v=cc3c63579934">
+<link rel="preload" as="script" href="materials.js?v=cc3c63579934">
+<link rel="preload" as="script" href="surfaces.js?v=cc3c63579934">
+<link rel="preload" as="script" href="leaderboard.js?v=cc3c63579934">
+<link rel="preload" as="script" href="specials.js?v=cc3c63579934">
+<link rel="preload" as="script" href="floor.js?v=cc3c63579934">
+<link rel="preload" as="script" href="heroes_mesh.js?v=cc3c63579934">
+<link rel="preload" as="script" href="heroes.js?v=cc3c63579934">
+<link rel="preload" as="script" href="deaths.js?v=cc3c63579934">
+<link rel="preload" as="script" href="figures.js?v=cc3c63579934">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e9e8f3">
 <link rel="preload" href="fonts/Chillax-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LEAPLING</title>
-<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=194292d5d53d">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=194292d5d53d">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=cc3c63579934">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=cc3c63579934">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LEAPLING">
-<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=194292d5d53d">
+<meta property="og:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=cc3c63579934">
 <meta property="og:image:alt" content="A black rabbit leaps from a lilac cylinder toward a turquoise platform patterned with waves.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEAPLING">
-<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=194292d5d53d">
+<meta name="twitter:image" content="https://ikorzun.github.io/leapling-preview/share.jpg?v=cc3c63579934">
 <meta name="twitter:image:alt" content="A black rabbit leaps from a lilac cylinder toward a turquoise platform patterned with waves.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="build" content="194292d5d53d">
+<meta name="build" content="cc3c63579934">
 <style>
 
 @font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Outfit-Medium.woff2) format("woff2")}
@@ -167,6 +167,8 @@ canvas{display:block}
  #hud:has(.opening.cueLeft) ~ #pop.besideCue{transform:translateX(calc(-100% - 104px))}
 }
 #pop.show{animation:pop .7s var(--ease-out) forwards}
+#pop.long.show{animation-duration:1.9s}
+#pop.long:not(.besideCue){transform:translateX(calc(18px - 50%));white-space:nowrap;font-size:clamp(18px,5.6vw,26px)}   
 @keyframes pop{0%{opacity:0;translate:0 10px;scale:.7}25%{opacity:1;scale:1.06}40%{scale:1}70%{opacity:1}100%{opacity:0;translate:0 var(--pop-rise,-46px);scale:1}}
 #touch{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;
  background:radial-gradient(circle,rgba(255,255,255,.55) 0 30%,rgba(255,255,255,0) 31%);border:2px solid rgba(var(--ink-rgb),.16);
@@ -686,6 +688,7 @@ button:disabled:active{transform:none}
 .swatch[data-id=pink]{--paint:radial-gradient(22.581px at 35% 20%,#ffc6d9,#f28db5 38%,#eb70a2 57%,#e45390 76%)}
 .swatch[data-id=metal]{--paint:linear-gradient(130.426deg,#9198b1,#fff 38%,#838ba6 63%,#d1d6e2)}
 .swatch[data-id=lava]{--paint:radial-gradient(25.455px at 75% 75%,#fbd073,#f99c7c 16%,#f66884 32%,#f6688400 55%),linear-gradient(130.426deg,#fb89ab,#663198 60%)}
+.swatch[data-id=night]{--paint:radial-gradient(22.581px at 35% 20%,#93a5f2,#3a4fa8 40%,#141d50 80%)}
 .swatch[aria-pressed=true]::after{content:'';position:absolute;inset:3px;border:2px solid var(--ink);border-radius:50%}
 .swatch svg{position:absolute;z-index:1;width:16px;height:16px;color:var(--ink);background:#fafaff;border-radius:50%;padding:2px;right:5px;bottom:5px}
 #start #go{width:100%}
@@ -949,7 +952,11 @@ body.ov-open #rewards2{display:block;pointer-events:auto}
 #hud #lives{min-width:64px;margin-right:-10px}
 #lifeN{min-width:24px;line-height:24px}
 #hud img,.pickerArrow img,.xbtn img,#home img{display:block;flex:none;pointer-events:none;-webkit-user-drag:none}
-body.st-open #lives,#hud #lives[hidden],#hud #lives.zero{display:none}
+#refuge{width:22px;height:22px;opacity:0;scale:.7;color:var(--ink);transition:opacity .25s,scale .25s}
+#refuge.on{opacity:.72;scale:1}
+#refuge svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){#refuge{transition:none}}
+body.st-open #refuge,body.st-open #lives,#hud #lives[hidden],#hud #lives.zero{display:none}
 #hud #snd,#pauseRun{width:var(--size-touch);height:var(--size-touch);min-height:var(--size-touch);padding:0;pointer-events:auto;color:var(--ink);border-radius:50%}
 #hud #snd,#pauseRun,#over #home,.fsheet .xbtn,#rewards #rewardsClose{background:var(--surface-tool);border:1px solid #ffffff94;box-shadow:none}
 #over #home,.fsheet .xbtn,#rewards #rewardsClose{background:linear-gradient(145deg,#0d1c430b,transparent 58%,#ffffffb3),var(--surface-tool)}
@@ -1096,6 +1103,10 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:var
 #album .tile .tx b{font:500 20px/24px var(--font);letter-spacing:-.02em}
 #album .tile .tv{height:132px;width:min(132px,100%);justify-self:center;padding-bottom:0}
 #album .tile .tv img,#album .tile .tv canvas{object-fit:contain}
+.signature{width:120px;max-width:100%;align-self:center;margin:6px 0 2px;overflow:visible}
+.signature path{fill:none;stroke:#5f6c9a55;stroke-width:.8}
+@media(prefers-reduced-motion:no-preference){.signature.hop g{animation:bead-hop .42s calc(var(--bead)*38ms) ease-out}}
+@keyframes bead-hop{40%{transform:translateY(-5px)}}
 #album .find,#album .mat{background:var(--surface-raised);border-radius:var(--radius-tile)}
 #album .fsub,#album .mat small{font-size:.875rem;line-height:1.3;color:var(--text-secondary);opacity:1}
 #album .mat{grid-template-rows:auto minmax(24px,auto);padding:8px 8px 10px;gap:2px;min-height:140px}
@@ -1195,6 +1206,13 @@ body.st-open #menuStats{grid-column:1/-1;display:flex;align-items:center;gap:var
  #start #go:disabled,#over #again:disabled{color:var(--text-main)}
 }
 #over #home,#over #daily2,#over #rankline{color:var(--text-main)}
+#over #feel2{display:block;background:none;color:var(--text-main);box-shadow:none;text-shadow:none;font-size:15px;min-height:44px;padding:6px 12px}
+#over #feel2[hidden]{display:none}
+#perk svg{width:16px;height:16px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#feel2 b{display:block;font-weight:600;line-height:1.25}
+#feel2 small{display:block;font-size:14px;font-weight:500;line-height:1.3;color:var(--text-secondary)}
+#feel2 small:empty{display:none}
+#over #feel2.ask{background:rgba(var(--ink-rgb),.07);border-radius:18px;min-height:52px}
 #rankline::after,#daily2:enabled::after{opacity:1}
 #dchip{color:var(--hero-jelly)}
 #toast small,#toast span,#drag small{color:var(--text-secondary);opacity:1}
@@ -1396,6 +1414,7 @@ body.dunes #hint[data-s=late] .s2 b {color:#9e3524}
  </g></defs></svg>
 <div id="hud"><div><div id="scoreRow"><div id="score">0</div></div><h1 class="logo"><span><img src="art/lipling-springs.webp" width="768" height="171" alt="LIPLING" draggable="false"></span></h1></div>
 <div id="res">
+ <div id="refuge" role="img" aria-hidden="true"><svg viewBox="0 0 24 24"><path/></svg></div>
  <div id="lives" class="pill zero"><img class="life-icon" src="art/ui/heart.svg" alt="Lives"><span id="lifeN">0</span></div>
  <div id="coins" class="pill">
   <button id="rewards2" title="Rewards" aria-label="Rewards" aria-haspopup="dialog"></button>
@@ -1482,6 +1501,7 @@ body.dunes #hint[data-s=late] .s2 b {color:#9e3524}
    </div>
    <div class="acts">
     <button id="daily2" hidden><svg class="ico"><use href="#i-day"/></svg><span></span></button>
+    <button id="feel2" hidden><b></b><small></small></button>
     <button id="again">Play</button>
    </div>
   </div>
@@ -1576,9 +1596,9 @@ body.dunes #hint[data-s=late] .s2 b {color:#9e3524}
   <button id="resumeRun">Resume</button><button id="pauseSound"></button><button id="pauseHome">Home</button>
  </div>
 </div>
-<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const o=n.get("music");window.leaplingTheme="sfx/music.mp3?v=194292d5d53d";const u={yuzu:{bpm:96,bar:4,notes:[[74,79,71],[78,81,73],[76,71,79],[76,81,71],[74,81,78],[78,71,74],[76,71,79],[76,81,74],[74,79,71],[78,81,73],[76,71,79],[76,81,71],[74,81,78],[78,71,74],[76,71,79],[76,81,74],[78,71,74],[78,73,70],[74,81,78],[74,79,71],[76,71,79],[78,81,73],[74,79,71],[74,79,70],[74,79,71],[78,81,73],[78,71,74],[76,71,79],[74,81,78],[76,81,71],[74,79,71],[76,81,74]]},koi:{bpm:120,bar:4,notes:[[72,79,76],[72,79,76],[76,69,72],[72,77,69],[74,69,77],[74,79,69],[72,79,76],[74,79,72],[72,79,76],[72,79,76],[76,69,72],[72,77,69],[74,69,77],[74,79,69],[72,79,76],[74,79,72],[72,77,69],[76,69,72],[76,79,71],[74,79,69],[72,77,69],[76,69,72],[76,79,71],[74,79,72],[76,69,72],[72,77,69],[72,79,76],[74,79,69],[74,69,77],[76,69,72],[72,77,69],[74,79,72],[72,79,76],[72,79,76],[76,69,72],[72,77,69],[74,69,77],[74,79,69],[72,79,76],[74,79,72]]},ferry:{bpm:144,bar:6,notes:[[70,77,74],[72,77,69],[74,67,70],[70,75,67],[70,75,67],[74,77,69],[70,77,74],[72,77,70],[70,77,74],[72,77,69],[74,67,70],[70,75,67],[72,67,75],[74,77,69],[70,75,67],[72,77,70],[70,75,67],[74,67,70],[74,77,69],[70,77,74],[70,75,67],[72,67,75],[72,77,67],[72,77,70],[70,77,74],[72,77,69],[74,67,70],[70,75,67],[70,75,67],[70,75,66],[70,77,74],[72,77,70]]}};window.leaplingChart=Object.prototype.hasOwnProperty.call(u,o)?u[o]:null,(window.leaplingChart||["stones","tram","original"].includes(o))&&(window.leaplingMusic="music/"+o+".mp3?v=194292d5d53d");const m=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(m)?m:null;const f=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(f)?f:null;const i=new Map,g=n.get("view"),t=["kintsugi","koi_inkstone","pierced_jade","maple_fan","censer","moon_window","sentinel_fragment","salt_arch","amber_shard","ocarina","orrery","sand_sail","rowan_ice","geode","frost_cone","frost_mirror","aurora","sleeping_fox","cloud_pearl","silk_knot","solar_lens","wing","sunset_vial","aeolian_harp","branch_coral","island_seed","nautilus","message_bottle","atoll","manta","sun_dial","salt_bloom","amber_lamp","wind_gate","eclipse_seal","oasis_jug","sand_hourglass","djinn_lamp","sun_orb","nightstone"],l=t.indexOf(n.get("treasure")),p=l>=0,h=l>=30,_=l%5,s=h?35+_*150:p?Math.floor(l/6)*30+l%6%5*150+5:{serpent:38,sidewinder:38,jerboa:31,eagle:53,gulls:90,jellies:120,shark:120,sharks:120,crossing:29,return:149,winter:59,snow:60,ascent:89,descent:119,sky:90,tropics:120,sentinel:30,relics:30,collection:30}[g];if(Number.isInteger(s)){if(window.leaplingPreview=!1,i.set("leapling-play:jump-garden",JSON.stringify({itinerary:3,route:s,steps:Math.min(100,s),runs:1})),i.set("leapling-play:jump-sound","0"),g==="collection"&&i.set("leapling-play:jump-finds",JSON.stringify({kintsugi:1,amber_shard:1,geode:1,wing:1,manta:1})),h){const e={[t[6+_]]:1,[t[11]]:1};l<35&&(e[t[l+5]]=1),i.set("leapling-play:jump-finds",JSON.stringify(e))}else p&&l%6===5&&i.set("leapling-play:jump-finds",JSON.stringify({[t[l-5]]:1}));(p||["sidewinder","serpent","sentinel","snow","sky","tropics","eagle","jerboa","jellies","shark","sharks","gulls"].includes(g))&&i.set("leapling-play:jump-tut","10")}window.leaplingWeatherStudy=window.leaplingPreview&&["showers","breeze","heat","veil","storm"].includes(n.get("weather"));const d=window.leaplingWeatherStudy||window.leaplingPreview&&n.get("weather")==="pond";window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingHeartOffer=window.leaplingPreview&&n.get("heart")==="next",window.leaplingHeartOffer&&(i.set("leapling-preview:jump-tut","10"),i.set("leapling-preview:jump-coins","50")),window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(d||window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&i.set("leapling-preview:jump-tut","10");const w=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";w&&(window.__special=e=>e===1?0:-1);const c=!w&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(c){const e=String(Date.now()-288e5);i.set("leapling-play:jump-tut","10"),i.set("leapling-play:jump-seen",e),i.set("leapling-play:jump-last-play",e)}const r=n.get("balance"),v=!window.leaplingPreview&&["opening","opening-a"].includes(r);window.leaplingStorage=v||Number.isInteger(s)||d||w||c||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingHeartOffer||window.leaplingSweets?{getItem:e=>i.get(e)??null,setItem:(e,a)=>i.set(e,String(a))}:{getItem:e=>localStorage.getItem(e),setItem:(e,a)=>localStorage.setItem(e,a)},window.leaplingSample=Number.isInteger(s)||d||w||c||!!window.leaplingFind||window.leaplingSpring||window.leaplingPreview,window.leaplingBalance=!window.leaplingSample&&["coins","goals","centers","guide","wait","control","all","opening","opening-a"].includes(r)?r:"";const y=window.leaplingBalance?"balance-"+r+":":window.leaplingPreview?"preview:":"play:";window.leaplingKey=e=>"leapling-"+y+e,window.LEAPLING_VERSION="194292d5d53d",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{})})();</script>
-<script src="telemetry.js?v=194292d5d53d"></script>
-<script src="platform.js?v=194292d5d53d"></script>
-<script src="leapling.js?v=194292d5d53d"></script>
+<script>(()=>{const n=new URLSearchParams(location.search);window.leaplingPreview=n.get("mode")!=="play";const o=n.get("music");window.leaplingTheme="sfx/music.mp3?v=cc3c63579934";const u={yuzu:{bpm:96,bar:4,notes:[[74,79,71],[78,81,73],[76,71,79],[76,81,71],[74,81,78],[78,71,74],[76,71,79],[76,81,74],[74,79,71],[78,81,73],[76,71,79],[76,81,71],[74,81,78],[78,71,74],[76,71,79],[76,81,74],[78,71,74],[78,73,70],[74,81,78],[74,79,71],[76,71,79],[78,81,73],[74,79,71],[74,79,70],[74,79,71],[78,81,73],[78,71,74],[76,71,79],[74,81,78],[76,81,71],[74,79,71],[76,81,74]]},koi:{bpm:120,bar:4,notes:[[72,79,76],[72,79,76],[76,69,72],[72,77,69],[74,69,77],[74,79,69],[72,79,76],[74,79,72],[72,79,76],[72,79,76],[76,69,72],[72,77,69],[74,69,77],[74,79,69],[72,79,76],[74,79,72],[72,77,69],[76,69,72],[76,79,71],[74,79,69],[72,77,69],[76,69,72],[76,79,71],[74,79,72],[76,69,72],[72,77,69],[72,79,76],[74,79,69],[74,69,77],[76,69,72],[72,77,69],[74,79,72],[72,79,76],[72,79,76],[76,69,72],[72,77,69],[74,69,77],[74,79,69],[72,79,76],[74,79,72]]},ferry:{bpm:144,bar:6,notes:[[70,77,74],[72,77,69],[74,67,70],[70,75,67],[70,75,67],[74,77,69],[70,77,74],[72,77,70],[70,77,74],[72,77,69],[74,67,70],[70,75,67],[72,67,75],[74,77,69],[70,75,67],[72,77,70],[70,75,67],[74,67,70],[74,77,69],[70,77,74],[70,75,67],[72,67,75],[72,77,67],[72,77,70],[70,77,74],[72,77,69],[74,67,70],[70,75,67],[70,75,67],[70,75,66],[70,77,74],[72,77,70]]}};window.leaplingChart=Object.prototype.hasOwnProperty.call(u,o)?u[o]:null,(window.leaplingChart||["stones","tram","original"].includes(o))&&(window.leaplingMusic="music/"+o+".mp3?v=cc3c63579934");const m=n.get("friend");window.leaplingGuest=window.leaplingPreview&&["rabbit","frog","jelly","spring"].includes(m)?m:null;const f=n.get("find");window.leaplingFind=!window.leaplingPreview&&["A","B"].includes(f)?f:null;const i=new Map,g=n.get("view"),t=["kintsugi","koi_inkstone","pierced_jade","maple_fan","censer","moon_window","sentinel_fragment","salt_arch","amber_shard","ocarina","orrery","sand_sail","rowan_ice","geode","frost_cone","frost_mirror","aurora","sleeping_fox","cloud_pearl","silk_knot","solar_lens","wing","sunset_vial","aeolian_harp","branch_coral","island_seed","nautilus","message_bottle","atoll","manta","sun_dial","salt_bloom","amber_lamp","wind_gate","eclipse_seal","oasis_jug","sand_hourglass","djinn_lamp","sun_orb","nightstone"],l=t.indexOf(n.get("treasure")),p=l>=0,h=l>=30,_=l%5,s=h?35+_*150:p?Math.floor(l/6)*30+l%6%5*150+5:{serpent:38,sidewinder:38,jerboa:31,eagle:53,gulls:90,jellies:120,shark:120,sharks:120,crossing:29,return:149,winter:59,snow:60,ascent:89,descent:119,sky:90,tropics:120,sentinel:30,relics:30,collection:30}[g];if(Number.isInteger(s)){if(window.leaplingPreview=!1,i.set("leapling-play:jump-garden",JSON.stringify({itinerary:3,route:s,steps:Math.min(100,s),runs:1})),i.set("leapling-play:jump-sound","0"),g==="collection"&&i.set("leapling-play:jump-finds",JSON.stringify({kintsugi:1,amber_shard:1,geode:1,wing:1,manta:1})),h){const e={[t[6+_]]:1,[t[11]]:1};l<35&&(e[t[l+5]]=1),i.set("leapling-play:jump-finds",JSON.stringify(e))}else p&&l%6===5&&i.set("leapling-play:jump-finds",JSON.stringify({[t[l-5]]:1}));(p||["sidewinder","serpent","sentinel","snow","sky","tropics","eagle","jerboa","jellies","shark","sharks","gulls"].includes(g))&&i.set("leapling-play:jump-tut","10")}window.leaplingWeatherStudy=window.leaplingPreview&&["showers","breeze","heat","veil","storm"].includes(n.get("weather"));const d=window.leaplingWeatherStudy||window.leaplingPreview&&n.get("weather")==="pond";window.leaplingDash=window.leaplingPreview&&n.get("dash")==="3",window.leaplingSpring=!window.leaplingPreview&&n.get("spring")==="trial",window.leaplingHeart=window.leaplingPreview&&n.get("heart")==="1",window.leaplingHeartOffer=window.leaplingPreview&&n.get("heart")==="next",window.leaplingHeartOffer&&(i.set("leapling-preview:jump-tut","10"),i.set("leapling-preview:jump-coins","50"),i.set("leapling-preview:jump-garden",'{"itinerary":3,"runs":9,"taught":true,"refuge":0}')),window.leaplingSweets=window.leaplingPreview&&n.get("desserts")==="1",(d||window.leaplingDash||window.leaplingHeart||window.leaplingSweets)&&i.set("leapling-preview:jump-tut","10");const r=!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("wait")==="1";r&&(window.__special=e=>e===1?0:-1);const c=!r&&!window.leaplingPreview&&!window.leaplingFind&&!window.leaplingSpring&&n.get("return")==="8h";if(c){const e=String(Date.now()-288e5);i.set("leapling-play:jump-tut","10"),i.set("leapling-play:jump-seen",e),i.set("leapling-play:jump-last-play",e)}const w=n.get("balance"),v=!window.leaplingPreview&&["opening","opening-a"].includes(w);window.leaplingStorage=v||Number.isInteger(s)||d||r||c||window.leaplingFind||window.leaplingGuest||window.leaplingDash||window.leaplingSpring||window.leaplingHeart||window.leaplingHeartOffer||window.leaplingSweets?{getItem:e=>i.get(e)??null,setItem:(e,a)=>i.set(e,String(a))}:{getItem:e=>localStorage.getItem(e),setItem:(e,a)=>localStorage.setItem(e,a)},window.leaplingSample=Number.isInteger(s)||d||r||c||!!window.leaplingFind||window.leaplingSpring||window.leaplingPreview,window.leaplingBalance=!window.leaplingSample&&["coins","goals","centers","guide","wait","control","all","opening","opening-a"].includes(w)?w:"";const y=window.leaplingBalance?"balance-"+w+":":window.leaplingPreview?"preview:":"play:";window.leaplingKey=e=>"leapling-"+y+e,window.LEAPLING_VERSION="cc3c63579934",fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(e=>e.json()).then(({build:e})=>{const a=new URL(location.href);/^[a-f0-9]{12}$/.test(e)&&e!==window.LEAPLING_VERSION&&a.searchParams.get("v")!==e&&(a.searchParams.set("v",e),location.replace(a.href))}).catch(()=>{})})();</script>
+<script src="telemetry.js?v=cc3c63579934"></script>
+<script src="platform.js?v=cc3c63579934"></script>
+<script src="leapling.js?v=cc3c63579934"></script>
 </body>
 </html>
