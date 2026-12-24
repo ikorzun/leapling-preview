@@ -598,9 +598,11 @@ vec3 spell(vec3 c,vec2 q,float t){
   c+=lights.x*.5*rays*(vec3(.1,.82,.5)*low+vec3(.12,.7,.62)*high+vec3(.5,.22,.8)*.6*(gauss((s-.42)*6.)+gauss((s-.95)*6.)));
  }
  if(lights.y>0.){
-  float d=(length(a-vec2(-.1,-.09))-.82)/.085;
-  vec3 bow=clamp(abs(fract(.78*(1.-d)+vec3(0.,.6667,.3333))*6.-3.)-1.,0.,1.);
-  c=mix(c,mix(c,bow,.62)+.1,lights.y*.6*smoothstep(0.,.3,d)*(1.-smoothstep(.7,1.,d))*(.8+.5*billow(a*3.+.02*t)));
+  // Four flat pastel ribbons, paler than a real rainbow, that dissolve along the arc.
+  float d=(length(a-vec2(-.1,-.09))-.8)/.12;
+  vec3 bow=mix(vec3(.84,.79,.99),vec3(.78,.94,.92),smoothstep(.2,.3,d));
+  bow=mix(mix(bow,vec3(1.,.95,.82),smoothstep(.45,.55,d)),vec3(1.,.83,.82),smoothstep(.7,.8,d));
+  c=mix(c,bow,lights.y*.72*smoothstep(0.,.12,d)*(1.-smoothstep(.88,1.,d))*smoothstep(-.1,.75,billow(a*2.2+.02*t)+.15));
  }
  return c;
 }
