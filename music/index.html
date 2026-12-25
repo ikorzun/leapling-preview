@@ -268,11 +268,11 @@
       </div>
       <p id="status" role="status">80-second loop · switch at any point</p>
     </section>
-    <a id="open-game" href="../?music=yuzu&amp;v=e1485c45fb0e">Play with this music <span class="arrow" aria-hidden="true"></span></a>
+    <a id="open-game" href="../?music=yuzu&amp;v=c648329acba0">Play with this music <span class="arrow" aria-hidden="true"></span></a>
   </main>
   <script>
     (() => {
-      const version = "e1485c45fb0e";
+      const version = "c648329acba0";
       const sources = {
         yuzu: "yuzu.mp3?v=" + version,
         koi: "koi.mp3?v=" + version,
@@ -414,9 +414,7 @@
         for (const button of buttons) {
           button.setAttribute("aria-pressed", String(button.dataset.track === slug));
         }
-        game.href = slug === "lanterns"
-          ? "../?v=" + version
-          : "../?music=" + slug + "&v=" + version;
+        game.href = "../?music=" + slug + "&v=" + version;
         if (playing) play();
         else message(hint);
       }
